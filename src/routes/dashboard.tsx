@@ -1,4 +1,5 @@
 import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
+import { CalendarDays, FileText, Home, LayoutGrid, ShoppingBag } from "lucide-react";
 import { DashboardProvider, useDashboard } from "@/components/upi/DashboardContext";
 import { MetricToggle, MonthScrubber } from "@/components/upi/Controls";
 import { analytics } from "@/lib/analytics";
@@ -36,12 +37,24 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 const TABS = [
-  { name: "Overview", href: "/dashboard" },
-  { name: "All apps", href: "/dashboard/data" },
-  { name: "Year Review", href: "/dashboard/year" },
-  { name: "Spending", href: "/dashboard/spending" },
-  { name: "Circulars", href: "/dashboard/circulars" },
+  { name: "Overview", short: "Home", href: "/dashboard", icon: Home },
+  // App pages are drill-downs from "All apps", so they highlight it too.
+  {
+    name: "All apps",
+    short: "Apps",
+    href: "/dashboard/data",
+    icon: LayoutGrid,
+    also: "/dashboard/app",
+  },
+  { name: "Year Review", short: "Year", href: "/dashboard/year", icon: CalendarDays },
+  { name: "Spending", short: "Spending", href: "/dashboard/spending", icon: ShoppingBag },
+  { name: "Circulars", short: "Circulars", href: "/dashboard/circulars", icon: FileText },
 ] as const;
+
+function isTabActive(t: (typeof TABS)[number], pathname: string): boolean {
+  if (t.href === "/dashboard") return pathname === "/dashboard" || pathname === "/dashboard/";
+  return pathname.startsWith(t.href) || ("also" in t && pathname.startsWith(t.also));
+}
 
 function DashboardLayout() {
   return (
@@ -90,14 +103,13 @@ function Shell() {
             </div>
             <nav className="hidden md:flex bg-foreground/[0.04] p-1 rounded-full text-sm font-medium ring-1 ring-black/5 overflow-x-auto">
               {TABS.map((t) => {
-                const active =
-                  t.href === "/dashboard"
-                    ? pathname === "/dashboard"
-                    : pathname.startsWith(t.href);
+                const active = isTabActive(t, pathname);
                 return (
                   <Link
                     key={t.href}
                     to={t.href}
+                    activeOptions={{ exact: t.href === "/dashboard" }}
+                    aria-current={active ? "page" : undefined}
                     className={`px-4 py-2 rounded-full transition-all whitespace-nowrap ${
                       active
                         ? "bg-card text-foreground shadow-sm"
@@ -120,37 +132,48 @@ function Shell() {
               <MetricToggle metric={metric} onChange={handleMetricChange} />
             </div>
           )}
-
-          {/* Mobile nav */}
-          <nav className="md:hidden mt-4 flex gap-0.5 overflow-x-auto bg-foreground/[0.04] p-1 rounded-full text-xs font-medium ring-1 ring-black/5">
-            {TABS.map((t) => {
-              const active =
-                t.href === "/dashboard"
-                  ? pathname === "/dashboard"
-                  : pathname.startsWith(t.href);
-              return (
-                <Link
-                  key={t.href}
-                  to={t.href}
-                  className={`flex-shrink-0 text-center px-3 py-2 rounded-full transition-all whitespace-nowrap ${
-                    active
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground"
-                  }`}
-                >
-                  {t.name}
-                </Link>
-              );
-            })}
-          </nav>
         </div>
       </header>
+
+      {/* Mobile nav — fixed bottom tab bar, always one tap away */}
+      <nav
+        aria-label="Sections"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-foreground/5 bg-background/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-5">
+          {TABS.map((t) => {
+            const active = isTabActive(t, pathname);
+            const Icon = t.icon;
+            return (
+              <Link
+                key={t.href}
+                to={t.href}
+                activeOptions={{ exact: t.href === "/dashboard" }}
+                aria-current={active ? "page" : undefined}
+                className={`flex flex-col items-center gap-1 pt-2.5 pb-2 text-[10px] font-medium transition-colors ${
+                  active ? "text-foreground" : "text-muted-foreground"
+                }`}
+              >
+                <span
+                  className={`flex items-center justify-center h-7 w-12 rounded-full transition-colors ${
+                    active ? "bg-foreground/[0.07]" : ""
+                  }`}
+                >
+                  <Icon className="size-[18px]" aria-hidden strokeWidth={active ? 2.25 : 1.75} />
+                </span>
+                {t.short}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
 
       <main className="max-w-[1400px] mx-auto px-6 lg:px-10 py-8 lg:py-12">
         <Outlet />
       </main>
 
-      <footer className="border-t border-foreground/5 mt-16">
+      {/* pb clears the fixed mobile tab bar */}
+      <footer className="border-t border-foreground/5 mt-16 pb-20 md:pb-0">
         <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-8 flex flex-col gap-4">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { circularSlug } from "@/lib/upi/slugs";
 import { Link } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
@@ -98,7 +99,8 @@ export function SmartSummaryCard({ circular }: { circular: CircularRow }) {
               <Link
                 key={ref}
                 to="/dashboard/circulars/$ocNumber"
-                params={{ ocNumber: encodeURIComponent(ref) }}
+                params={{ ocNumber: circularSlug(ref) }}
+                state={{ circularSource: "related" }}
                 onClick={() => analytics.circularReferenceClicked(ocNumber, ref)}
                 className="font-mono text-xs px-2.5 py-1 rounded-full border border-foreground/10 text-primary hover:border-foreground/20 transition-colors"
               >

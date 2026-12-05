@@ -1,5 +1,11 @@
 import { useEffect, useMemo } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  canonicalCircularSlug,
+  circularKeyFromSlug,
+  circularSlug,
+  SITE_ORIGIN,
+} from "@/lib/upi/slugs";
+import { createFileRoute, Link, redirect, useLocation } from "@tanstack/react-router";
 import { ArrowLeft, CornerDownRight, FileText } from "lucide-react";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { CircularTextView } from "@/components/upi/circulars/CircularTextView";
@@ -10,9 +16,27 @@ import { supabase } from "@/lib/supabase";
 import { analytics } from "@/lib/analytics";
 
 export const Route = createFileRoute("/dashboard/circulars/$ocNumber")({
-  head: ({ params }) => ({
-    meta: [{ title: `${decodeURIComponent(params.ocNumber)} — Circulars — State of UPI` }],
-  }),
+  // Legacy URLs (/dashboard/circulars/OC%2520163, /OC%20163, /OC-163) →
+  // /dashboard/circulars/oc-163. A real 301 on the SSR build; on the GitHub
+  // Pages static build it's a client-side replace (Pages can't send 301s).
+  beforeLoad: ({ params }) => {
+    const canonical = canonicalCircularSlug(params.ocNumber);
+    if (canonical && canonical !== params.ocNumber) {
+      throw redirect({
+        to: "/dashboard/circulars/$ocNumber",
+        params: { ocNumber: canonical },
+        replace: true,
+        statusCode: 301,
+      });
+    }
+  },
+  head: ({ params }) => {
+    const key = circularKeyFromSlug(params.ocNumber);
+    return {
+      meta: [{ title: `${key ?? "Circular"} — Circulars — State of UPI` }],
+      links: [{ rel: "canonical", href: `${SITE_ORIGIN}/dashboard/circulars/${params.ocNumber}` }],
+    };
+  },
   component: CircularDetailPage,
 });
 
@@ -27,12 +51,19 @@ function formatDocDate(docDate: string | null): string {
 
 function CircularDetailPage() {
   const { ocNumber } = Route.useParams();
-  const decoded = decodeURIComponent(ocNumber);
-  const { circular, isPending } = useCircular(decoded);
+  // "oc-163" → "OC 163": the DB key, and the same oc_number value
+  // circular_opened has always carried.
+  const decoded = circularKeyFromSlug(ocNumber) ?? "";
+  const { circular, isPending: loading } = useCircular(decoded);
+  // A disabled query (unparseable slug) stays "pending" forever.
+  const isPending = !!decoded && loading;
   const family = useCircularFamily();
+  const source = useLocation({ select: (l) => l.state.circularSource });
 
   useEffect(() => {
-    analytics.circularOpened(decoded);
+    if (decoded) analytics.circularOpened(decoded, source);
+    // Fire once per circular, not again if history state changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [decoded]);
 
   // Prefer the circular's original NPCI URL; the storage mirror is a fallback
@@ -59,7 +90,7 @@ function CircularDetailPage() {
           <CardLabel>Circulars</CardLabel>
           <h3 className="font-serif text-2xl mt-1">Circular not found</h3>
           <p className="mt-2 text-sm text-muted-foreground">
-            We couldn&apos;t find a circular with reference &quot;{decoded}&quot;.
+            We couldn&apos;t find a circular with reference &quot;{decoded || ocNumber}&quot;.
           </p>
         </BentoCard>
       </div>
@@ -90,7 +121,8 @@ function CircularDetailPage() {
         {isAddendum && (
           <Link
             to="/dashboard/circulars/$ocNumber"
-            params={{ ocNumber: encodeURIComponent(circular.oc_base!) }}
+            params={{ ocNumber: circularSlug(circular.oc_base!) }}
+            state={{ circularSource: "related" }}
             className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <CornerDownRight className="size-3.5" /> Addendum to {circular.oc_base}
@@ -107,7 +139,8 @@ function CircularDetailPage() {
               <Link
                 key={a.oc_number}
                 to="/dashboard/circulars/$ocNumber"
-                params={{ ocNumber: encodeURIComponent(a.oc_number) }}
+                params={{ ocNumber: circularSlug(a.oc_number) }}
+                state={{ circularSource: "related" }}
                 className="underline underline-offset-2 hover:text-foreground transition-colors"
               >
                 {a.oc_number}

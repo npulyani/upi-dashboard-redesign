@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { appSlug } from "@/lib/upi/slugs";
 import { ReactNode } from "react";
 
 export function AppLink({
@@ -13,7 +14,7 @@ export function AppLink({
   return (
     <Link
       to="/dashboard/app/$appName"
-      params={{ appName: encodeURIComponent(app) }}
+      params={{ appName: appSlug(app) }}
       className={
         className ??
         "hover:text-primary hover:underline underline-offset-4 transition-colors"

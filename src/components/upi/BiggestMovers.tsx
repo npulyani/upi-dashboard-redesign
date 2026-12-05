@@ -1,4 +1,5 @@
 import { memo, useMemo } from "react";
+import { appSlug } from "@/lib/upi/slugs";
 import { Link } from "@tanstack/react-router";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { AppLogo } from "@/components/upi/AppLogo";
@@ -71,7 +72,7 @@ export const BiggestMovers = memo(function BiggestMovers({
       <Link
         key={m.row.app_name}
         to="/dashboard/app/$appName"
-        params={{ appName: encodeURIComponent(m.row.app_name) }}
+        params={{ appName: appSlug(m.row.app_name) }}
         onMouseMove={(e) => show(e, tipFor(m))}
         onMouseLeave={hide}
         className="grid grid-cols-[minmax(110px,180px)_1fr] items-center gap-3 py-1.5 rounded-lg px-2 -mx-2 hover:bg-foreground/[0.03] transition-colors group"

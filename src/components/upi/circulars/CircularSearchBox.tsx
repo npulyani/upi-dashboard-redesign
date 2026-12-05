@@ -4,11 +4,14 @@ export function CircularSearchBox({
   value,
   onChange,
   onFocus,
+  onEnter,
 }: {
   value: string;
   onChange: (v: string) => void;
   /** Fired on first focus — used to prefetch the client-side search corpus. */
   onFocus?: () => void;
+  /** Enter pressed — opens the exact OC match, or records the search. */
+  onEnter?: () => void;
 }) {
   return (
     <div>
@@ -19,6 +22,13 @@ export function CircularSearchBox({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={onFocus}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              onEnter?.();
+            }
+          }}
+          enterKeyHint="search"
           placeholder="Search by circular name or keyword…"
           className="bg-transparent outline-none text-sm sm:text-lg w-full placeholder:text-muted-foreground"
         />

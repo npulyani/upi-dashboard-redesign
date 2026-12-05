@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { analytics } from "@/lib/analytics";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useRouter } from "@tanstack/react-router";
+import { allMonthsQuery } from "@/lib/upi/queryOptions";
+import { buildAppSlugIndex, canonicalAppSlug, SITE_ORIGIN } from "@/lib/upi/slugs";
 import { ArrowLeft, Download, Star } from "lucide-react";
 import {
   Area,
@@ -38,17 +40,46 @@ import {
 import { getAppProfile, FEATURE_LABELS, type AppFeatures } from "@/lib/upi/appProfiles";
 
 export const Route = createFileRoute("/dashboard/app/$appName")({
-  head: ({ params }) => ({
-    meta: [
-      { title: `${decodeURIComponent(params.appName)} — State of UPI` },
-      {
-        name: "description",
-        content: `Full UPI transaction history for ${decodeURIComponent(params.appName)}: volume, value, rank, market share, and growth.`,
-      },
-    ],
-  }),
+  // Legacy URLs (/dashboard/app/Airtel%2520Payments%2520Bank, /PhonePe) →
+  // /dashboard/app/airtel-payments-bank. A real 301 on the SSR build; on the
+  // GitHub Pages static build it's a client-side replace.
+  beforeLoad: ({ params }) => {
+    const canonical = canonicalAppSlug(params.appName);
+    if (canonical && canonical !== params.appName) {
+      throw redirect({
+        to: "/dashboard/app/$appName",
+        params: { appName: canonical },
+        replace: true,
+        statusCode: 301,
+      });
+    }
+  },
+  // Resolve the display name for <title> from the history cache when it's
+  // already loaded; never block navigation on it.
+  loader: ({ params, context }) => {
+    const months = context.queryClient.getQueryData(allMonthsQuery().queryKey);
+    const index = buildAppSlugIndex(months?.flatMap((b) => b.rows.map((r) => r.app_name)) ?? []);
+    return { name: index.get(params.appName) ?? titleFromSlug(params.appName) };
+  },
+  head: ({ params, loaderData }) => {
+    const name = loaderData?.name ?? titleFromSlug(params.appName);
+    return {
+      meta: [
+        { title: `${name} — State of UPI` },
+        {
+          name: "description",
+          content: `Full UPI transaction history for ${name}: volume, value, rank, market share, and growth.`,
+        },
+      ],
+      links: [{ rel: "canonical", href: `${SITE_ORIGIN}/dashboard/app/${params.appName}` }],
+    };
+  },
   component: AppDeepDive,
 });
+
+function titleFromSlug(slug: string): string {
+  return slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
 
 type HistoryPoint = TrendPoint & {
   rank: number | null;
@@ -58,14 +89,31 @@ type HistoryPoint = TrendPoint & {
 
 function AppDeepDive() {
   const { appName } = Route.useParams();
-  const decoded = decodeURIComponent(appName);
+  const { allMonths, isPending: loading } = useAllMonths();
+  // slug → canonical app name, across the full history so apps that have
+  // since dropped out of NPCI's list still resolve.
+  const appIndex = useMemo(
+    () => buildAppSlugIndex(allMonths.flatMap((b) => b.rows.map((r) => r.app_name))),
+    [allMonths],
+  );
+  const decoded = appIndex.get(appName) ?? (loading ? "" : titleFromSlug(appName));
   const { metric, setMetric, year, month } = useDashboard();
 
   useEffect(() => {
-    analytics.appViewed(decoded);
+    if (decoded) analytics.appViewed(decoded);
   }, [decoded]);
 
-  const { allMonths, isPending: loading } = useAllMonths();
+  // On a cold load the loader ran before the history arrived, so <title> used
+  // the slug fallback ("J And K Bank"). Re-run it once the real name is known.
+  const router = useRouter();
+  const loaderName = Route.useLoaderData({ select: (d) => d.name });
+  const resolvedName = appIndex.get(appName);
+  useEffect(() => {
+    if (resolvedName && resolvedName !== loaderName) {
+      void router.invalidate({ filter: (m) => m.routeId === Route.id });
+    }
+  }, [resolvedName, loaderName, router]);
+
   const seasonalityMatrix = useSeasonalityMatrix(metric, decoded);
   const allEvents = useMarketEvents();
 

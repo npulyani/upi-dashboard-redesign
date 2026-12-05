@@ -2,6 +2,7 @@ import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { supabase } from "../supabase";
 import { CircularRow } from "./types";
 import { NEW_BADGE_EPOCH } from "./circularText";
+import type { SearchQuery } from "./circularSearchQuery";
 
 const HOUR = 60 * 60 * 1000;
 
@@ -18,30 +19,9 @@ const CIRCULAR_LIST_COLUMNS =
 const CIRCULAR_DETAIL_COLUMNS =
   "id, npci_id, oc_number, oc_base, oc_name, file_name, doc_reference, doc_date, query_year, ocr_status, content_text, storage_path, source_url, summary, summary_model, summary_at, summary_status";
 
-export type SearchQuery =
-  | { mode: "oc_number"; base: string; full: string | null }
-  | { mode: "keyword"; term: string };
-
-// Same separator-class broadening as scripts/parseOc.mjs (scripts/ isn't
-// importable from src/ — separate Node/browser build contexts — so this is a
-// deliberate duplication, keep the two in sync) so a query like "OC-100" or
-// "OC/76" resolves to the same "OC <n><letter?>" shape used to populate
-// oc_number/oc_base, instead of silently falling through to a keyword search.
-// Requires the whole trimmed input to look like an OC reference — free text
-// like "duplicate transaction" falls through to keyword search.
-const OC_QUERY_RE = /^(?:oc[\s.\-/]*(?:no\.?)?[\s.\-/]*)?(\d{1,4})[\s-]?([a-z])?$/i;
-
-export function classifySearch(raw: string): SearchQuery | null {
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-  const m = trimmed.match(OC_QUERY_RE);
-  if (m) {
-    const base = `OC ${m[1]}`;
-    const full = m[2] ? `${base}${m[2].toUpperCase()}` : null;
-    return { mode: "oc_number", base, full };
-  }
-  return { mode: "keyword", term: trimmed };
-}
+// Query parsing lives in a pure module (no Supabase import) so it can be
+// checked in isolation; re-exported here for existing importers.
+export { classifySearch, type SearchQuery } from "./circularSearchQuery";
 
 // Addenda are no longer nested/hidden under their parent — every row (primary
 // or addendum) is its own top-level list entry, sorted by its own doc_date.
