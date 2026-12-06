@@ -1,4 +1,5 @@
 import { useMemo, useState, useDeferredValue } from "react";
+import { appSlug } from "@/lib/upi/slugs";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ArrowUpDown, Download, Search } from "lucide-react";
 import { useDashboard } from "@/components/upi/DashboardContext";
@@ -261,7 +262,7 @@ function DataPage() {
                 <tr
                   key={r.app_name}
                   className="hover:bg-foreground/[0.03] transition-colors cursor-pointer group"
-                  onClick={() => navigate({ to: "/dashboard/app/$appName", params: { appName: encodeURIComponent(r.app_name) } })}
+                  onClick={() => navigate({ to: "/dashboard/app/$appName", params: { appName: appSlug(r.app_name) } })}
                 >
                   <td className="px-6 py-4 font-mono text-xs text-muted-foreground tabular-nums">
                     {String(r.rank).padStart(2, "0")}

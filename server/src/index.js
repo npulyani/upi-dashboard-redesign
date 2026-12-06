@@ -34,6 +34,14 @@ const RESEND_WEBHOOK_SECRET = process.env.RESEND_WEBHOOK_SECRET;
 // Shared secret the ingest GitHub Action presents to /api/notify-circulars.
 const NOTIFY_SECRET = process.env.NOTIFY_SECRET;
 const SITE_URL = (process.env.SITE_URL ?? "https://upidashboard.com").replace(/\/$/, "");
+
+// "OC 163" → "oc-163", "OC 100A" → "oc-100a" — must match circularSlug() in
+// src/lib/upi/slugs.ts (separate build context, deliberate duplication).
+function circularSlug(ocNumber) {
+  const m = String(ocNumber).trim().match(/^OC\s*(\d{1,4})\s*([A-Za-z])?$/i);
+  return m ? `oc-${m[1]}${m[2] ? m[2].toLowerCase() : ""}` : encodeURIComponent(ocNumber);
+}
+
 // The URL this server is reachable at — used to build confirm/unsubscribe
 // links in emails. On Vercel: the custom domain (api.upidashboard.com).
 const PUBLIC_SERVER_URL = (process.env.PUBLIC_SERVER_URL ?? "").replace(/\/$/, "");
@@ -296,7 +304,7 @@ async function sendWelcomeEmail(subscriber) {
       : null,
     tldr: circ.summary?.tldr ?? null,
     viewUrl: circ.oc_number
-      ? `${SITE_URL}/dashboard/circulars/${encodeURIComponent(circ.oc_number)}`
+      ? `${SITE_URL}/dashboard/circulars/${circularSlug(circ.oc_number)}`
       : `${SITE_URL}/dashboard/circulars`,
     // The circulars bucket is public — same URL shape the site itself uses.
     pdfUrl: circ.storage_path
@@ -525,7 +533,7 @@ app.post("/api/notify-circulars", async (c) => {
       }
     }
     const viewUrl = circular.oc_number
-      ? `${SITE_URL}/dashboard/circulars/${encodeURIComponent(circular.oc_number)}`
+      ? `${SITE_URL}/dashboard/circulars/${circularSlug(circular.oc_number)}`
       : `${SITE_URL}/dashboard/circulars`;
 
     for (const subscriber of pending) {

@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { appSlug } from "@/lib/upi/slugs";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useDashboard } from "@/components/upi/DashboardContext";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { NewCircularsBanner } from "@/components/upi/NewCircularsBanner";
+import { WhereToNext } from "@/components/upi/WhereToNext";
 import { Sparkline } from "@/components/upi/Sparkline";
 import { AppLogo } from "@/components/upi/AppLogo";
 import { RankMovers } from "@/components/upi/RankMovers";
@@ -113,6 +115,39 @@ function OverviewPage() {
       .slice(startIdx, endIdx + 1)
       .map((b) => totalFor(b.year, b.month, b.rows, metric));
   }, [allMonths, year, month, metric, officialTotals]);
+
+  // "Where to next" data points — pinned to the latest published month, not
+  // the scrubber selection, so the cards always show what's new.
+  const whereToNext = useMemo(() => {
+    const lb = allMonths[allMonths.length - 1];
+    if (!lb) return { latest: null, ytd: null };
+    const prev = allMonths[allMonths.length - 2];
+    const volumeMn = totalFor(lb.year, lb.month, lb.rows, "volume");
+    const prevVol = prev ? totalFor(prev.year, prev.month, prev.rows, "volume") : 0;
+    const sumVol = (bs: typeof allMonths) =>
+      bs.reduce((a, b) => a + totalFor(b.year, b.month, b.rows, "volume"), 0);
+    const thisYear = allMonths.filter((b) => b.year === lb.year);
+    const lastYear = allMonths.filter((b) => b.year === lb.year - 1 && b.month_num <= lb.month_num);
+    const lastYearVol = sumVol(lastYear);
+    const first = thisYear[0];
+    return {
+      latest: {
+        label: `${lb.month} ${lb.year}`,
+        volumeMn,
+        momPct: prevVol ? ((volumeMn - prevVol) / prevVol) * 100 : null,
+      },
+      ytd:
+        lastYearVol && lastYear.length === thisYear.length
+          ? {
+              label:
+                first && first !== lb
+                  ? `${first.month}–${lb.month} ${lb.year}`
+                  : `${lb.month} ${lb.year}`,
+              growthPct: ((sumVol(thisYear) - lastYearVol) / lastYearVol) * 100,
+            }
+          : null,
+    };
+  }, [allMonths, officialTotals]);
 
   const sorted = useMemo(
     () =>
@@ -281,6 +316,21 @@ function OverviewPage() {
         </div>
       </BentoCard>
 
+      {/* Where to next — one card per section, each with a live data point */}
+      <WhereToNext
+        latest={whereToNext.latest}
+        ytd={whereToNext.ytd}
+        topApps={sorted.slice(0, 5).map((r) => ({
+          name: r.app_name,
+          share: total
+            ? ((metric === "volume" ? r.cit_volume_mn : r.cit_value_cr) / total) * 100
+            : 0,
+          logoDomain: r.logo_domain ?? null,
+        }))}
+        metricLabel={`${metric} share`}
+        topCategory={topCategory?.top.description ?? null}
+      />
+
       {/* Top 4 cards */}
       {top4.map((row, i) => {
         const value = metric === "volume" ? row.cit_volume_mn : row.cit_value_cr;
@@ -289,7 +339,7 @@ function OverviewPage() {
           <Link
             key={row.app_name}
             to="/dashboard/app/$appName"
-            params={{ appName: encodeURIComponent(row.app_name) }}
+            params={{ appName: appSlug(row.app_name) }}
             className="col-span-12 md:col-span-6 lg:col-span-3"
           >
             <BentoCard
@@ -458,7 +508,7 @@ function OverviewPage() {
                 <Link
                   key={row.app_name}
                   to="/dashboard/app/$appName"
-                  params={{ appName: encodeURIComponent(row.app_name) }}
+                  params={{ appName: appSlug(row.app_name) }}
                   onMouseMove={(e) =>
                     leaderboardTip.show(e, {
                       title: `#${i + 1} ${row.app_name} · ${month} ${year}`,

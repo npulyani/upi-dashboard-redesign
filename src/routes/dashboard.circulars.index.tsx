@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { CircularSearchBox } from "@/components/upi/circulars/CircularSearchBox";
 import { CircularYearPills } from "@/components/upi/circulars/CircularYearPills";
@@ -13,7 +13,14 @@ import {
 } from "@/lib/upi/hooks";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { Badge } from "@/components/ui/badge";
-import { classifySearch } from "@/lib/upi/circularsQueryOptions";
+import { circularRouteKey } from "@/lib/upi/circularsQueryOptions";
+import {
+  classifySearch,
+  exactOcNumber,
+  normalizedQuery,
+  sortForQuery,
+} from "@/lib/upi/circularSearchQuery";
+import { circularSlug } from "@/lib/upi/slugs";
 import { analytics } from "@/lib/analytics";
 
 export const Route = createFileRoute("/dashboard/circulars/")({
@@ -60,7 +67,11 @@ function CircularsPage() {
 
   // Every row (primary or addendum) is its own list entry, already sorted —
   // doc_date-desc from the DB for browse, BM25 relevance for keyword search.
-  const rows = isKeywordSearch ? local.rows : db.rows;
+  // An OC-number query puts the exact match first ("100" → 100, 100A, 100B).
+  const rows = useMemo(
+    () => sortForQuery(isKeywordSearch ? local.rows : db.rows, searchQuery),
+    [isKeywordSearch, local.rows, db.rows, searchQuery],
+  );
 
   const [visibleCount, setVisibleCount] = useState(SEARCH_RENDER_CHUNK);
   useEffect(() => {
@@ -79,11 +90,58 @@ function CircularsPage() {
     analytics.circularsPageViewed();
   }, []);
 
+  // ── Search analytics: one event per completed search ─────────────────────
+  // Results render off the 120ms debounce, but circular_search_performed only
+  // fires after 600ms without typing — or right away on Enter / a result
+  // click — and never twice for the same normalized query in a row.
+  const analyticsSearch = useDebouncedValue(rawSearch, 600);
+  const lastLoggedRef = useRef<string | null>(null);
+  // `rows` reflect `debouncedSearch` once its lookup has resolved.
+  const resultsSettled = !!searchQuery && !isPending && !isError;
+
+  const logSearch = useCallback(() => {
+    if (!searchQuery || !resultsSettled) return;
+    const normalized = normalizedQuery(searchQuery);
+    if (lastLoggedRef.current === normalized) return;
+    lastLoggedRef.current = normalized;
+    const query = debouncedSearch.trim();
+    analytics.circularSearchPerformed(searchQuery.mode, query, {
+      results_count: rows.length,
+      normalized_query: normalized,
+    });
+    if (rows.length === 0) analytics.circularSearchNoResults(query);
+  }, [searchQuery, resultsSettled, debouncedSearch, rows.length]);
+
   useEffect(() => {
-    if (debouncedSearch && searchQuery) {
-      analytics.circularSearchPerformed(searchQuery.mode, debouncedSearch);
+    if (!rawSearch.trim()) lastLoggedRef.current = null; // cleared → next search counts again
+  }, [rawSearch]);
+
+  useEffect(() => {
+    // Only once typing has paused 600ms AND the visible results are for that text.
+    if (analyticsSearch.trim() && analyticsSearch === rawSearch && debouncedSearch === rawSearch) {
+      logSearch();
     }
-  }, [debouncedSearch, searchQuery]);
+  }, [analyticsSearch, rawSearch, debouncedSearch, logSearch]);
+
+  const navigate = useNavigate();
+  const searchIsCurrent = debouncedSearch === rawSearch;
+
+  // Enter: open the exact OC match (or the only result); otherwise just
+  // record the search immediately.
+  function handleEnter() {
+    if (!searchIsCurrent) return; // results still catching up with typing
+    const exact = exactOcNumber(searchQuery);
+    const target =
+      (exact && rows.find((r) => r.oc_number === exact)) || (rows.length === 1 ? rows[0] : null);
+    logSearch();
+    if (target) {
+      navigate({
+        to: "/dashboard/circulars/$ocNumber",
+        params: { ocNumber: circularSlug(circularRouteKey(target)) },
+        state: { circularSource: "search" },
+      });
+    }
+  }
 
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const { fetchNextPage, isFetchingNextPage } = db;
@@ -132,6 +190,7 @@ function CircularsPage() {
         value={rawSearch}
         onChange={setRawSearch}
         onFocus={() => setSearchIntent(true)}
+        onEnter={handleEnter}
       />
 
       <CircularYearPills years={years} selected={selectedYear} onSelect={handleYearSelect} />
@@ -163,6 +222,8 @@ function CircularsPage() {
                 row={row}
                 family={family}
                 highlightTerm={isKeywordSearch ? searchQuery.term : undefined}
+                source={searchQuery ? "search" : "list"}
+                onOpen={searchQuery ? logSearch : undefined}
               />
             ))}
           </div>

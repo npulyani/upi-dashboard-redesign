@@ -1,5 +1,18 @@
 import type { PostHog } from "posthog-js";
 
+/** Where a circular was opened from — sent as `source` on circular_opened. */
+export type CircularSource = "home_module" | "trending" | "list" | "search" | "related";
+
+export type HomeCard = "data" | "circulars" | "apps" | "year" | "spending";
+
+// Links into a circular pass their origin through router history state, so the
+// detail page (which fires circular_opened on mount) can report it.
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    circularSource?: CircularSource;
+  }
+}
+
 // posthog-js is ~50KB gzip; load it dynamically so it stays out of the entry
 // bundle and is skipped entirely when no key is configured.
 let client: PostHog | null = null;
@@ -58,14 +71,24 @@ export const analytics = {
   circularsPageViewed() {
     capture("circulars_page_viewed", {});
   },
-  circularSearchPerformed(queryType: "oc_number" | "keyword", query: string) {
-    capture("circular_search_performed", { query_type: queryType, query });
+  circularSearchPerformed(
+    queryType: "oc_number" | "keyword",
+    query: string,
+    extra: { results_count: number; normalized_query: string },
+  ) {
+    capture("circular_search_performed", { query_type: queryType, query, ...extra });
+  },
+  circularSearchNoResults(query: string) {
+    capture("circular_search_no_results", { query });
+  },
+  homeCardClicked(card: HomeCard) {
+    capture("home_card_clicked", { card });
   },
   circularYearFilterChanged(year: number | null) {
     capture("circular_year_filter_changed", { year: year ?? "all" });
   },
-  circularOpened(ocNumber: string) {
-    capture("circular_opened", { oc_number: ocNumber });
+  circularOpened(ocNumber: string, source?: CircularSource) {
+    capture("circular_opened", source ? { oc_number: ocNumber, source } : { oc_number: ocNumber });
   },
   circularPdfViewed(ocNumber: string) {
     capture("circular_pdf_viewed", { oc_number: ocNumber });

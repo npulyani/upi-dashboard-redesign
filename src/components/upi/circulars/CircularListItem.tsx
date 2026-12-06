@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { circularSlug } from "@/lib/upi/slugs";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { CornerDownRight } from "lucide-react";
 import { circularRouteKey } from "@/lib/upi/circularsQueryOptions";
@@ -6,6 +7,7 @@ import { CircularFamily } from "@/lib/upi/hooks";
 import { circularDisplayName, deriveSnippet, isNewCircular } from "@/lib/upi/circularText";
 import { CircularRow } from "@/lib/upi/types";
 import { Badge } from "@/components/ui/badge";
+import type { CircularSource } from "@/lib/analytics";
 
 function formatDocDate(docDate: string | null): string {
   if (!docDate) return "Date unknown";
@@ -20,10 +22,16 @@ export function CircularListItem({
   row,
   family,
   highlightTerm,
+  source = "list",
+  onOpen,
 }: {
   row: CircularRow;
   family: CircularFamily;
   highlightTerm?: string;
+  /** Reported as `source` on circular_opened. */
+  source?: CircularSource;
+  /** Fired before any link in this row navigates (e.g. to flush search analytics). */
+  onOpen?: () => void;
 }) {
   const navigate = useNavigate();
   const routeKey = circularRouteKey(row);
@@ -43,10 +51,14 @@ export function CircularListItem({
   const parent = isAddendum ? family.byOcNumber.get(row.oc_base!) : undefined;
   const addenda = row.oc_number ? family.addendaByBase.get(row.oc_number) : undefined;
 
+  const state = { circularSource: source };
+
   function open() {
+    onOpen?.();
     navigate({
       to: "/dashboard/circulars/$ocNumber",
-      params: { ocNumber: encodeURIComponent(routeKey) },
+      params: { ocNumber: circularSlug(routeKey) },
+      state,
     });
   }
 
@@ -82,8 +94,12 @@ export function CircularListItem({
         {isAddendum && (
           <Link
             to="/dashboard/circulars/$ocNumber"
-            params={{ ocNumber: encodeURIComponent(row.oc_base!) }}
-            onClick={(e) => e.stopPropagation()}
+            params={{ ocNumber: circularSlug(row.oc_base!) }}
+            state={state}
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpen?.();
+            }}
             className="mt-0.5 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
             <CornerDownRight className="size-3" /> Addendum to {row.oc_base}
@@ -99,8 +115,12 @@ export function CircularListItem({
                 {i > 0 && ", "}
                 <Link
                   to="/dashboard/circulars/$ocNumber"
-                  params={{ ocNumber: encodeURIComponent(a.oc_number) }}
-                  onClick={(e) => e.stopPropagation()}
+                  params={{ ocNumber: circularSlug(a.oc_number) }}
+                  state={state}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpen?.();
+                  }}
                   className="hover:text-foreground transition-colors underline underline-offset-2"
                 >
                   {a.oc_number}
@@ -133,8 +153,12 @@ export function CircularListItem({
       </span>
       <Link
         to="/dashboard/circulars/$ocNumber"
-        params={{ ocNumber: encodeURIComponent(routeKey) }}
-        onClick={(e) => e.stopPropagation()}
+        params={{ ocNumber: circularSlug(routeKey) }}
+        state={state}
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpen?.();
+        }}
         className="flex-shrink-0 hidden sm:inline-block px-3 py-1.5 rounded-full border border-foreground/10 text-xs font-medium text-muted-foreground hover:text-foreground hover:border-foreground/20 transition-colors whitespace-nowrap"
       >
         View details
