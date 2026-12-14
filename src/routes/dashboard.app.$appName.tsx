@@ -14,8 +14,8 @@ import {
   YAxis,
 } from "recharts";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
-import { ChartMetricToggle, ComboLegend, ComboTrendChart } from "@/components/upi/ComboTrendChart";
-import { fmtTicket, useChartMetric } from "@/lib/upi/chartMetric";
+import { ComboLegend, ComboTrendChart } from "@/components/upi/ComboTrendChart";
+import { fmtTicket } from "@/lib/upi/chartMetric";
 import { SeasonalityHeatmap } from "@/components/upi/SeasonalityHeatmap";
 import { useDashboard } from "@/components/upi/DashboardContext";
 import { MetricToggle } from "@/components/upi/Controls";
@@ -143,7 +143,6 @@ function AppDeepDive() {
     });
   }, [allMonths, decoded, metric]);
 
-  const [chartView, setChartView] = useChartMetric();
   const comboHistory = useMemo(
     () => history.map((h) => ({ label: h.label, volume_mn: h.cit_volume_mn, value_cr: h.cit_value_cr })),
     [history],
@@ -458,22 +457,10 @@ function AppDeepDive() {
 
         {/* Full history chart with event annotations */}
         <BentoCard className="col-span-12 min-h-[420px]" delay={140}>
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <CardLabel>Full history · since Jan 2021</CardLabel>
-              <h3 className="font-serif text-2xl mt-1">
-                {chartView === "both"
-                  ? "Volume and value"
-                  : chartView === "volume"
-                    ? "Transaction volume"
-                    : "Transaction value"}{" "}
-                trajectory
-              </h3>
-            </div>
-            <ChartMetricToggle value={chartView} onChange={setChartView} />
-          </div>
+          <CardLabel>Full history · since Jan 2021</CardLabel>
+          <h3 className="font-serif text-2xl mt-1">Volume and value trajectory</h3>
           <div className="mt-2 mb-3">
-            <ComboLegend view={chartView} />
+            <ComboLegend />
           </div>
           {appEvents.length > 0 && (
             <div className="mb-3 flex flex-wrap gap-3">
@@ -487,8 +474,6 @@ function AppDeepDive() {
           )}
           <ComboTrendChart
             data={comboHistory}
-            view={chartView}
-            gradientId="appFill"
             refLines={[
               ...(selectedPoint
                 ? [{ x: selectedPoint.label, color: "currentColor", dashed: true }]

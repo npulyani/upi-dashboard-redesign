@@ -6,8 +6,8 @@ import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { NewCircularsBanner } from "@/components/upi/NewCircularsBanner";
 import { WhereToNext } from "@/components/upi/WhereToNext";
 import { LatestCirculars } from "@/components/upi/circulars/LatestCirculars";
-import { ChartMetricToggle, ComboLegend, ComboTrendChart } from "@/components/upi/ComboTrendChart";
-import { fmtTicket, ticketRupees, useChartMetric } from "@/lib/upi/chartMetric";
+import { ComboLegend, ComboTrendChart } from "@/components/upi/ComboTrendChart";
+import { fmtTicket, ticketRupees } from "@/lib/upi/chartMetric";
 import { AppLogo } from "@/components/upi/AppLogo";
 import { RankMovers } from "@/components/upi/RankMovers";
 import { BiggestMovers } from "@/components/upi/BiggestMovers";
@@ -119,7 +119,6 @@ function OverviewPage() {
       value_cr: totalFor(b.year, b.month, b.rows, "value"),
     }));
   }, [allMonths, year, month, officialTotals]);
-  const [trendView, setTrendView] = useChartMetric();
 
   // "Where to next" data points — pinned to the latest published month, not
   // the scrubber selection, so the cards always show what's new.
@@ -320,18 +319,9 @@ function OverviewPage() {
         <div className="mt-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <CardLabel>UPI trajectory · last 12 months</CardLabel>
-            <ChartMetricToggle value={trendView} onChange={setTrendView} />
+            <ComboLegend />
           </div>
-          <div className="mt-2">
-            <ComboLegend view={trendView} />
-          </div>
-          <ComboTrendChart
-            data={ecosystemTrend}
-            view={trendView}
-            height={150}
-            showAxes={false}
-            gradientId="homeTrendFill"
-          />
+          <ComboTrendChart data={ecosystemTrend} height={150} showAxes={false} />
         </div>
       </BentoCard>
 

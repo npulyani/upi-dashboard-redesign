@@ -1,5 +1,4 @@
 import {
-  Area,
   Bar,
   CartesianGrid,
   ComposedChart,
@@ -10,7 +9,6 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import type { ChartMetric } from "@/lib/analytics";
 import { fmtTicket, fmtValue, fmtVolume, ticketRupees } from "@/lib/upi/chartMetric";
 
 export interface ComboPoint {
@@ -26,46 +24,6 @@ export interface ComboRefLine {
   color: string;
   dashed?: boolean;
   dot?: boolean;
-}
-
-const OPTIONS: { id: ChartMetric; label: string }[] = [
-  { id: "both", label: "Both" },
-  { id: "volume", label: "Volume" },
-  { id: "value", label: "Value" },
-];
-
-export function ChartMetricToggle({
-  value,
-  onChange,
-  className = "",
-}: {
-  value: ChartMetric;
-  onChange: (m: ChartMetric) => void;
-  className?: string;
-}) {
-  return (
-    <div
-      role="group"
-      aria-label="Chart metric"
-      className={`inline-flex items-center bg-foreground/[0.04] p-0.5 rounded-full ring-1 ring-black/5 ${className}`}
-    >
-      {OPTIONS.map((o) => (
-        <button
-          key={o.id}
-          type="button"
-          aria-pressed={value === o.id}
-          onClick={() => onChange(o.id)}
-          className={`px-3 py-1 text-[11px] font-medium rounded-full transition-all ${
-            value === o.id
-              ? "bg-card text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground"
-          }`}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
 }
 
 const VALUE_COLOR = "var(--color-chart-2)";
@@ -102,30 +60,23 @@ function ComboTooltip({
 }
 
 /**
- * Volume and value over time. "both" draws volume as bars (left axis) and
- * value as a line (right axis); a single metric draws one filled area. The
- * tooltip always shows volume, value and average ticket size.
+ * Volume and value over time: volume as bars (left axis), value as a line
+ * (right axis). Always both — independent of the header Volume | Value
+ * toggle. The tooltip shows volume, value and average ticket size.
  */
 export function ComboTrendChart({
   data,
-  view,
   height = 320,
   refLines = [],
   showAxes = true,
-  gradientId,
 }: {
   data: ComboPoint[];
-  view: ChartMetric;
   height?: number;
   refLines?: ComboRefLine[];
   /** false = compact chart: no y-axes or grid. */
   showAxes?: boolean;
-  /** Unique per page, for the area fill gradient. */
-  gradientId: string;
 }) {
   const tickInterval = Math.max(0, Math.floor(data.length / 10));
-  const single = view === "both" ? null : view === "volume" ? "volume_mn" : "value_cr";
-  const singleColor = view === "value" ? VALUE_COLOR : "currentColor";
 
   return (
     <div className="w-full text-primary" style={{ height }}>
@@ -134,12 +85,6 @@ export function ComboTrendChart({
           data={data}
           margin={{ top: 10, right: showAxes ? 0 : 4, left: 0, bottom: 0 }}
         >
-          <defs>
-            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={singleColor} stopOpacity={0.25} />
-              <stop offset="100%" stopColor={singleColor} stopOpacity={0} />
-            </linearGradient>
-          </defs>
           {showAxes && (
             <CartesianGrid stroke="var(--color-border)" strokeDasharray="2 4" vertical={false} />
           )}
@@ -154,7 +99,7 @@ export function ComboTrendChart({
           />
           <YAxis
             yAxisId="vol"
-            hide={!showAxes || view === "value"}
+            hide={!showAxes}
             stroke="var(--color-muted-foreground)"
             tick={AXIS_TICK}
             axisLine={false}
@@ -164,8 +109,8 @@ export function ComboTrendChart({
           />
           <YAxis
             yAxisId="val"
-            orientation={view === "value" ? "left" : "right"}
-            hide={!showAxes || view === "volume"}
+            orientation="right"
+            hide={!showAxes}
             stroke="var(--color-muted-foreground)"
             tick={AXIS_TICK}
             axisLine={false}
@@ -191,47 +136,31 @@ export function ComboTrendChart({
               }
             />
           ))}
-          {view === "both" && (
-            <Bar
-              yAxisId="vol"
-              dataKey="volume_mn"
-              fill="currentColor"
-              fillOpacity={0.28}
-              radius={[3, 3, 0, 0]}
-              isAnimationActive={false}
-            />
-          )}
-          {view === "both" && (
-            <Line
-              yAxisId="val"
-              type="monotone"
-              dataKey="value_cr"
-              stroke={VALUE_COLOR}
-              strokeWidth={2}
-              dot={false}
-              isAnimationActive={false}
-            />
-          )}
-          {single && (
-            <Area
-              yAxisId={single === "volume_mn" ? "vol" : "val"}
-              type="monotone"
-              dataKey={single}
-              stroke={singleColor}
-              strokeWidth={2}
-              fill={`url(#${gradientId})`}
-              isAnimationActive={false}
-            />
-          )}
+          <Bar
+            yAxisId="vol"
+            dataKey="volume_mn"
+            fill="currentColor"
+            fillOpacity={0.28}
+            radius={[3, 3, 0, 0]}
+            isAnimationActive={false}
+          />
+          <Line
+            yAxisId="val"
+            type="monotone"
+            dataKey="value_cr"
+            stroke={VALUE_COLOR}
+            strokeWidth={2}
+            dot={false}
+            isAnimationActive={false}
+          />
         </ComposedChart>
       </ResponsiveContainer>
     </div>
   );
 }
 
-/** Small legend for the "both" view. */
-export function ComboLegend({ view }: { view: ChartMetric }) {
-  if (view !== "both") return null;
+/** Small legend: which mark is which. */
+export function ComboLegend() {
   return (
     <div className="flex items-center gap-4 text-[11px] text-muted-foreground">
       <span className="inline-flex items-center gap-1.5">

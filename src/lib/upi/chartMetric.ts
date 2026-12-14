@@ -1,5 +1,3 @@
-import { useCallback, useState } from "react";
-import { analytics, type ChartMetric } from "@/lib/analytics";
 import { formatIndianNumber, formatNumber } from "@/lib/upi/queries";
 
 /** Average ticket in ₹: value (₹ Cr) ÷ volume (Mn txns). */
@@ -16,13 +14,3 @@ export function fmtValue(cr: number): string {
 }
 
 export const fmtTicket = (rs: number) => `₹${formatIndianNumber(rs)}`;
-
-/** Chart-level metric view, defaulting to both. Changes fire metric_toggled with scope "chart". */
-export function useChartMetric(initial: ChartMetric = "both") {
-  const [view, setView] = useState<ChartMetric>(initial);
-  const change = useCallback((m: ChartMetric) => {
-    setView(m);
-    analytics.metricToggled(m, "chart");
-  }, []);
-  return [view, change] as const;
-}
