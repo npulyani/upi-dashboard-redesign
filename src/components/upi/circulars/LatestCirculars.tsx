@@ -63,11 +63,11 @@ export function LatestCirculars({ className = "" }: { className?: string }) {
                 <span className="text-muted-foreground">{shortDate(row.doc_date)}</span>
                 {isNewCircular(row.created_at) && <Badge className="text-[10px]">New</Badge>}
               </span>
-              <span className="mt-1 block text-sm font-medium leading-snug line-clamp-2">
+              <span className="mt-1 text-sm font-medium leading-snug line-clamp-2">
                 {circularDisplayName(row)}
               </span>
               {row.tldr && (
-                <span className="mt-0.5 block text-xs text-muted-foreground line-clamp-1">
+                <span className="mt-0.5 text-xs text-muted-foreground line-clamp-1">
                   {row.tldr}
                 </span>
               )}
