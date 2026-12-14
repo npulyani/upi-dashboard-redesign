@@ -18,7 +18,6 @@ import { ComboLegend, ComboTrendChart } from "@/components/upi/ComboTrendChart";
 import { fmtTicket } from "@/lib/upi/chartMetric";
 import { SeasonalityHeatmap } from "@/components/upi/SeasonalityHeatmap";
 import { useDashboard } from "@/components/upi/DashboardContext";
-import { MetricToggle } from "@/components/upi/Controls";
 import { AppLogo } from "@/components/upi/AppLogo";
 import { formatIndianNumber, formatNumber } from "@/lib/upi/queries";
 import { useAllMonths, useMonthData, useSeasonalityMatrix, useMarketEvents } from "@/lib/upi/hooks";
@@ -96,7 +95,7 @@ function AppDeepDive() {
     [allMonths],
   );
   const decoded = appIndex.get(appName) ?? (loading ? "" : titleFromSlug(appName));
-  const { metric, setMetric, year, month } = useDashboard();
+  const { metric, year, month } = useDashboard();
 
   useEffect(() => {
     if (decoded) analytics.appViewed(decoded);
@@ -342,7 +341,6 @@ function AppDeepDive() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <MetricToggle metric={metric} onChange={setMetric} />
           <button
             onClick={exportCsv}
             className="flex items-center gap-2 px-4 py-2 rounded-full bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity"
