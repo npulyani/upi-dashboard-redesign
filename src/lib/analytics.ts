@@ -5,6 +5,11 @@ export type CircularSource = "home_module" | "trending" | "list" | "search" | "r
 
 export type HomeCard = "data" | "circulars" | "apps" | "year" | "spending";
 
+export type AppNavMethod = "next" | "prev" | "leaderboard";
+
+/** Chart-level metric view; "both" = volume bars + value line. */
+export type ChartMetric = "both" | "volume" | "value";
+
 // Links into a circular pass their origin through router history state, so the
 // detail page (which fires circular_opened on mount) can report it.
 declare module "@tanstack/react-router" {
@@ -53,14 +58,18 @@ export const analytics = {
   monthChanged(year: number, month: string, method: "scrubber" | "arrow_left" | "arrow_right") {
     capture("month_changed", { year, month, method });
   },
-  metricToggled(metric: "volume" | "value") {
-    capture("metric_toggled", { metric });
+  /** Header toggle sends no scope (unchanged); chart-level controls send scope "chart". */
+  metricToggled(metric: ChartMetric, scope?: "chart") {
+    capture("metric_toggled", scope ? { metric, scope } : { metric });
   },
   csvExported(year: number, month: string, rowCount: number) {
     capture("csv_exported", { year, month, row_count: rowCount });
   },
   appViewed(appName: string) {
     capture("app_viewed", { app_name: appName });
+  },
+  appNavigated(from: string, to: string, method: AppNavMethod) {
+    capture("app_navigated", { from, to, method });
   },
   shareClicked(method: "clipboard" | "download", success: boolean) {
     capture("share_clicked", { method, success });
