@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { analytics, type AppNavMethod } from "@/lib/analytics";
 import { createFileRoute, Link, redirect, useRouter } from "@tanstack/react-router";
 import { allMonthsQuery } from "@/lib/upi/queryOptions";
@@ -8,13 +8,14 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
-  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
+import { ChartMetricToggle, ComboLegend, ComboTrendChart } from "@/components/upi/ComboTrendChart";
+import { fmtTicket, useChartMetric } from "@/lib/upi/chartMetric";
 import { SeasonalityHeatmap } from "@/components/upi/SeasonalityHeatmap";
 import { useDashboard } from "@/components/upi/DashboardContext";
 import { MetricToggle } from "@/components/upi/Controls";
@@ -142,6 +143,12 @@ function AppDeepDive() {
     });
   }, [allMonths, decoded, metric]);
 
+  const [chartView, setChartView] = useChartMetric();
+  const comboHistory = useMemo(
+    () => history.map((h) => ({ label: h.label, volume_mn: h.cit_volume_mn, value_cr: h.cit_value_cr })),
+    [history],
+  );
+
   const appDomain = useMemo(
     () =>
       allMonths
@@ -204,6 +211,16 @@ function AppDeepDive() {
   }, [monthRows, metric, decoded]);
   const neighbors = useMemo(() => ladder.around.filter((n) => n.app !== decoded), [ladder, decoded]);
   const trackNav = (to: string, method: AppNavMethod) => analytics.appNavigated(decoded, to, method);
+
+  // Mobile strip: keep the current app centred (it's #3 of 5, often off-screen).
+  const stripRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strip = stripRef.current;
+    const cur = strip?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (strip && cur) {
+      strip.scrollLeft = cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2;
+    }
+  }, [ladder]);
 
   // Prev/next and the leaderboard swap apps without remounting this page, so
   // drop the old rival — it may be the app we just navigated to.
@@ -338,7 +355,7 @@ function AppDeepDive() {
 
       {/* Mobile leaderboard strip (desktop shows the sidebar card) */}
       {ladder.around.length > 1 && (
-        <div className="lg:hidden -mx-6 px-6 overflow-x-auto">
+        <div ref={stripRef} className="lg:hidden relative -mx-6 px-6 overflow-x-auto">
           <ol className="flex gap-2 w-max">
             {ladder.around.map((n) => (
               <li key={n.app}>
@@ -372,6 +389,12 @@ function AppDeepDive() {
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Share</p>
                 <p className="font-serif text-3xl mt-1">{stats?.latest.share.toFixed(2)}%</p>
+              </div>
+              <div title="Average transaction size: value ÷ volume">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Avg ticket</p>
+                <p className="font-serif text-3xl mt-1">
+                  {stats?.latest.ticket ? fmtTicket(stats.latest.ticket) : "—"}
+                </p>
               </div>
               <div title="Value share ÷ volume share — above 1× skews to high-ticket transactions">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Premium</p>
@@ -435,10 +458,23 @@ function AppDeepDive() {
 
         {/* Full history chart with event annotations */}
         <BentoCard className="col-span-12 min-h-[420px]" delay={140}>
-          <CardLabel>Full history · since Jan 2021</CardLabel>
-          <h3 className="font-serif text-2xl mt-1 mb-4">
-            {metric === "volume" ? "Transaction volume" : "Transaction value"} trajectory
-          </h3>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <CardLabel>Full history · since Jan 2021</CardLabel>
+              <h3 className="font-serif text-2xl mt-1">
+                {chartView === "both"
+                  ? "Volume and value"
+                  : chartView === "volume"
+                    ? "Transaction volume"
+                    : "Transaction value"}{" "}
+                trajectory
+              </h3>
+            </div>
+            <ChartMetricToggle value={chartView} onChange={setChartView} />
+          </div>
+          <div className="mt-2 mb-3">
+            <ComboLegend view={chartView} />
+          </div>
           {appEvents.length > 0 && (
             <div className="mb-3 flex flex-wrap gap-3">
               {Object.entries(EVENT_CATEGORY_COLORS).map(([cat, color]) => (
@@ -449,76 +485,21 @@ function AppDeepDive() {
               ))}
             </div>
           )}
-          <div className="h-[320px] w-full text-primary">
-            <ResponsiveContainer>
-              <AreaChart data={history} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="appFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="currentColor" stopOpacity={0.25} />
-                    <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid stroke="var(--color-border)" strokeDasharray="2 4" vertical={false} />
-                <XAxis
-                  dataKey="label"
-                  stroke="var(--color-muted-foreground)"
-                  tick={{ fontSize: 10, fontFamily: "var(--font-mono)" }}
-                  axisLine={false}
-                  tickLine={false}
-                  interval={Math.max(0, Math.floor(history.length / 10))}
-                />
-                <YAxis
-                  stroke="var(--color-muted-foreground)"
-                  tick={{ fontSize: 10, fontFamily: "var(--font-mono)" }}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={(v) => formatNumber(v as number)}
-                  width={50}
-                />
-                <Tooltip
-                  contentStyle={{
-                    borderRadius: 12,
-                    border: "1px solid var(--color-border)",
-                    background: "var(--color-card)",
-                    fontSize: 12,
-                  }}
-                  formatter={(v: number) => [
-                    metric === "volume" ? `${(v as number).toFixed(1)}M` : `₹${formatIndianNumber(v as number)} Cr`,
-                    metricLabel,
-                  ]}
-                />
-                <ReferenceLine
-                  x={selectedPoint?.label}
-                  stroke="currentColor"
-                  strokeWidth={1}
-                  strokeDasharray="3 3"
-                  strokeOpacity={0.5}
-                />
-                {appEvents.map((e) => (
-                  <ReferenceLine
-                    key={e.event_date}
-                    x={eventMonthLabel(e)}
-                    stroke={EVENT_CATEGORY_COLORS[e.category]}
-                    strokeWidth={1.5}
-                    strokeOpacity={0.8}
-                    label={{
-                      value: "●",
-                      position: "top",
-                      fill: EVENT_CATEGORY_COLORS[e.category],
-                      fontSize: 8,
-                    }}
-                  />
-                ))}
-                <Area
-                  type="monotone"
-                  dataKey={metric === "volume" ? "cit_volume_mn" : "cit_value_cr"}
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  fill="url(#appFill)"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
+          <ComboTrendChart
+            data={comboHistory}
+            view={chartView}
+            gradientId="appFill"
+            refLines={[
+              ...(selectedPoint
+                ? [{ x: selectedPoint.label, color: "currentColor", dashed: true }]
+                : []),
+              ...appEvents.map((e) => ({
+                x: eventMonthLabel(e),
+                color: EVENT_CATEGORY_COLORS[e.category],
+                dot: true,
+              })),
+            ]}
+          />
           {/* Key moments — inline below chart, hidden when no events */}
           {appEvents.length > 0 && (
             <div className="mt-6 pt-5 border-t border-foreground/5">

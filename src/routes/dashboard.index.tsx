@@ -6,7 +6,8 @@ import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { NewCircularsBanner } from "@/components/upi/NewCircularsBanner";
 import { WhereToNext } from "@/components/upi/WhereToNext";
 import { LatestCirculars } from "@/components/upi/circulars/LatestCirculars";
-import { Sparkline } from "@/components/upi/Sparkline";
+import { ChartMetricToggle, ComboLegend, ComboTrendChart } from "@/components/upi/ComboTrendChart";
+import { fmtTicket, ticketRupees, useChartMetric } from "@/lib/upi/chartMetric";
 import { AppLogo } from "@/components/upi/AppLogo";
 import { RankMovers } from "@/components/upi/RankMovers";
 import { BiggestMovers } from "@/components/upi/BiggestMovers";
@@ -112,10 +113,13 @@ function OverviewPage() {
     const endIdx = allMonths.findIndex((m) => m.year === year && m.month === month);
     if (endIdx < 0) return [];
     const startIdx = Math.max(0, endIdx - 11);
-    return allMonths
-      .slice(startIdx, endIdx + 1)
-      .map((b) => totalFor(b.year, b.month, b.rows, metric));
-  }, [allMonths, year, month, metric, officialTotals]);
+    return allMonths.slice(startIdx, endIdx + 1).map((b) => ({
+      label: `${b.month} '${String(b.year).slice(2)}`,
+      volume_mn: totalFor(b.year, b.month, b.rows, "volume"),
+      value_cr: totalFor(b.year, b.month, b.rows, "value"),
+    }));
+  }, [allMonths, year, month, officialTotals]);
+  const [trendView, setTrendView] = useChartMetric();
 
   // "Where to next" data points — pinned to the latest published month, not
   // the scrubber selection, so the cards always show what's new.
@@ -170,6 +174,9 @@ function OverviewPage() {
   const prevValueCr = totalFor(prevM?.year ?? null, prevM?.month ?? null, previous, "value");
   const momVolume = prevVolumeMn ? ((totalVolumeMn - prevVolumeMn) / prevVolumeMn) * 100 : 0;
   const momValue = prevValueCr ? ((totalValueCr - prevValueCr) / prevValueCr) * 100 : 0;
+  const ticket = ticketRupees(totalValueCr, totalVolumeMn);
+  const prevTicket = ticketRupees(prevValueCr, prevVolumeMn);
+  const momTicket = prevTicket ? ((ticket - prevTicket) / prevTicket) * 100 : 0;
 
   const top4 = sorted.slice(0, 4);
   const top10 = sorted.slice(0, 10);
@@ -271,7 +278,7 @@ function OverviewPage() {
       {current.length > 0 && (
         <BentoCard className="col-span-12 lg:col-span-8" tone="dark">
           <CardLabel className="text-background/60">This month in UPI</CardLabel>
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
             <Stat
               label="Total volume"
               value={`${(totalVolumeMn / 1000).toFixed(2)}B`}
@@ -282,6 +289,7 @@ function OverviewPage() {
               value={`₹${(totalValueCr / 100000).toFixed(2)}L Cr`}
               delta={momValue}
             />
+            <Stat label="Avg ticket" value={fmtTicket(ticket)} delta={momTicket} />
             {topCategory && (
               <Link to="/dashboard/spending" className="block hover:opacity-80 transition-opacity">
                 <Stat label="Top category" value={topCategory.top.description} />
@@ -310,10 +318,20 @@ function OverviewPage() {
           </div>
         </div>
         <div className="mt-8">
-          <CardLabel>UPI trajectory · last 12 months</CardLabel>
-          <div className="mt-2 text-primary">
-            <Sparkline values={ecosystemTrend} height={72} />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <CardLabel>UPI trajectory · last 12 months</CardLabel>
+            <ChartMetricToggle value={trendView} onChange={setTrendView} />
           </div>
+          <div className="mt-2">
+            <ComboLegend view={trendView} />
+          </div>
+          <ComboTrendChart
+            data={ecosystemTrend}
+            view={trendView}
+            height={150}
+            showAxes={false}
+            gradientId="homeTrendFill"
+          />
         </div>
       </BentoCard>
 
