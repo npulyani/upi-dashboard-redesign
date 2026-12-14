@@ -110,13 +110,15 @@ export interface CircularRow {
   summary_at?: string | null;
   summary_status?: "pending" | "done" | "failed" | "skipped";
   /**
-   * When the row was first inserted (drives the 30-day "New" badge). Set by
+   * When the row was first inserted (drives the "New" badge, NEW_WINDOW_DAYS). Set by
    * the DB default on insert only — the fetch script's upsert must never
    * include this column (see scripts/fetch_npci_circulars.mjs) or every
    * re-fetch would reset it. Selected on the list query and in the search
    * corpus; absent on the detail fetch.
    */
   created_at?: string | null;
+  /** summary.tldr only — selected by the homepage "Latest circulars" query. */
+  tldr?: string | null;
 }
 
 export const MONTHS = [

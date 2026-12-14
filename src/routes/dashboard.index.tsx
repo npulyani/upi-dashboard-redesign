@@ -5,6 +5,7 @@ import { useDashboard } from "@/components/upi/DashboardContext";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { NewCircularsBanner } from "@/components/upi/NewCircularsBanner";
 import { WhereToNext } from "@/components/upi/WhereToNext";
+import { LatestCirculars } from "@/components/upi/circulars/LatestCirculars";
 import { Sparkline } from "@/components/upi/Sparkline";
 import { AppLogo } from "@/components/upi/AppLogo";
 import { RankMovers } from "@/components/upi/RankMovers";
@@ -268,7 +269,7 @@ function OverviewPage() {
 
       {/* Key stats, as metric tiles */}
       {current.length > 0 && (
-        <BentoCard className="col-span-12" tone="dark">
+        <BentoCard className="col-span-12 lg:col-span-8" tone="dark">
           <CardLabel className="text-background/60">This month in UPI</CardLabel>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
             <Stat
@@ -291,7 +292,7 @@ function OverviewPage() {
       )}
 
       {/* Hero */}
-      <BentoCard className="col-span-12 min-h-[280px] flex flex-col justify-between">
+      <BentoCard className="col-span-12 lg:col-span-8 min-h-[280px] flex flex-col justify-between">
         <div className="flex justify-between items-start gap-4">
           <div className="flex-1">
             <CardLabel>Total {metricLabel} — {month} {year}</CardLabel>
@@ -315,6 +316,11 @@ function OverviewPage() {
           </div>
         </div>
       </BentoCard>
+
+      {/* Latest circulars — pinned beside the "This month" and hero rows on
+          desktop (row 1 is the banner slot) so it sits above the fold at
+          1366×768; on mobile it follows the hero. */}
+      <LatestCirculars className="col-span-12 lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:row-span-2" />
 
       {/* Where to next — one card per section, each with a live data point */}
       <WhereToNext

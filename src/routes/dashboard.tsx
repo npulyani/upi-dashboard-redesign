@@ -3,7 +3,7 @@ import { CalendarDays, FileText, Home, LayoutGrid, ShoppingBag } from "lucide-re
 import { DashboardProvider, useDashboard } from "@/components/upi/DashboardContext";
 import { MetricToggle, MonthScrubber } from "@/components/upi/Controls";
 import { analytics } from "@/lib/analytics";
-import { useAvailableMonths } from "@/lib/upi/hooks";
+import { useAvailableMonths, useNewCircularsCount } from "@/lib/upi/hooks";
 import { allMonthsQuery } from "@/lib/upi/queryOptions";
 import type { Metric } from "@/lib/upi/types";
 
@@ -78,6 +78,9 @@ function Shell() {
     setMetric(m);
   };
   const pathname = useLocation({ select: (l) => l.pathname });
+  const newCirculars = useNewCircularsCount();
+  const badgeFor = (t: (typeof TABS)[number]) =>
+    t.href === "/dashboard/circulars" && newCirculars > 0 ? newCirculars : 0;
 
   // The month scrubber and value/volume toggle only govern the monthly-metrics
   // pages. Circulars is a document archive with its own controls (search + year
@@ -117,6 +120,14 @@ function Shell() {
                     }`}
                   >
                     {t.name}
+                    {badgeFor(t) > 0 && (
+                      <span
+                        className="ml-1.5 inline-flex min-w-[18px] h-[18px] px-1 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-semibold tabular-nums align-[1px]"
+                        aria-label={`${badgeFor(t)} new`}
+                      >
+                        {badgeFor(t)}
+                      </span>
+                    )}
                   </Link>
                 );
               })}
@@ -155,11 +166,19 @@ function Shell() {
                 }`}
               >
                 <span
-                  className={`flex items-center justify-center h-7 w-12 rounded-full transition-colors ${
+                  className={`relative flex items-center justify-center h-7 w-12 rounded-full transition-colors ${
                     active ? "bg-foreground/[0.07]" : ""
                   }`}
                 >
                   <Icon className="size-[18px]" aria-hidden strokeWidth={active ? 2.25 : 1.75} />
+                  {badgeFor(t) > 0 && (
+                    <span
+                      className="absolute -top-1 right-1.5 min-w-[16px] h-4 px-1 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground text-[9px] font-semibold tabular-nums"
+                      aria-label={`${badgeFor(t)} new`}
+                    >
+                      {badgeFor(t)}
+                    </span>
+                  )}
                 </span>
                 {t.short}
               </Link>

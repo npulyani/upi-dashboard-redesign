@@ -1,7 +1,13 @@
 import type { PostHog } from "posthog-js";
 
 /** Where a circular was opened from — sent as `source` on circular_opened. */
-export type CircularSource = "home_module" | "trending" | "list" | "search" | "related";
+export type CircularSource =
+  | "home_module"
+  | "banner"
+  | "trending"
+  | "list"
+  | "search"
+  | "related";
 
 export type HomeCard = "data" | "circulars" | "apps" | "year" | "spending";
 

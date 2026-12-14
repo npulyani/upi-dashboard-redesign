@@ -101,7 +101,13 @@ export function isFutureDeadline(deadline: string | null): boolean {
  */
 export const NEW_BADGE_EPOCH = Date.parse("2026-07-03T00:00:00Z");
 
-export function isNewCircular(createdAt: string | null | undefined, days = 30): boolean {
+/** How long a circular counts as "New": list badge, home banner, nav count. */
+export const NEW_WINDOW_DAYS = 14;
+
+export function isNewCircular(
+  createdAt: string | null | undefined,
+  days = NEW_WINDOW_DAYS,
+): boolean {
   if (!createdAt) return false;
   const parsed = Date.parse(createdAt);
   return (
