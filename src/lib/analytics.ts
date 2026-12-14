@@ -1,9 +1,17 @@
 import type { PostHog } from "posthog-js";
 
 /** Where a circular was opened from — sent as `source` on circular_opened. */
-export type CircularSource = "home_module" | "trending" | "list" | "search" | "related";
+export type CircularSource =
+  | "home_module"
+  | "banner"
+  | "trending"
+  | "list"
+  | "search"
+  | "related";
 
 export type HomeCard = "data" | "circulars" | "apps" | "year" | "spending";
+
+export type AppNavMethod = "next" | "prev" | "leaderboard";
 
 // Links into a circular pass their origin through router history state, so the
 // detail page (which fires circular_opened on mount) can report it.
@@ -61,6 +69,9 @@ export const analytics = {
   },
   appViewed(appName: string) {
     capture("app_viewed", { app_name: appName });
+  },
+  appNavigated(from: string, to: string, method: AppNavMethod) {
+    capture("app_navigated", { from, to, method });
   },
   shareClicked(method: "clipboard" | "download", success: boolean) {
     capture("share_clicked", { method, success });

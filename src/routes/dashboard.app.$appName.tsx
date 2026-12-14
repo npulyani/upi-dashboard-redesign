@@ -1,26 +1,24 @@
-import { useEffect, useMemo, useState } from "react";
-import { analytics } from "@/lib/analytics";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { analytics, type AppNavMethod } from "@/lib/analytics";
 import { createFileRoute, Link, redirect, useRouter } from "@tanstack/react-router";
 import { allMonthsQuery } from "@/lib/upi/queryOptions";
-import { buildAppSlugIndex, canonicalAppSlug, SITE_ORIGIN } from "@/lib/upi/slugs";
-import { ArrowLeft, Download, Star } from "lucide-react";
+import { appSlug, buildAppSlugIndex, canonicalAppSlug, SITE_ORIGIN } from "@/lib/upi/slugs";
+import { ChevronLeft, ChevronRight, Download, Star } from "lucide-react";
 import {
   Area,
   AreaChart,
   CartesianGrid,
-  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
+import { ComboLegend, ComboTrendChart } from "@/components/upi/ComboTrendChart";
+import { fmtTicket } from "@/lib/upi/chartMetric";
 import { SeasonalityHeatmap } from "@/components/upi/SeasonalityHeatmap";
 import { useDashboard } from "@/components/upi/DashboardContext";
-import { MetricToggle } from "@/components/upi/Controls";
-import { AppLink } from "@/components/upi/AppLink";
 import { AppLogo } from "@/components/upi/AppLogo";
-import { RankBadge } from "@/components/upi/RankBadge";
 import { formatIndianNumber, formatNumber } from "@/lib/upi/queries";
 import { useAllMonths, useMonthData, useSeasonalityMatrix, useMarketEvents } from "@/lib/upi/hooks";
 import {
@@ -97,7 +95,7 @@ function AppDeepDive() {
     [allMonths],
   );
   const decoded = appIndex.get(appName) ?? (loading ? "" : titleFromSlug(appName));
-  const { metric, setMetric, year, month } = useDashboard();
+  const { metric, year, month } = useDashboard();
 
   useEffect(() => {
     if (decoded) analytics.appViewed(decoded);
@@ -144,6 +142,11 @@ function AppDeepDive() {
     });
   }, [allMonths, decoded, metric]);
 
+  const comboHistory = useMemo(
+    () => history.map((h) => ({ label: h.label, volume_mn: h.cit_volume_mn, value_cr: h.cit_value_cr })),
+    [history],
+  );
+
   const appDomain = useMemo(
     () =>
       allMonths
@@ -187,19 +190,43 @@ function AppDeepDive() {
       : null;
   }, [monthRows, decoded]);
 
-  const neighbors = useMemo(() => {
+  // Rank ladder for the selected month + metric: this app and up to two
+  // either side. Drives the leaderboard and the previous/next controls.
+  const ladder = useMemo(() => {
     const sortedRows = ranked(monthRows, metric);
     const idx = sortedRows.findIndex((r) => r.app_name === decoded);
-    if (idx < 0) return [];
-    const around: { app: string; rank: number; domain: string | null }[] = [];
-    [-2, -1, 1, 2].forEach((off) => {
+    if (idx < 0) return { around: [] as LadderEntry[], prev: null, next: null };
+    const around: LadderEntry[] = [];
+    for (let off = -2; off <= 2; off++) {
       const t = sortedRows[idx + off];
       if (t) around.push({ app: t.app_name, rank: idx + off + 1, domain: t.logo_domain ?? null });
-    });
-    return around;
+    }
+    const entry = (i: number): LadderEntry | null => {
+      const t = sortedRows[i];
+      return t ? { app: t.app_name, rank: i + 1, domain: t.logo_domain ?? null } : null;
+    };
+    return { around, prev: entry(idx - 1), next: entry(idx + 1) };
   }, [monthRows, metric, decoded]);
+  const neighbors = useMemo(() => ladder.around.filter((n) => n.app !== decoded), [ladder, decoded]);
+  const trackNav = (to: string, method: AppNavMethod) => analytics.appNavigated(decoded, to, method);
 
-  // Seed rival from neighbors when they load (only once)
+  // Mobile strip: keep the current app centred (it's #3 of 5, often off-screen).
+  const stripRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strip = stripRef.current;
+    const cur = strip?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (strip && cur) {
+      strip.scrollLeft = cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2;
+    }
+  }, [ladder]);
+
+  // Prev/next and the leaderboard swap apps without remounting this page, so
+  // drop the old rival — it may be the app we just navigated to.
+  useEffect(() => {
+    setRivalApp(null);
+  }, [decoded]);
+
+  // Seed rival from neighbors when they load (only once per app)
   useEffect(() => {
     if (rivalApp === null && neighbors.length > 0) {
       setRivalApp(neighbors[0].app);
@@ -289,16 +316,31 @@ function AppDeepDive() {
 
   return (
     <div className="space-y-5">
-      {/* Back nav + actions */}
-      <div className="flex items-center justify-between">
-        <Link
-          to="/dashboard"
-          className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <ArrowLeft className="size-3.5" /> Back to dashboard
-        </Link>
+      {/* Breadcrumb + prev/next + actions */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <nav
+            aria-label="Breadcrumb"
+            className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground min-w-0"
+          >
+            <ol className="flex items-center gap-1.5">
+              <li>
+                <Link to="/dashboard/data" className="hover:text-foreground transition-colors">
+                  All apps
+                </Link>
+              </li>
+              <li aria-hidden>›</li>
+              <li aria-current="page" className="text-foreground truncate">
+                {decoded}
+              </li>
+            </ol>
+          </nav>
+          <div className="flex items-center gap-1 shrink-0">
+            <RankStep entry={ladder.prev} dir="prev" onNavigate={trackNav} />
+            <RankStep entry={ladder.next} dir="next" onNavigate={trackNav} />
+          </div>
+        </div>
         <div className="flex items-center gap-2">
-          <MetricToggle metric={metric} onChange={setMetric} />
           <button
             onClick={exportCsv}
             className="flex items-center gap-2 px-4 py-2 rounded-full bg-foreground text-background text-xs font-medium hover:opacity-90 transition-opacity"
@@ -307,6 +349,19 @@ function AppDeepDive() {
           </button>
         </div>
       </div>
+
+      {/* Mobile leaderboard strip (desktop shows the sidebar card) */}
+      {ladder.around.length > 1 && (
+        <div ref={stripRef} className="lg:hidden relative -mx-6 px-6 overflow-x-auto">
+          <ol className="flex gap-2 w-max">
+            {ladder.around.map((n) => (
+              <li key={n.app}>
+                <LadderLink entry={n} current={n.app === decoded} onNavigate={trackNav} compact />
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
 
       <div className="grid grid-cols-12 gap-5">
         {/* Hero */}
@@ -332,6 +387,12 @@ function AppDeepDive() {
                 <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Share</p>
                 <p className="font-serif text-3xl mt-1">{stats?.latest.share.toFixed(2)}%</p>
               </div>
+              <div title="Average transaction size: value ÷ volume">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Avg ticket</p>
+                <p className="font-serif text-3xl mt-1">
+                  {stats?.latest.ticket ? fmtTicket(stats.latest.ticket) : "—"}
+                </p>
+              </div>
               <div title="Value share ÷ volume share — above 1× skews to high-ticket transactions">
                 <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Premium</p>
                 <p className="font-serif text-3xl mt-1">{premium !== null ? `${premium.toFixed(2)}×` : "—"}</p>
@@ -345,8 +406,24 @@ function AppDeepDive() {
           </div>
         </BentoCard>
 
+        <div className="col-span-12 lg:col-span-4 flex flex-col gap-5">
+        {/* Leaderboard sidebar (desktop) */}
+        {ladder.around.length > 1 && (
+          <BentoCard className="hidden lg:block" delay={60}>
+            <CardLabel>
+              Leaderboard · {month} {year} · {metric === "volume" ? "volume" : "value"}
+            </CardLabel>
+            <ol className="mt-3 space-y-1">
+              {ladder.around.map((n) => (
+                <li key={n.app}>
+                  <LadderLink entry={n} current={n.app === decoded} onNavigate={trackNav} />
+                </li>
+              ))}
+            </ol>
+          </BentoCard>
+        )}
         {/* Provider profile */}
-        <BentoCard className="col-span-12 lg:col-span-4 min-h-[300px] flex flex-col gap-4" delay={80}>
+        <BentoCard className="flex-1 min-h-[300px] flex flex-col gap-4" delay={80}>
           <div>
             <CardLabel>Provider profile</CardLabel>
             {profile ? (
@@ -374,13 +451,15 @@ function AppDeepDive() {
             )}
           </div>
         </BentoCard>
+        </div>
 
         {/* Full history chart with event annotations */}
         <BentoCard className="col-span-12 min-h-[420px]" delay={140}>
           <CardLabel>Full history · since Jan 2021</CardLabel>
-          <h3 className="font-serif text-2xl mt-1 mb-4">
-            {metric === "volume" ? "Transaction volume" : "Transaction value"} trajectory
-          </h3>
+          <h3 className="font-serif text-2xl mt-1">Volume and value trajectory</h3>
+          <div className="mt-2 mb-3">
+            <ComboLegend />
+          </div>
           {appEvents.length > 0 && (
             <div className="mb-3 flex flex-wrap gap-3">
               {Object.entries(EVENT_CATEGORY_COLORS).map(([cat, color]) => (
@@ -391,76 +470,19 @@ function AppDeepDive() {
               ))}
             </div>
           )}
-          <div className="h-[320px] w-full text-primary">
-            <ResponsiveContainer>
-              <AreaChart data={history} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="appFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="currentColor" stopOpacity={0.25} />
-                    <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid stroke="var(--color-border)" strokeDasharray="2 4" vertical={false} />
-                <XAxis
-                  dataKey="label"
-                  stroke="var(--color-muted-foreground)"
-                  tick={{ fontSize: 10, fontFamily: "var(--font-mono)" }}
-                  axisLine={false}
-                  tickLine={false}
-                  interval={Math.max(0, Math.floor(history.length / 10))}
-                />
-                <YAxis
-                  stroke="var(--color-muted-foreground)"
-                  tick={{ fontSize: 10, fontFamily: "var(--font-mono)" }}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={(v) => formatNumber(v as number)}
-                  width={50}
-                />
-                <Tooltip
-                  contentStyle={{
-                    borderRadius: 12,
-                    border: "1px solid var(--color-border)",
-                    background: "var(--color-card)",
-                    fontSize: 12,
-                  }}
-                  formatter={(v: number) => [
-                    metric === "volume" ? `${(v as number).toFixed(1)}M` : `₹${formatIndianNumber(v as number)} Cr`,
-                    metricLabel,
-                  ]}
-                />
-                <ReferenceLine
-                  x={selectedPoint?.label}
-                  stroke="currentColor"
-                  strokeWidth={1}
-                  strokeDasharray="3 3"
-                  strokeOpacity={0.5}
-                />
-                {appEvents.map((e) => (
-                  <ReferenceLine
-                    key={e.event_date}
-                    x={eventMonthLabel(e)}
-                    stroke={EVENT_CATEGORY_COLORS[e.category]}
-                    strokeWidth={1.5}
-                    strokeOpacity={0.8}
-                    label={{
-                      value: "●",
-                      position: "top",
-                      fill: EVENT_CATEGORY_COLORS[e.category],
-                      fontSize: 8,
-                    }}
-                  />
-                ))}
-                <Area
-                  type="monotone"
-                  dataKey={metric === "volume" ? "cit_volume_mn" : "cit_value_cr"}
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  fill="url(#appFill)"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
+          <ComboTrendChart
+            data={comboHistory}
+            refLines={[
+              ...(selectedPoint
+                ? [{ x: selectedPoint.label, color: "currentColor", dashed: true }]
+                : []),
+              ...appEvents.map((e) => ({
+                x: eventMonthLabel(e),
+                color: EVENT_CATEGORY_COLORS[e.category],
+                dot: true,
+              })),
+            ]}
+          />
           {/* Key moments — inline below chart, hidden when no events */}
           {appEvents.length > 0 && (
             <div className="mt-6 pt-5 border-t border-foreground/5">
@@ -525,34 +547,8 @@ function AppDeepDive() {
           </BentoCard>
         )}
 
-        {/* Neighbors */}
-        <BentoCard className="col-span-12 lg:col-span-5 min-h-[300px]" delay={260}>
-          <CardLabel>Movers around #{stats?.latest.rank ?? "—"} · {month} {year}</CardLabel>
-          <h3 className="font-serif text-2xl mt-1 mb-4">Direct neighbors</h3>
-          <ul className="space-y-2">
-            {neighbors.map((n) => (
-              <li
-                key={n.app}
-                className="flex items-center justify-between gap-3 py-2 border-b border-foreground/[0.04] last:border-0"
-              >
-                <span className="font-mono text-xs text-muted-foreground w-8">
-                  #{String(n.rank).padStart(2, "0")}
-                </span>
-                <span className="flex-1 font-medium text-sm inline-flex items-center gap-2.5">
-                  <AppLogo app={n.app} domain={n.domain} size={22} />
-                  <AppLink app={n.app} />
-                </span>
-                <RankBadge delta={n.rank < (stats?.latest.rank ?? 0) ? 1 : -1} />
-              </li>
-            ))}
-            {neighbors.length === 0 && (
-              <li className="text-sm text-muted-foreground">No direct neighbors found.</li>
-            )}
-          </ul>
-        </BentoCard>
-
         {/* Share trajectory */}
-        <BentoCard className="col-span-12 lg:col-span-7" delay={320}>
+        <BentoCard className="col-span-12" delay={320}>
           <CardLabel>Market share trajectory</CardLabel>
           <h3 className="font-serif text-2xl mt-1 mb-4">Slice of the ecosystem</h3>
           <div className="h-[160px] w-full text-primary">
@@ -705,6 +701,84 @@ function AppDeepDive() {
         )}
       </div>
     </div>
+  );
+}
+
+type LadderEntry = { app: string; rank: number; domain: string | null };
+
+function RankStep({
+  entry,
+  dir,
+  onNavigate,
+}: {
+  entry: LadderEntry | null;
+  dir: "prev" | "next";
+  onNavigate: (to: string, method: AppNavMethod) => void;
+}) {
+  const Icon = dir === "prev" ? ChevronLeft : ChevronRight;
+  const cls =
+    "size-8 inline-flex items-center justify-center rounded-full ring-1 ring-black/5 bg-card transition-colors";
+  if (!entry) {
+    return (
+      <span className={`${cls} opacity-30`} aria-hidden>
+        <Icon className="size-4" />
+      </span>
+    );
+  }
+  const label = `${dir === "prev" ? "Previous" : "Next"} app: #${entry.rank} ${entry.app}`;
+  return (
+    <Link
+      to="/dashboard/app/$appName"
+      params={{ appName: appSlug(entry.app) }}
+      onClick={() => onNavigate(entry.app, dir)}
+      aria-label={label}
+      title={label}
+      className={`${cls} hover:bg-foreground/[0.06]`}
+    >
+      <Icon className="size-4" />
+    </Link>
+  );
+}
+
+function LadderLink({
+  entry,
+  current,
+  onNavigate,
+  compact = false,
+}: {
+  entry: LadderEntry;
+  current: boolean;
+  onNavigate: (to: string, method: AppNavMethod) => void;
+  compact?: boolean;
+}) {
+  const body = (
+    <>
+      <span className="font-mono text-xs text-muted-foreground">
+        #{String(entry.rank).padStart(2, "0")}
+      </span>
+      <AppLogo app={entry.app} domain={entry.domain} size={compact ? 18 : 22} />
+      <span className={`text-sm truncate ${current ? "font-semibold" : "font-medium"}`}>{entry.app}</span>
+    </>
+  );
+  const base = compact
+    ? "flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 ring-1 ring-black/5"
+    : "flex items-center gap-3 rounded-xl px-2 py-2";
+  if (current) {
+    return (
+      <div aria-current="page" className={`${base} bg-foreground/[0.06]`}>
+        {body}
+      </div>
+    );
+  }
+  return (
+    <Link
+      to="/dashboard/app/$appName"
+      params={{ appName: appSlug(entry.app) }}
+      onClick={() => onNavigate(entry.app, "leaderboard")}
+      className={`${base} ${compact ? "bg-card" : ""} hover:bg-foreground/[0.04] transition-colors`}
+    >
+      {body}
+    </Link>
   );
 }
 

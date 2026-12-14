@@ -19,6 +19,7 @@ import {
   circularsInfiniteQuery,
   circularYearsQuery,
   newCircularsCountQuery,
+  latestCircularsQuery,
   CircularFamilyMember,
   SearchQuery,
 } from "./circularsQueryOptions";
@@ -142,7 +143,13 @@ export function useCircularYears() {
   return data ?? EMPTY_YEARS;
 }
 
-/** Count of circulars added to the dashboard in the last 30 days — homepage banner. */
+/** Newest circulars by publication date, with their summary one-liner — homepage module + banner. */
+export function useLatestCirculars(limit = 3) {
+  const { data, isPending } = useQuery(latestCircularsQuery(limit));
+  return { rows: data ?? EMPTY_CIRCULARS, isPending };
+}
+
+/** Count of circulars added in the last NEW_WINDOW_DAYS — homepage banner + nav badge. */
 export function useNewCircularsCount(): number {
   const { data } = useQuery(newCircularsCountQuery());
   return data ?? 0;

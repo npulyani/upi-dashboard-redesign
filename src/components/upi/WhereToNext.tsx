@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { AppLogo } from "@/components/upi/AppLogo";
 import { useCircularsInfinite, useNewCircularsCount } from "@/lib/upi/hooks";
-import { circularDisplayName } from "@/lib/upi/circularText";
+import { circularDisplayName, NEW_WINDOW_DAYS } from "@/lib/upi/circularText";
 import { analytics, type HomeCard } from "@/lib/analytics";
 import { appSlug } from "@/lib/upi/slugs";
 
@@ -113,7 +113,7 @@ export function WhereToNext({ latest, topApps, metricLabel, ytd, topCategory }: 
               </div>
               <div>
                 <p className="font-serif text-3xl leading-none tabular-nums">{newCount}</p>
-                <p className="mt-1.5 text-sm text-muted-foreground">new in the last 30 days</p>
+                <p className="mt-1.5 text-sm text-muted-foreground">new in the last {NEW_WINDOW_DAYS} days</p>
               </div>
               {latestCircular ? (
                 <p className="text-xs leading-snug">

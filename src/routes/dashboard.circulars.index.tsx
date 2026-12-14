@@ -21,6 +21,7 @@ import {
   sortForQuery,
 } from "@/lib/upi/circularSearchQuery";
 import { circularSlug } from "@/lib/upi/slugs";
+import { NEW_WINDOW_DAYS } from "@/lib/upi/circularText";
 import { analytics } from "@/lib/analytics";
 
 export const Route = createFileRoute("/dashboard/circulars/")({
@@ -241,7 +242,7 @@ function CircularsPage() {
       <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
         <Badge className="text-[10px]">New</Badge>
         <span>
-          — added to this dashboard within the last 30 days. Circulars are fetched automatically
+          — added to this dashboard within the last {NEW_WINDOW_DAYS} days. Circulars are fetched automatically
           from npci.org.in every two days.
         </span>
       </div>

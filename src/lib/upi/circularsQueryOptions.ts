@@ -1,7 +1,7 @@
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { supabase } from "../supabase";
 import { CircularRow } from "./types";
-import { NEW_BADGE_EPOCH } from "./circularText";
+import { NEW_BADGE_EPOCH, NEW_WINDOW_DAYS } from "./circularText";
 import type { SearchQuery } from "./circularSearchQuery";
 
 const HOUR = 60 * 60 * 1000;
@@ -145,10 +145,10 @@ export const circularQuery = (key: string) =>
     staleTime: HOUR,
   });
 
-// Homepage "new circulars" banner. Same 30-day-since-created_at window as the
-// list page's "New" badge (isNewCircular) — count-only via head:true so the
-// banner never pulls circular rows just to show a number.
-async function fetchNewCircularsCount(days = 30): Promise<number> {
+// Homepage banner + nav badge. Same NEW_WINDOW_DAYS-since-created_at window as
+// the list page's "New" badge (isNewCircular) — count-only via head:true so it
+// never pulls circular rows just to show a number.
+async function fetchNewCircularsCount(days = NEW_WINDOW_DAYS): Promise<number> {
   const threshold = Math.max(NEW_BADGE_EPOCH, Date.now() - days * 86_400_000);
   const { count, error } = await supabase
     .from("npci_circulars")
@@ -157,6 +157,26 @@ async function fetchNewCircularsCount(days = 30): Promise<number> {
   if (error) throw error;
   return count ?? 0;
 }
+
+// Homepage "Latest circulars" module: the newest few by publication date, with
+// just the summary's one-liner (PostgREST json path + alias), not the full jsonb.
+async function fetchLatestCirculars(limit: number): Promise<CircularRow[]> {
+  const { data, error } = await supabase
+    .from("npci_circulars")
+    .select(`${CIRCULAR_LIST_COLUMNS}, tldr:summary->>tldr`)
+    .order("doc_date", { ascending: false, nullsFirst: false })
+    .order("id", { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []) as unknown as CircularRow[];
+}
+
+export const latestCircularsQuery = (limit = 3) =>
+  queryOptions({
+    queryKey: ["upi", "latestCirculars", limit],
+    queryFn: () => fetchLatestCirculars(limit),
+    staleTime: HOUR,
+  });
 
 export const newCircularsCountQuery = () =>
   queryOptions({
