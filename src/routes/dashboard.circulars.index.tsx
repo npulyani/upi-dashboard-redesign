@@ -239,6 +239,8 @@ function CircularsPage() {
         </p>
       </div>
 
+      <SubscribeCard />
+
       <CircularSearchBox
         value={rawSearch}
         onChange={setRawSearch}
@@ -298,8 +300,6 @@ function CircularsPage() {
           </span>
         )}
       </div>
-
-      <SubscribeCard />
 
       <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
         <Badge className="text-[10px]">New</Badge>
