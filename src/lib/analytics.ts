@@ -7,7 +7,10 @@ export type CircularSource =
   | "trending"
   | "list"
   | "search"
+  | "suggestion"
   | "related";
+
+export type TopicFilterMethod = "chips" | "search_panel" | "circular_page";
 
 export type HomeCard = "data" | "circulars" | "apps" | "year" | "spending";
 
@@ -97,6 +100,9 @@ export const analytics = {
   },
   circularYearFilterChanged(year: number | null) {
     capture("circular_year_filter_changed", { year: year ?? "all" });
+  },
+  circularTopicFilterChanged(topic: string | null, method: TopicFilterMethod) {
+    capture("circular_topic_filter_changed", { topic: topic ?? "all", method });
   },
   circularOpened(ocNumber: string, source?: CircularSource) {
     capture("circular_opened", source ? { oc_number: ocNumber, source } : { oc_number: ocNumber });

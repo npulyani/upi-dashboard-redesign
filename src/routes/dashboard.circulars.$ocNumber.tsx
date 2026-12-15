@@ -10,6 +10,9 @@ import { ArrowLeft, CornerDownRight, FileText } from "lucide-react";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { CircularTextView } from "@/components/upi/circulars/CircularTextView";
 import { SmartSummaryCard } from "@/components/upi/circulars/SmartSummaryCard";
+import { RelatedCirculars } from "@/components/upi/circulars/RelatedCirculars";
+import { topicForCategory } from "@/lib/upi/circularTopics";
+import { circularRouteKey } from "@/lib/upi/circularsQueryOptions";
 import { useCircular, useCircularFamily } from "@/lib/upi/hooks";
 import { circularDisplayName } from "@/lib/upi/circularText";
 import { supabase } from "@/lib/supabase";
@@ -98,6 +101,7 @@ function CircularDetailPage() {
   }
 
   const title = circularDisplayName(circular);
+  const topic = topicForCategory(circular.summary?.category);
   const hasContent = circular.ocr_status === "done" && !!circular.content_text;
 
   // Cross-reference, both directions — every circular (including addenda) is
@@ -118,6 +122,16 @@ function CircularDetailPage() {
           {formatDocDate(circular.doc_date)}
           {circular.doc_reference ? ` · Ref ${circular.doc_reference}` : ""}
         </p>
+        {topic && (
+          <Link
+            to="/dashboard/circulars"
+            search={{ topic: topic.id }}
+            onClick={() => analytics.circularTopicFilterChanged(topic.id, "circular_page")}
+            className="mt-3 inline-flex items-center rounded-full bg-primary/10 text-primary px-3 py-1 text-xs font-medium hover:bg-primary/15 transition-colors"
+          >
+            {topic.label}
+          </Link>
+        )}
         {isAddendum && (
           <Link
             to="/dashboard/circulars/$ocNumber"
@@ -164,6 +178,8 @@ function CircularDetailPage() {
       </BentoCard>
 
       <SmartSummaryCard circular={circular} />
+
+      <RelatedCirculars routeKey={circularRouteKey(circular)} />
 
       <BentoCard>
         <CardLabel>Circular text</CardLabel>
