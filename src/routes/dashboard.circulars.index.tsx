@@ -224,7 +224,10 @@ function CircularsPage() {
     <div className="space-y-5">
       <div>
         <CardLabel>NPCI · Official circulars</CardLabel>
-        <h1 className="font-serif text-3xl lg:text-4xl mt-1">Circulars</h1>
+        <div className="mt-1 flex items-center justify-between gap-3">
+          <h1 className="font-serif text-3xl lg:text-4xl">Circulars</h1>
+          <SubscribeCard variant="compact" />
+        </div>
         <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
           Every official NPCI UPI circular, as published on{" "}
           <a
@@ -238,8 +241,6 @@ function CircularsPage() {
           .
         </p>
       </div>
-
-      <SubscribeCard />
 
       <CircularSearchBox
         value={rawSearch}

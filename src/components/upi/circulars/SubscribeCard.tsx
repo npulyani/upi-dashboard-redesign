@@ -29,7 +29,12 @@ const ROLES = ["Compliance", "Product", "Engineering", "Founder", "Analyst", "Le
 
 type Status = "idle" | "submitting" | "done";
 
-export function SubscribeCard() {
+/**
+ * `card` — the full-width "Never miss a circular" card.
+ * `compact` — a small widget for a page header row: on phones just a
+ * Subscribe button, from `sm` up a short line of copy beside it.
+ */
+export function SubscribeCard({ variant = "card" }: { variant?: "card" | "compact" }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -91,22 +96,41 @@ export function SubscribeCard() {
 
   return (
     <>
-      <BentoCard className="!p-5 lg:!p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="flex items-start gap-3 flex-1">
-            <Mail className="size-5 mt-0.5 shrink-0 text-muted-foreground" aria-hidden />
-            <div>
-              <h2 className="font-serif text-lg leading-snug">Never miss a circular</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Get every new NPCI circular in your inbox — summary, full text and the original PDF.
-              </p>
-            </div>
+      {variant === "compact" ? (
+        <div className="flex items-center gap-4 shrink-0 rounded-3xl bg-card ring-1 ring-black/10 shadow-sm p-2 sm:pl-5">
+          <div className="hidden sm:flex items-center gap-3">
+            <Mail className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+            <span>
+              <span className="font-serif text-lg leading-tight">Never miss a circular</span>
+              <span className="block text-sm text-muted-foreground">
+                New circulars in your inbox
+              </span>
+            </span>
           </div>
-          <Button className="shrink-0 sm:self-center" onClick={() => handleOpenChange(true)}>
+          <Button className="rounded-2xl h-10 px-5" onClick={() => handleOpenChange(true)}>
+            <Mail className="size-4 sm:hidden" aria-hidden />
             Subscribe
           </Button>
         </div>
-      </BentoCard>
+      ) : (
+        <BentoCard className="!p-5 lg:!p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="flex items-start gap-3 flex-1">
+              <Mail className="size-5 mt-0.5 shrink-0 text-muted-foreground" aria-hidden />
+              <div>
+                <h2 className="font-serif text-lg leading-snug">Never miss a circular</h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Get every new NPCI circular in your inbox — summary, full text and the original
+                  PDF.
+                </p>
+              </div>
+            </div>
+            <Button className="shrink-0 sm:self-center" onClick={() => handleOpenChange(true)}>
+              Subscribe
+            </Button>
+          </div>
+        </BentoCard>
+      )}
 
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-md">
