@@ -15,6 +15,8 @@ import {
 } from "./queryOptions";
 import {
   circularFamilyIndexQuery,
+  circularMetaIndexQuery,
+  type CircularMeta,
   circularQuery,
   circularsInfiniteQuery,
   circularYearsQuery,
@@ -23,6 +25,7 @@ import {
   CircularFamilyMember,
   SearchQuery,
 } from "./circularsQueryOptions";
+import type { CircularTopicId } from "./circularTopics";
 import { circularsSearchEngineQuery } from "./circularsSearch";
 import {
   AvailableMonth,
@@ -118,8 +121,9 @@ export function useCircularsInfinite(
   year: number | null,
   search: SearchQuery | null,
   enabled = true,
+  topic: CircularTopicId | null = null,
 ) {
-  const query = useInfiniteQuery({ ...circularsInfiniteQuery(year, search), enabled });
+  const query = useInfiniteQuery({ ...circularsInfiniteQuery(year, search, topic), enabled });
   const rows = useMemo(() => query.data?.pages.flat() ?? EMPTY_CIRCULARS, [query.data]);
   return { rows, ...query };
 }
@@ -147,6 +151,14 @@ export function useCircularYears() {
 export function useLatestCirculars(limit = 3) {
   const { data, isPending } = useQuery(latestCircularsQuery(limit));
   return { rows: data ?? EMPTY_CIRCULARS, isPending };
+}
+
+const EMPTY_META: CircularMeta[] = [];
+
+/** Lightweight metadata for every circular, incl. summary category + references. */
+export function useCircularMetaIndex(enabled = true) {
+  const { data } = useQuery({ ...circularMetaIndexQuery(), enabled });
+  return data ?? EMPTY_META;
 }
 
 /** Count of circulars added in the last NEW_WINDOW_DAYS — homepage banner + nav badge. */

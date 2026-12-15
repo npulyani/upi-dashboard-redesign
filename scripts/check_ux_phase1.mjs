@@ -15,6 +15,7 @@ const out = await build({
     contents: `
       export * from "./src/lib/upi/slugs.ts";
       export * from "./src/lib/upi/circularSearchQuery.ts";
+      export * from "./src/lib/upi/circularTopics.ts";
     `,
     resolveDir: root,
     loader: "ts",
@@ -89,5 +90,20 @@ eq("canonical app stray %", mod.canonicalAppSlug("100%25 Pay"), "100-pay");
 const index = mod.buildAppSlugIndex(["PhonePe", "J&K Bank"]);
 eq("index lookup", index.get("j-and-k-bank"), "J&K Bank");
 
-console.log(fail ? `${fail} failure(s)` : "all Phase 1 helper checks OK");
+// Phase 3: circular topics + reference matching.
+eq("topic count", mod.CIRCULAR_TOPICS.length <= 8, true);
+eq("topic for category", mod.topicForCategory("mandates/autopay")?.id, "autopay");
+eq("unmapped category", mod.topicForCategory("onboarding"), null);
+eq("topic by id", mod.topicById("limits")?.label, "Limits");
+eq("bad topic id", mod.topicById("nope"), null);
+for (const [ref, want] of [
+  ["OC 149", "OC 149"],
+  ["oc-149a", "OC 149A"],
+  ["OC149", "OC 149"],
+  ["NPCI/UPI/OC-99/2020-21", null],
+]) {
+  eq(`normalizeOcRef ${ref}`, mod.normalizeOcRef(ref), want);
+}
+
+console.log(fail ? `${fail} failure(s)` : "all UX helper checks OK");
 process.exit(fail ? 1 : 0);

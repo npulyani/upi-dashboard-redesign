@@ -3,6 +3,7 @@ import { supabase } from "../supabase";
 import { CircularRow } from "./types";
 import { NEW_BADGE_EPOCH, NEW_WINDOW_DAYS } from "./circularText";
 import type { SearchQuery } from "./circularSearchQuery";
+import { topicById, type CircularTopicId } from "./circularTopics";
 
 const HOUR = 60 * 60 * 1000;
 
@@ -47,6 +48,41 @@ async function fetchCircularFamilyIndex(): Promise<CircularFamilyMember[]> {
   return (data ?? []) as CircularFamilyMember[];
 }
 
+// Every circular's lightweight metadata + its summary category and references
+// (~250 rows, a few KB). Drives topic filtering of keyword-search results,
+// search suggestions' empty state, and the detail page's related-circulars
+// panel ("referenced by" needs the whole table's references).
+export interface CircularMeta {
+  id: number;
+  oc_number: string | null;
+  oc_base: string | null;
+  oc_name: string | null;
+  file_name: string;
+  doc_reference: string | null;
+  doc_date: string | null;
+  created_at: string | null;
+  category: string | null;
+  refs: string[] | null;
+}
+
+async function fetchCircularMetaIndex(): Promise<CircularMeta[]> {
+  const { data, error } = await supabase
+    .from("npci_circulars")
+    .select(
+      "id, oc_number, oc_base, oc_name, file_name, doc_reference, doc_date, created_at, category:summary->>category, refs:summary->references",
+    )
+    .order("doc_date", { ascending: false, nullsFirst: false });
+  if (error) throw error;
+  return (data ?? []) as unknown as CircularMeta[];
+}
+
+export const circularMetaIndexQuery = () =>
+  queryOptions({
+    queryKey: ["upi", "circularMetaIndex"],
+    queryFn: fetchCircularMetaIndex,
+    staleTime: HOUR,
+  });
+
 export const circularFamilyIndexQuery = () =>
   queryOptions({
     queryKey: ["upi", "circularFamilyIndex"],
@@ -58,10 +94,12 @@ async function fetchCircularsPage({
   pageParam,
   year,
   search,
+  topic,
 }: {
   pageParam: number;
   year: number | null;
   search: SearchQuery | null;
+  topic: CircularTopicId | null;
 }): Promise<CircularRow[]> {
   // Browse + OC-number lookup only. Free-text keyword search never reaches
   // this query — it runs entirely in the browser over the downloaded corpus
@@ -80,13 +118,21 @@ async function fetchCircularsPage({
   if (search?.mode === "oc_number") {
     q = q.eq("oc_base", search.base);
   }
+  const t = topicById(topic);
+  if (t) {
+    q = q.in("summary->>category", [...t.categories]);
+  }
 
   const { data, error } = await q;
   if (error) throw error;
   return (data ?? []) as CircularRow[];
 }
 
-export function circularsInfiniteQuery(year: number | null, search: SearchQuery | null) {
+export function circularsInfiniteQuery(
+  year: number | null,
+  search: SearchQuery | null,
+  topic: CircularTopicId | null = null,
+) {
   return infiniteQueryOptions({
     queryKey: [
       "upi",
@@ -94,8 +140,9 @@ export function circularsInfiniteQuery(year: number | null, search: SearchQuery 
       year ?? "all",
       search?.mode ?? "none",
       search?.mode === "oc_number" ? search.base : (search?.term ?? ""),
+      topic ?? "all-topics",
     ],
-    queryFn: ({ pageParam }) => fetchCircularsPage({ pageParam, year, search }),
+    queryFn: ({ pageParam }) => fetchCircularsPage({ pageParam, year, search, topic }),
     initialPageParam: 0,
     getNextPageParam: (lastPage, allPages) =>
       lastPage.length < CIRCULARS_PAGE_SIZE ? undefined : allPages.length * CIRCULARS_PAGE_SIZE,
