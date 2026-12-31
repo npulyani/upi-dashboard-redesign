@@ -7,7 +7,8 @@ Written 31 Dec 2026. Covers getting both RBI datasets into the database and keep
 - [x] Fetch and check all of 2025 and 2026 (Dec 2026 is not published yet)
 - [x] Save as CSV in `data/rbi/`
 - [x] PR 1: tables and scripts written, dry run clean
-- [ ] PR 1: run the migration, load the database
+- [x] PR 1: run the migration, load the database
+- [x] Bank logos
 - [ ] PR 2: monthly automation
 - [ ] PR 3: query layer
 - [ ] Later: insights and charts
@@ -52,6 +53,10 @@ Store a stable `bank_key` so renames do not break a bank's history.
 - Shinhan Bank starts in Oct 2026.
 
 An unknown bank name should stop the load until it is mapped.
+
+### Bank logos
+
+`public/bank-logos/<bank_key>.png`, one per bank, saved from the addresses in `data/rbi/bank_logo_sources.csv` on 31 Dec 2026. When adding a bank to `rbiMaps.mjs`, add its logo too. Show initials if a file is missing, as `AppLogo` does. About a dozen are only 16 px, so keep logos small (26 px or less) unless replaced with better files.
 
 ### New cards
 

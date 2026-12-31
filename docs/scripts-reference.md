@@ -21,7 +21,7 @@ Run `supabase/migrations/add_rbi_data.sql` first. Background: `docs/rbi-data-pla
 - **`fetch_rbi.mjs`** — per-month update: fetches RBI's national payment series into `rbi_psi_monthly` and bank-wise card statistics into `rbi_banks`/`rbi_bank_card_stats`. Takes `--year`/`--month` (both required). Also applies RBI's revisions to the previous month and the year-ago month. If a report isn't published yet it prints "No data returned" and exits 0.
 - **`fetch_rbi_all.mjs`** — full load, Dec 2024 → latest published month. Works out the end month itself. Compares the result with the snapshot in `data/rbi/`; `--write-csv` refreshes that snapshot.
 - **`rbi.mjs`** — shared helper: page lookup, parsing, checks and upserts.
-- **`rbiMaps.mjs`** — the series, columns and banks we accept. The scripts stop without writing if RBI adds or renames one; update this file and re-run.
+- **`rbiMaps.mjs`** — the series, columns and banks we accept. The scripts stop without writing if RBI adds or renames one; update this file, add the logo for any new bank to `public/bank-logos/`, and re-run.
 
 ## Circulars pipeline (run in this order)
 
