@@ -27,6 +27,14 @@ import {
   circularRouteKey,
 } from "./circularsQueryOptions";
 import type { CircularTopicId } from "./circularTopics";
+import {
+  buildRbiBankCards,
+  groupRbiNational,
+  type RbiBankRow,
+  type RbiNationalPoint,
+  type RbiSeriesKey,
+} from "./rbi";
+import { rbiBankCardsQuery, rbiNationalQuery } from "./rbiQueryOptions";
 import { circularsSearchEngineQuery } from "./circularsSearch";
 import {
   AvailableMonth,
@@ -115,6 +123,29 @@ export function useP2PM() {
 export function useMccData() {
   const { data, isPending } = useQuery(mccDataQuery());
   return { mccRows: data ?? EMPTY_MCC, isPending };
+}
+
+const EMPTY_RBI_NATIONAL: RbiNationalPoint[] = [];
+const EMPTY_RBI_BANKS: RbiBankRow[] = [];
+
+/**
+ * National RBI series by key (see RBI_SERIES), oldest month first. The map is
+ * empty while loading and on error, so hide the section when it is.
+ */
+export function useRbiNational(keys: readonly RbiSeriesKey[]) {
+  const { data, isPending, isError } = useQuery(rbiNationalQuery(keys));
+  const series = useMemo(() => groupRbiNational(data ?? EMPTY_RBI_NATIONAL), [data]);
+  return { series, isPending, isError };
+}
+
+/**
+ * Bank-wise card history with spend, net cards added and jump flags. `latest`
+ * is null while loading and on error, so hide the section when it is.
+ */
+export function useRbiBankCards() {
+  const { data, isPending, isError } = useQuery(rbiBankCardsQuery());
+  const cards = useMemo(() => buildRbiBankCards(data ?? EMPTY_RBI_BANKS), [data]);
+  return { ...cards, isPending, isError };
 }
 
 /** Paginated NPCI circulars, refetching from page 0 whenever year/search change. */
