@@ -62,7 +62,7 @@ export const Route = createFileRoute("/dashboard/app/$appName")({
     const name = loaderData?.name ?? titleFromSlug(params.appName);
     const snapshot = loaderData?.snapshot ?? null;
     return pageHead({
-      title: `${name} UPI Market Share & Transactions${snapshot ? ` (${snapshot.month} ${snapshot.year})` : ""}`,
+      title: `${name} UPI Market Share & Transactions`,
       description: appDescription(name, snapshot),
       path: `/dashboard/app/${params.appName}`,
     });

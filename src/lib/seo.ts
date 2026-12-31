@@ -1,7 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { allMonthsQuery, latestMonthQuery, type MonthBucket } from "@/lib/upi/queryOptions";
+import { allMonthsQuery, type MonthBucket } from "@/lib/upi/queryOptions";
 import { appSlug, SITE_ORIGIN } from "@/lib/upi/slugs";
-import { NUM_TO_MONTH } from "@/lib/upi/types";
 
 export const SITE_NAME = "State of UPI";
 
@@ -56,14 +55,8 @@ export function clip(text: string, max: number): string {
   return `${cut.slice(0, space > 0 ? space : undefined).replace(/[\s,;:.–-]+$/, "")}…`;
 }
 
-// Route loaders read these from the query cache only. A page's head must never
-// hold up navigation, so before the data arrives titles just omit the month.
-
-/** " (Nov 2026)" for the newest month of data, or "" if it isn't cached yet. */
-export function latestMonthSuffix(queryClient: QueryClient): string {
-  const latest = queryClient.getQueryData(latestMonthQuery().queryKey);
-  return latest ? ` (${NUM_TO_MONTH[latest.month_num]} ${latest.year})` : "";
-}
+// Titles never name a month: they don't follow the month picker, so it would look
+// wrong as soon as a visitor changed it. Descriptions may, as they aren't on the page.
 
 export interface AppSnapshot {
   name: string;
@@ -91,6 +84,7 @@ export function appSnapshot(months: MonthBucket[] | undefined, slug: string): Ap
   return null;
 }
 
+/** Reads the cache only: a page's head must never hold up navigation. */
 export const cachedAppSnapshot = (queryClient: QueryClient, slug: string) =>
   appSnapshot(queryClient.getQueryData(allMonthsQuery().queryKey), slug);
 

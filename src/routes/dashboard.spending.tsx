@@ -12,13 +12,12 @@ import { useMccData, useP2PM } from "@/lib/upi/hooks";
 import { latestMccMonth, mccForMonth } from "@/lib/upi/mcc";
 import { formatIndianNumber } from "@/lib/upi/queries";
 import { analytics } from "@/lib/analytics";
-import { latestMonthSuffix, pageHead } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard/spending")({
-  loader: ({ context }) => ({ monthSuffix: latestMonthSuffix(context.queryClient) }),
-  head: ({ loaderData }) =>
+  head: () =>
     pageHead({
-      title: `How India Spends on UPI: P2P vs P2M & Categories${loaderData?.monthSuffix ?? ""}`,
+      title: "How India Spends on UPI: P2P vs P2M & Categories",
       description:
         "How India spends on UPI: person-to-person vs merchant payments, top merchant categories, average ticket sizes and spend mix, from NPCI data.",
       path: "/dashboard/spending",

@@ -35,13 +35,12 @@ import { calcPerCapita, calcSpendsPerCapita } from "@/lib/upi/population";
 import { latestMccMonth, mccForMonth, pickMccMetric } from "@/lib/upi/mcc";
 import { SeasonalityHeatmap } from "@/components/upi/SeasonalityHeatmap";
 import { MapMetric } from "@/lib/upi/types";
-import { latestMonthSuffix, pageHead } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard/")({
-  loader: ({ context }) => ({ monthSuffix: latestMonthSuffix(context.queryClient) }),
-  head: ({ loaderData }) =>
+  head: () =>
     pageHead({
-      title: `UPI Statistics Dashboard: Volume, Value & Market Share${loaderData?.monthSuffix ?? ""}`,
+      title: "UPI Statistics Dashboard: Volume, Value & Market Share",
       description:
         "India's UPI statistics, updated monthly from NPCI data: transaction volume and value, app market share, state-wise usage and the latest NPCI circulars.",
       path: "/",
