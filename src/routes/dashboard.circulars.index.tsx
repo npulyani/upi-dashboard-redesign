@@ -11,6 +11,7 @@ import { CircularListItem } from "@/components/upi/circulars/CircularListItem";
 import { SubscribeCard } from "@/components/upi/circulars/SubscribeCard";
 import {
   useCircularFamily,
+  type CircularFamily,
   useCircularMetaIndex,
   useCircularsInfinite,
   useCircularsSearch,
@@ -18,7 +19,6 @@ import {
 } from "@/lib/upi/hooks";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { Badge } from "@/components/ui/badge";
-import { circularRouteKey } from "@/lib/upi/circularsQueryOptions";
 import {
   classifySearch,
   exactOcNumber,
@@ -30,6 +30,7 @@ import { circularDisplayName, NEW_WINDOW_DAYS } from "@/lib/upi/circularText";
 import { topicById, topicForCategory, type CircularTopicId } from "@/lib/upi/circularTopics";
 import { TRENDING_CIRCULAR } from "@/lib/upi/trending";
 import { analytics, type TopicFilterMethod } from "@/lib/analytics";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard/circulars/")({
   // ?topic=limits — the topic filter lives in the URL so the circular page's
@@ -38,15 +39,13 @@ export const Route = createFileRoute("/dashboard/circulars/")({
     const t = topicById(typeof search.topic === "string" ? search.topic : null);
     return t ? { topic: t.id } : {};
   },
-  head: () => ({
-    meta: [
-      { title: "Circulars — State of UPI" },
-      {
-        name: "description",
-        content: "Search and browse official NPCI UPI operating circulars.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "NPCI UPI Circulars: Search Every OC by Number or Topic",
+      description:
+        "Search and browse every NPCI UPI operating circular (OC) since 2016, with plain-English summaries, full text, addenda and links to the original PDFs.",
+      path: "/dashboard/circulars",
+    }),
   component: CircularsPage,
 });
 
@@ -54,16 +53,19 @@ export const Route = createFileRoute("/dashboard/circulars/")({
 // the scroll sentinel bumps.
 const SEARCH_RENDER_CHUNK = 50;
 
-function toSuggestion(r: {
-  id: number;
-  oc_number: string | null;
-  oc_name: string | null;
-  file_name: string;
-  doc_reference: string | null;
-  doc_date: string | null;
-}): SearchSuggestion {
+function toSuggestion(
+  r: {
+    id: number;
+    oc_number: string | null;
+    oc_name: string | null;
+    file_name: string;
+    doc_reference: string | null;
+    doc_date: string | null;
+  },
+  keyFor: CircularFamily["keyFor"],
+): SearchSuggestion {
   return {
-    key: circularRouteKey(r),
+    key: keyFor(r),
     oc: r.oc_number,
     title: circularDisplayName({ ...r, content_text: null }),
     date: r.doc_date,
@@ -176,10 +178,16 @@ function CircularsPage() {
   const searchIsCurrent = debouncedSearch === rawSearch;
 
   const suggestions = useMemo(
-    () => (searchIsCurrent && resultsSettled ? rows.slice(0, 5).map(toSuggestion) : null),
-    [searchIsCurrent, resultsSettled, rows],
+    () =>
+      searchIsCurrent && resultsSettled
+        ? rows.slice(0, 5).map((r) => toSuggestion(r, family.keyFor))
+        : null,
+    [searchIsCurrent, resultsSettled, rows, family],
   );
-  const latest = useMemo(() => meta.slice(0, 4).map(toSuggestion), [meta]);
+  const latest = useMemo(
+    () => meta.slice(0, 4).map((r) => toSuggestion(r, family.keyFor)),
+    [meta, family],
+  );
 
   // Enter: open the exact OC match (or the only result); otherwise just
   // record the search immediately.
@@ -192,7 +200,7 @@ function CircularsPage() {
     if (target) {
       navigate({
         to: "/dashboard/circulars/$ocNumber",
-        params: { ocNumber: circularSlug(circularRouteKey(target)) },
+        params: { ocNumber: circularSlug(family.keyFor(target)) },
         state: { circularSource: "search" },
       });
     }

@@ -24,6 +24,7 @@ import {
   latestCircularsQuery,
   CircularFamilyMember,
   SearchQuery,
+  circularRouteKey,
 } from "./circularsQueryOptions";
 import type { CircularTopicId } from "./circularTopics";
 import { circularsSearchEngineQuery } from "./circularsSearch";
@@ -172,8 +173,14 @@ export interface CircularFamily {
   byOcNumber: Map<string, CircularFamilyMember>;
   /** oc_base -> its addenda (excludes the primary itself). */
   addendaByBase: Map<string, CircularFamilyMember[]>;
+  /** Route key for a row: its OC number, or "id-<id>" if another row owns that number. */
+  keyFor: (row: Pick<CircularRow, "oc_number" | "id">) => string;
 }
-const EMPTY_FAMILY: CircularFamily = { byOcNumber: new Map(), addendaByBase: new Map() };
+const EMPTY_FAMILY: CircularFamily = {
+  byOcNumber: new Map(),
+  addendaByBase: new Map(),
+  keyFor: circularRouteKey,
+};
 
 /**
  * Lightweight oc_number/oc_base index shared by the list page (addenda
@@ -187,13 +194,18 @@ export function useCircularFamily(): CircularFamily {
     const byOcNumber = new Map<string, CircularFamilyMember>();
     const addendaByBase = new Map<string, CircularFamilyMember[]>();
     for (const r of data) {
-      byOcNumber.set(r.oc_number, r);
+      // Rows arrive owner-first, so the first one seen keeps the number.
+      if (!byOcNumber.has(r.oc_number)) byOcNumber.set(r.oc_number, r);
       if (r.oc_number === r.oc_base) continue;
       const list = addendaByBase.get(r.oc_base);
       if (list) list.push(r);
       else addendaByBase.set(r.oc_base, [r]);
     }
-    return { byOcNumber, addendaByBase };
+    const keyFor: CircularFamily["keyFor"] = (row) => {
+      const owner = row.oc_number ? byOcNumber.get(row.oc_number) : undefined;
+      return owner && owner.id !== row.id ? `id-${row.id}` : circularRouteKey(row);
+    };
+    return { byOcNumber, addendaByBase, keyFor };
   }, [data]);
 }
 

@@ -16,14 +16,6 @@ export const Route = createFileRoute("/dashboard")({
     }
   },
   head: () => ({
-    meta: [
-      { title: "State of UPI — Dashboard" },
-      {
-        name: "description",
-        content:
-          "Monthly transaction volume and value across India's UPI ecosystem, 2021–2026.",
-      },
-    ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },

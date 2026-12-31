@@ -12,18 +12,17 @@ import { useMccData, useP2PM } from "@/lib/upi/hooks";
 import { latestMccMonth, mccForMonth } from "@/lib/upi/mcc";
 import { formatIndianNumber } from "@/lib/upi/queries";
 import { analytics } from "@/lib/analytics";
+import { latestMonthSuffix, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard/spending")({
-  head: () => ({
-    meta: [
-      { title: "Spending — State of UPI" },
-      {
-        name: "description",
-        content:
-          "How India spends on UPI: P2P vs P2M split, merchant category breakdown, ticket sizes, and spend mix.",
-      },
-    ],
-  }),
+  loader: ({ context }) => ({ monthSuffix: latestMonthSuffix(context.queryClient) }),
+  head: ({ loaderData }) =>
+    pageHead({
+      title: `How India Spends on UPI: P2P vs P2M & Categories${loaderData?.monthSuffix ?? ""}`,
+      description:
+        "How India spends on UPI: person-to-person vs merchant payments, top merchant categories, average ticket sizes and spend mix, from NPCI data.",
+      path: "/dashboard/spending",
+    }),
   component: SpendingPage,
 });
 
@@ -68,7 +67,7 @@ function SpendingPage() {
     <div className="grid grid-cols-12 gap-5">
       <div className="col-span-12">
         <CardLabel>Spending · merchant category classification</CardLabel>
-        <h2 className="font-serif text-3xl lg:text-4xl mt-1">How India spends</h2>
+        <h1 className="font-serif text-3xl lg:text-4xl mt-1">How India spends</h1>
         {eff && (
           <p className="text-sm text-muted-foreground mt-1">
             {eff.month} {eff.year}
