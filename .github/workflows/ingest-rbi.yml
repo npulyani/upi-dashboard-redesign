@@ -1,0 +1,72 @@
+name: Ingest RBI payments and card data
+
+# Checks on the 1st/11th/21st for new or revised RBI data
+# (scripts/run_rbi_update.mjs). Separate from the NPCI job because RBI
+# publishes later. Quiet when nothing changed; opens an issue when data is
+# added or revised, or when the run fails. The app doesn't show this data yet,
+# so there is no site rebuild: add one (see ingest-monthly.yml) when it does.
+on:
+  schedule:
+    - cron: "15 4 1,11,21 * *" # 09:45 IST, after the NPCI job
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check only, write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ingest-rbi
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run RBI update
+        id: run
+        run: node scripts/run_rbi_update.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      - name: Open notification issue
+        if: >
+          always() && !inputs.dry_run && (
+            failure() ||
+            steps.run.outputs.status == 'added' ||
+            steps.run.outputs.status == 'revised'
+          )
+        uses: actions/github-script@v8
+        env:
+          TITLE: ${{ steps.run.outputs.title }}
+          BODY_PATH: ${{ steps.run.outputs.issue_body_path }}
+        with:
+          script: |
+            const fs = require("fs");
+            const { TITLE, BODY_PATH } = process.env;
+            const body = BODY_PATH && fs.existsSync(BODY_PATH)
+              ? fs.readFileSync(BODY_PATH, "utf8")
+              : "The run ended before writing a summary. Check the run log.";
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: TITLE || "RBI data: update FAILED",
+              body: `${body}\n\n[Run log](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
+              labels: ["data-ingest", "automated"],
+            });

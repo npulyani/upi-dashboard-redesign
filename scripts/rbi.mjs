@@ -441,23 +441,79 @@ async function upsert(supabase, table, rows, onConflict) {
   }
 }
 
-/** Drops PSI rows where the database already holds a newer publication. */
-async function withoutOlder(supabase, psi) {
-  if (psi.length === 0) return psi;
-  const stored = new Map();
-  const minYear = Math.min(...psi.map((r) => r.year));
+async function readStored(supabase, table, columns, minYear) {
+  const rows = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
-      .from("rbi_psi_monthly")
-      .select("year, month_num, series_key, source_id")
+      .from(table)
+      .select(columns.join(", "))
       .gte("year", minYear)
       .order("id")
       .range(from, from + 999);
-    if (error) throw new Error(`Could not read rbi_psi_monthly: ${error.message}`);
-    for (const r of data) stored.set(psiId(r), r.source_id);
-    if (data.length < 1000) break;
+    if (error) throw new Error(`Could not read ${table}: ${error.message}`);
+    rows.push(...data);
+    if (data.length < 1000) return rows;
   }
+}
+
+/** Drops PSI rows where the database already holds a newer publication. */
+async function withoutOlder(supabase, psi) {
+  if (psi.length === 0) return psi;
+  const columns = ["year", "month_num", "series_key", "source_id"];
+  const minYear = Math.min(...psi.map((r) => r.year));
+  const rows = await readStored(supabase, "rbi_psi_monthly", columns, minYear);
+  const stored = new Map(rows.map((r) => [psiId(r), r.source_id]));
   return psi.filter((r) => r.source_id >= (stored.get(psiId(r)) ?? 0));
+}
+
+/**
+ * Compares fetched rows with the database. Returns only the rows to write, plus
+ * which months are new and which were revised, per report.
+ */
+export async function findChanges(supabase, { psi, banks }) {
+  const compare = async (rows, table, idColumn, valueColumns) => {
+    if (rows.length === 0) return { rows: [], added: [], revised: [] };
+    const id = (r) => `${toIndex(r.year, r.month_num)}|${r[idColumn]}`;
+    const columns = ["year", "month_num", idColumn, "source_id", ...valueColumns];
+    const minYear = Math.min(...rows.map((r) => r.year));
+    const storedRows = await readStored(supabase, table, columns, minYear);
+    const stored = new Map(storedRows.map((r) => [id(r), r]));
+    const storedMonths = new Set(storedRows.map((r) => toIndex(r.year, r.month_num)));
+    const same = (a, b) => (a == null || b == null ? a == b : Number(a) === Number(b));
+
+    const changed = rows.filter((r) => {
+      const old = stored.get(id(r));
+      if (!old) return true;
+      return r.source_id >= old.source_id && valueColumns.some((c) => !same(r[c], old[c]));
+    });
+    const counts = new Map();
+    for (const r of changed) {
+      const index = toIndex(r.year, r.month_num);
+      counts.set(index, (counts.get(index) ?? 0) + 1);
+    }
+    const months = [...counts.keys()].sort((a, b) => a - b);
+    return {
+      rows: changed,
+      added: months.filter((m) => !storedMonths.has(m)),
+      revised: months
+        .filter((m) => storedMonths.has(m))
+        .map((index) => ({ index, count: counts.get(index) })),
+    };
+  };
+  const national = await compare(psi, "rbi_psi_monthly", "series_key", [
+    "volume_mn",
+    "value_cr",
+    "count_lakh",
+  ]);
+  const byBank = await compare(banks, "rbi_bank_card_stats", "bank_key", BANK_COLUMNS);
+  return {
+    psi: national.rows,
+    banks: byBank.rows,
+    months: {
+      psi: { added: national.added, revised: national.revised },
+      banks: { added: byBank.added, revised: byBank.revised },
+    },
+  };
 }
 
 export async function save(supabase, { psi, banks }) {
@@ -468,9 +524,8 @@ export async function save(supabase, { psi, banks }) {
   return { psi: current.length, banks: banks.length };
 }
 
-/** Checks, prints and (unless dryRun) saves what fetchMonths returned. */
-export async function checkAndSave(result, { dryRun }) {
-  const supabase = connect({ write: !dryRun });
+/** Runs every cross-check on what fetchMonths returned; prints and returns warnings. */
+export async function checkResult(supabase, result) {
   const npci = await compareWithNpci(supabase, result.psi);
   const warnings = [
     ...result.warnings,
@@ -480,6 +535,13 @@ export async function checkAndSave(result, { dryRun }) {
   console.log(`National rows: ${result.psi.length}   Bank rows: ${result.banks.length}`);
   console.log(`UPI checked against NPCI for ${npci.compared} month(s)`);
   for (const w of warnings) console.warn(`⚠ ${w}`);
+  return warnings;
+}
+
+/** Checks, prints and (unless dryRun) saves what fetchMonths returned. */
+export async function checkAndSave(result, { dryRun }) {
+  const supabase = connect({ write: !dryRun });
+  await checkResult(supabase, result);
   const jumps = findCardJumps(result.banks);
   if (jumps.length) {
     console.log(`\nLarge card-count changes (${jumps.length}, kept as RBI reported them):`);
