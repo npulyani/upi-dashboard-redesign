@@ -1,18 +1,14 @@
 import { useEffect, useMemo } from "react";
-import {
-  canonicalCircularSlug,
-  circularKeyFromSlug,
-  circularSlug,
-  SITE_ORIGIN,
-} from "@/lib/upi/slugs";
-import { createFileRoute, Link, redirect, useLocation } from "@tanstack/react-router";
+import { canonicalCircularSlug, circularKeyFromSlug, circularSlug } from "@/lib/upi/slugs";
+import { createFileRoute, Link, redirect, useLocation, useRouter } from "@tanstack/react-router";
 import { ArrowLeft, CornerDownRight, FileText } from "lucide-react";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { CircularTextView } from "@/components/upi/circulars/CircularTextView";
 import { SmartSummaryCard } from "@/components/upi/circulars/SmartSummaryCard";
 import { RelatedCirculars } from "@/components/upi/circulars/RelatedCirculars";
 import { topicForCategory } from "@/lib/upi/circularTopics";
-import { circularRouteKey } from "@/lib/upi/circularsQueryOptions";
+import { clip, pageHead } from "@/lib/seo";
+import { circularQuery } from "@/lib/upi/circularsQueryOptions";
 import { useCircular, useCircularFamily } from "@/lib/upi/hooks";
 import { circularDisplayName } from "@/lib/upi/circularText";
 import { supabase } from "@/lib/supabase";
@@ -33,12 +29,31 @@ export const Route = createFileRoute("/dashboard/circulars/$ocNumber")({
       });
     }
   },
-  head: ({ params }) => {
+  // Subject and summary for the page head, once the circular is cached; never
+  // block navigation on it (CircularDetailPage re-runs this when it arrives).
+  loader: ({ params, context }) => {
     const key = circularKeyFromSlug(params.ocNumber);
+    const c = key ? context.queryClient.getQueryData(circularQuery(key).queryKey) : null;
     return {
-      meta: [{ title: `${key ?? "Circular"} — Circulars — State of UPI` }],
-      links: [{ rel: "canonical", href: `${SITE_ORIGIN}/dashboard/circulars/${params.ocNumber}` }],
+      circular: c
+        ? { oc: c.oc_number, name: circularDisplayName(c), tldr: c.summary?.tldr ?? null }
+        : null,
     };
+  },
+  head: ({ params, loaderData }) => {
+    const c = loaderData?.circular;
+    const key = circularKeyFromSlug(params.ocNumber);
+    const label = c?.oc ?? (key?.startsWith("OC") ? key : null);
+    const subject = c ? clip(c.name, 90) : null;
+    return pageHead({
+      title: `${[label, subject].filter(Boolean).join(": ") || "Circular"} | NPCI UPI Circular`,
+      description: clip(
+        c?.tldr ??
+          `${label ?? "NPCI circular"}${c ? `: ${c.name}` : ""}. Read the full text, summary and original PDF of this NPCI UPI circular.`,
+        200,
+      ),
+      path: `/dashboard/circulars/${params.ocNumber}`,
+    });
   },
   component: CircularDetailPage,
 });
@@ -61,6 +76,16 @@ function CircularDetailPage() {
   // A disabled query (unparseable slug) stays "pending" forever.
   const isPending = !!decoded && loading;
   const family = useCircularFamily();
+
+  // On a cold load the page head was built before the circular arrived.
+  const router = useRouter();
+  const headReady = Route.useLoaderData({ select: (d) => !!d.circular });
+  useEffect(() => {
+    if (circular && !headReady) {
+      void router.invalidate({ filter: (m) => m.routeId === Route.id });
+    }
+  }, [circular, headReady, router]);
+
   const source = useLocation({ select: (l) => l.state.circularSource });
 
   useEffect(() => {
@@ -179,7 +204,7 @@ function CircularDetailPage() {
 
       <SmartSummaryCard circular={circular} />
 
-      <RelatedCirculars routeKey={circularRouteKey(circular)} />
+      <RelatedCirculars circularId={circular.id} />
 
       <BentoCard>
         <CardLabel>Circular text</CardLabel>

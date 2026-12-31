@@ -35,8 +35,17 @@ import { calcPerCapita, calcSpendsPerCapita } from "@/lib/upi/population";
 import { latestMccMonth, mccForMonth, pickMccMetric } from "@/lib/upi/mcc";
 import { SeasonalityHeatmap } from "@/components/upi/SeasonalityHeatmap";
 import { MapMetric } from "@/lib/upi/types";
+import { latestMonthSuffix, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard/")({
+  loader: ({ context }) => ({ monthSuffix: latestMonthSuffix(context.queryClient) }),
+  head: ({ loaderData }) =>
+    pageHead({
+      title: `UPI Statistics Dashboard: Volume, Value & Market Share${loaderData?.monthSuffix ?? ""}`,
+      description:
+        "India's UPI statistics, updated monthly from NPCI data: transaction volume and value, app market share, state-wise usage and the latest NPCI circulars.",
+      path: "/",
+    }),
   component: OverviewPage,
 });
 
@@ -276,7 +285,9 @@ function OverviewPage() {
       {/* Key stats, as metric tiles */}
       {current.length > 0 && (
         <BentoCard className="col-span-12 lg:col-span-8" tone="dark">
-          <CardLabel className="text-background/60">This month in UPI</CardLabel>
+          <h1>
+            <CardLabel className="text-background/60">This month in UPI</CardLabel>
+          </h1>
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
             <Stat
               label="Total volume"

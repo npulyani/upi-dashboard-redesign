@@ -2,8 +2,8 @@ import { useMemo, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
-import { useCircularMetaIndex } from "@/lib/upi/hooks";
-import { circularRouteKey, type CircularMeta } from "@/lib/upi/circularsQueryOptions";
+import { useCircularFamily, useCircularMetaIndex } from "@/lib/upi/hooks";
+import type { CircularMeta } from "@/lib/upi/circularsQueryOptions";
 import { circularDisplayName } from "@/lib/upi/circularText";
 import { normalizeOcRef, topicForCategory } from "@/lib/upi/circularTopics";
 import { circularSlug } from "@/lib/upi/slugs";
@@ -33,13 +33,11 @@ function ocOrder(oc: string | null): [number, string] {
  * - Same topic: the newest few sharing this circular's topic.
  * Hidden when all three are empty.
  */
-export function RelatedCirculars({ routeKey }: { routeKey: string }) {
+export function RelatedCirculars({ circularId }: { circularId: number }) {
   const meta = useCircularMetaIndex();
 
   const groups = useMemo(() => {
-    const me = routeKey.startsWith("id-")
-      ? meta.find((m) => `id-${m.id}` === routeKey)
-      : meta.find((m) => m.oc_number === routeKey);
+    const me = meta.find((m) => m.id === circularId);
     if (!me) return null;
     const seen = new Set<number>([me.id]);
     const take = (rows: CircularMeta[]) => {
@@ -73,7 +71,7 @@ export function RelatedCirculars({ routeKey }: { routeKey: string }) {
       : [];
 
     return { series, referencedBy, sameTopic, topic };
-  }, [meta, routeKey]);
+  }, [meta, circularId]);
 
   if (!groups) return null;
   const { series, referencedBy, sameTopic, topic } = groups;
@@ -123,6 +121,7 @@ function Group({
   empty: string;
   footer?: ReactNode;
 }) {
+  const { keyFor } = useCircularFamily();
   return (
     <section>
       <h3 className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
@@ -136,7 +135,7 @@ function Group({
             <li key={r.id}>
               <Link
                 to="/dashboard/circulars/$ocNumber"
-                params={{ ocNumber: circularSlug(circularRouteKey(r)) }}
+                params={{ ocNumber: circularSlug(keyFor(r)) }}
                 state={{ circularSource: "related" }}
                 className="block px-2 py-2 rounded-xl hover:bg-foreground/[0.04] transition-colors"
               >

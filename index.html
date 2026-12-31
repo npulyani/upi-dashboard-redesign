@@ -3,8 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>State of UPI</title>
-    <meta name="description" content="Monthly transaction volume and value across India's UPI ecosystem, 2021–2026." />
+    <!-- Homepage tags for crawlers and link previews that don't run JavaScript.
+         main.tsx removes everything marked data-static-head before React adds
+         the current route's own tags. Keep in step with src/lib/seo.ts. -->
+    <title data-static-head>UPI Statistics Dashboard: Volume, Value &amp; Market Share</title>
+    <meta data-static-head name="description" content="India's UPI statistics, updated monthly from NPCI data: transaction volume and value, app market share, state-wise usage and the latest NPCI circulars." />
+    <link data-static-head rel="canonical" href="https://upidashboard.com/" />
+    <meta data-static-head property="og:title" content="UPI Statistics Dashboard: Volume, Value &amp; Market Share" />
+    <meta data-static-head property="og:description" content="India's UPI statistics, updated monthly from NPCI data: transaction volume and value, app market share, state-wise usage and the latest NPCI circulars." />
+    <meta data-static-head property="og:url" content="https://upidashboard.com/" />
+    <meta data-static-head property="og:site_name" content="State of UPI" />
+    <meta data-static-head property="og:type" content="website" />
+    <meta data-static-head property="og:locale" content="en_IN" />
+    <meta data-static-head property="og:image" content="https://upidashboard.com/og.png" />
+    <meta data-static-head property="og:image:width" content="1200" />
+    <meta data-static-head property="og:image:height" content="630" />
+    <meta data-static-head property="og:image:alt" content="State of UPI: monthly UPI statistics for India" />
+    <meta data-static-head name="twitter:card" content="summary_large_image" />
+    <link data-static-head rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link data-static-head rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { analytics, type AppNavMethod } from "@/lib/analytics";
 import { createFileRoute, Link, redirect, useRouter } from "@tanstack/react-router";
-import { allMonthsQuery } from "@/lib/upi/queryOptions";
-import { appSlug, buildAppSlugIndex, canonicalAppSlug, SITE_ORIGIN } from "@/lib/upi/slugs";
+import { appDescription, cachedAppSnapshot, pageHead } from "@/lib/seo";
+import { appSlug, buildAppSlugIndex, canonicalAppSlug } from "@/lib/upi/slugs";
 import { ChevronLeft, ChevronRight, Download, Star } from "lucide-react";
 import {
   Area,
@@ -55,22 +55,17 @@ export const Route = createFileRoute("/dashboard/app/$appName")({
   // Resolve the display name for <title> from the history cache when it's
   // already loaded; never block navigation on it.
   loader: ({ params, context }) => {
-    const months = context.queryClient.getQueryData(allMonthsQuery().queryKey);
-    const index = buildAppSlugIndex(months?.flatMap((b) => b.rows.map((r) => r.app_name)) ?? []);
-    return { name: index.get(params.appName) ?? titleFromSlug(params.appName) };
+    const snapshot = cachedAppSnapshot(context.queryClient, params.appName);
+    return { name: snapshot?.name ?? titleFromSlug(params.appName), snapshot };
   },
   head: ({ params, loaderData }) => {
     const name = loaderData?.name ?? titleFromSlug(params.appName);
-    return {
-      meta: [
-        { title: `${name} — State of UPI` },
-        {
-          name: "description",
-          content: `Full UPI transaction history for ${name}: volume, value, rank, market share, and growth.`,
-        },
-      ],
-      links: [{ rel: "canonical", href: `${SITE_ORIGIN}/dashboard/app/${params.appName}` }],
-    };
+    const snapshot = loaderData?.snapshot ?? null;
+    return pageHead({
+      title: `${name} UPI Market Share & Transactions${snapshot ? ` (${snapshot.month} ${snapshot.year})` : ""}`,
+      description: appDescription(name, snapshot),
+      path: `/dashboard/app/${params.appName}`,
+    });
   },
   component: AppDeepDive,
 });
@@ -102,15 +97,16 @@ function AppDeepDive() {
   }, [decoded]);
 
   // On a cold load the loader ran before the history arrived, so <title> used
-  // the slug fallback ("J And K Bank"). Re-run it once the real name is known.
+  // the slug fallback ("J And K Bank") and had no figures. Re-run it once the
+  // app is known.
   const router = useRouter();
-  const loaderName = Route.useLoaderData({ select: (d) => d.name });
+  const hasSnapshot = Route.useLoaderData({ select: (d) => !!d.snapshot });
   const resolvedName = appIndex.get(appName);
   useEffect(() => {
-    if (resolvedName && resolvedName !== loaderName) {
+    if (resolvedName && !hasSnapshot) {
       void router.invalidate({ filter: (m) => m.routeId === Route.id });
     }
-  }, [resolvedName, loaderName, router]);
+  }, [resolvedName, hasSnapshot, router]);
 
   const seasonalityMatrix = useSeasonalityMatrix(metric, decoded);
   const allEvents = useMarketEvents();

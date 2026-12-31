@@ -11,14 +11,17 @@ import { avgTicket } from "@/lib/upi/insights";
 import { AppLink } from "@/components/upi/AppLink";
 import { AppLogo } from "@/components/upi/AppLogo";
 import { analytics } from "@/lib/analytics";
+import { latestMonthSuffix, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard/data")({
-  head: () => ({
-    meta: [
-      { title: "Data — State of UPI" },
-      { name: "description", content: "Full sortable UPI app dataset with month-over-month and trend sparklines." },
-    ],
-  }),
+  loader: ({ context }) => ({ monthSuffix: latestMonthSuffix(context.queryClient) }),
+  head: ({ loaderData }) =>
+    pageHead({
+      title: `UPI Apps by Market Share, Volume & Value${loaderData?.monthSuffix ?? ""}`,
+      description:
+        "Every UPI app ranked by monthly transactions: volume, value, market share, average ticket size and 12-month trend. Sortable, with CSV download.",
+      path: "/dashboard/data",
+    }),
   component: DataPage,
 });
 
@@ -198,7 +201,7 @@ function DataPage() {
         <div className="p-6 lg:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-foreground/5">
           <div>
             <CardLabel>Performance breakdown · {month} {year}</CardLabel>
-            <h3 className="font-serif text-3xl mt-1">All providers</h3>
+            <h1 className="font-serif text-3xl mt-1">All providers</h1>
           </div>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-2 bg-foreground/[0.04] rounded-full px-3 py-2 ring-1 ring-black/5 w-full md:w-64">

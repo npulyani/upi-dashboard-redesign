@@ -32,6 +32,7 @@ export { classifySearch, type SearchQuery } from "./circularSearchQuery";
 // page (badges) and the detail page (banner/section) — one query, one cache
 // entry, React Query dedupes it.
 export interface CircularFamilyMember {
+  id: number;
   oc_number: string;
   oc_base: string;
   oc_name: string | null;
@@ -41,9 +42,12 @@ export interface CircularFamilyMember {
 async function fetchCircularFamilyIndex(): Promise<CircularFamilyMember[]> {
   const { data, error } = await supabase
     .from("npci_circulars")
-    .select("oc_number, oc_base, oc_name, doc_date")
+    .select("id, oc_number, oc_base, oc_name, doc_date")
     .not("oc_number", "is", null)
-    .not("oc_base", "is", null);
+    .not("oc_base", "is", null)
+    // Same order as fetchCircularByKey: the first row per oc_number owns /oc-<n>.
+    .order("doc_date", { ascending: true, nullsFirst: false })
+    .order("id", { ascending: true });
   if (error) throw error;
   return (data ?? []) as CircularFamilyMember[];
 }
@@ -171,6 +175,11 @@ export const circularYearsQuery = () =>
 // Not every row has an oc_number (a handful of general NPCI notices carry no OC
 // reference) — those route/link by a synthetic "id-<npci_id>" key instead so
 // they're still individually reachable.
+//
+// NPCI has also reused numbers (two different OC 97s and OC 99s). The earliest
+// row owns the plain number; the rest are reachable by "id-<id>". Which row owns
+// a number needs the whole table, so link via CircularFamily.keyFor where the
+// family index is loaded.
 export function circularRouteKey(row: Pick<CircularRow, "oc_number" | "id">): string {
   return row.oc_number ?? `id-${row.id}`;
 }
@@ -180,7 +189,13 @@ async function fetchCircularByKey(key: string): Promise<CircularRow | null> {
   const q = supabase.from("npci_circulars").select(CIRCULAR_DETAIL_COLUMNS);
   const { data, error } = idMatch
     ? await q.eq("id", Number(idMatch[1])).maybeSingle()
-    : await q.eq("oc_number", key).maybeSingle();
+    : await q
+        .eq("oc_number", key)
+        // Numbers can repeat, and maybeSingle() errors on more than one row.
+        .order("doc_date", { ascending: true, nullsFirst: false })
+        .order("id", { ascending: true })
+        .limit(1)
+        .maybeSingle();
   if (error) throw error;
   return data as CircularRow | null;
 }

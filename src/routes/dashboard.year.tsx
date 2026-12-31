@@ -7,11 +7,16 @@ import { formatNumber, formatIndianNumber } from "@/lib/upi/queries";
 import { useAllMonths, useAvailableMonths } from "@/lib/upi/hooks";
 import { totalFor, ranked } from "@/lib/upi/insights";
 import { AppMonthData } from "@/lib/upi/types";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard/year")({
-  head: () => ({
-    meta: [{ title: "Year Review — State of UPI" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "UPI Transactions by Year: Volume, Growth & Top Apps",
+      description:
+        "UPI year in review since 2021: full-year transaction volume and value, growth, peak months and the leading app each month.",
+      path: "/dashboard/year",
+    }),
   component: YearReviewPage,
 });
 
@@ -95,7 +100,7 @@ function YearReviewPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <CardLabel className="text-background/60">Year in review · {metric}</CardLabel>
-            <h2 className="font-serif text-4xl mt-1 text-background">{selectedYear}</h2>
+            <h1 className="font-serif text-4xl mt-1 text-background">{selectedYear}</h1>
           </div>
           <div className="inline-flex items-center bg-background/10 p-1 rounded-full ring-1 ring-white/10">
             {YEARS.map((y) => (

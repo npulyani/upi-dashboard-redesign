@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { circularSlug } from "@/lib/upi/slugs";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { CornerDownRight } from "lucide-react";
-import { circularRouteKey } from "@/lib/upi/circularsQueryOptions";
 import { CircularFamily } from "@/lib/upi/hooks";
 import { circularDisplayName, deriveSnippet, isNewCircular } from "@/lib/upi/circularText";
 import { CircularRow } from "@/lib/upi/types";
@@ -34,7 +33,7 @@ export function CircularListItem({
   onOpen?: () => void;
 }) {
   const navigate = useNavigate();
-  const routeKey = circularRouteKey(row);
+  const routeKey = family.keyFor(row);
   const badge = row.oc_number ?? "NPCI notice";
   const title = circularDisplayName(row);
   const snippet = useMemo(

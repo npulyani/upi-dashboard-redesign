@@ -5,11 +5,16 @@ import { BentoCard, CardLabel } from "@/components/upi/BentoCard";
 import { MilestoneTimeline } from "@/components/upi/MilestoneTimeline";
 import { useAllMonths } from "@/lib/upi/hooks";
 import { extractMilestones, Milestone } from "@/lib/upi/insights";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard/milestones")({
-  head: () => ({
-    meta: [{ title: "Milestones — State of UPI" }],
-  }),
+  head: () =>
+    pageHead({
+      title: "UPI Milestones & Timeline Since 2021",
+      description:
+        "A timeline of UPI milestones since 2021: transaction records, app milestones and key moments across India's UPI ecosystem.",
+      path: "/dashboard/milestones",
+    }),
   component: MilestonesPage,
 });
 
@@ -51,9 +56,9 @@ function MilestonesPage() {
       {/* Summary stats */}
       <BentoCard className="col-span-12" tone="dark">
         <CardLabel className="text-background/60">Milestone tracker · {metric}</CardLabel>
-        <h2 className="font-serif text-3xl mt-1 text-background">
+        <h1 className="font-serif text-3xl mt-1 text-background">
           {milestones.length} significant moments since Jan 2021
-        </h2>
+        </h1>
         <div className="mt-6 grid grid-cols-3 gap-4">
           <div>
             <p className="font-mono text-[9px] uppercase tracking-widest text-background/50">Ecosystem</p>
