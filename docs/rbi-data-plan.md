@@ -10,7 +10,7 @@ Written 31 Dec 2026. Covers getting both RBI datasets into the database and keep
 - [x] PR 1: run the migration, load the database
 - [x] Bank logos
 - [x] PR 2: monthly automation
-- [ ] PR 3: query layer
+- [x] PR 3: query layer (nothing on the site uses it yet)
 - [ ] Later: insights and charts
 
 ## The two datasets
@@ -109,13 +109,18 @@ No new package is needed. Stop without writing on an unknown label or bank, a wr
 
 ## PR 3: query layer
 
-- `src/lib/upi/rbi.ts`: types, fetch functions, and month-over-month, year-on-year and net-cards helpers.
-- Query options and hooks following `p2pmQuery`. Return empty data if the tables are missing.
-- Both data tables exceed Supabase's default 1,000-row response limit, so read them in pages or by month.
+- `src/lib/upi/rbi.ts`: types, the series list (`RBI_SERIES`), and pure calculations. `changeOver(series, month, metric, 1 | 12)` gives month-over-month or year-on-year change.
+- `src/lib/upi/rbiQueryOptions.ts`: fetches, read in pages because both tables exceed Supabase's 1,000-row response limit.
+- `src/lib/upi/hooks.ts`: `useRbiNational(keys)` and `useRbiBankCards()`. The second returns each bank's history, all banks combined, and the banks in a given month.
+- `src/components/upi/BankLogo.tsx`: the saved logo, falling back to initials.
 
-## Working in the repo
+Rules for the screens that use it:
 
-Another session is editing this checkout (currently on `feat/seo-metadata`, touching `hooks.ts` and most routes). Build on a new branch, `feat/rbi-data`, from `main` in its own worktree. PRs 1 and 2 only add new files, apart from the scripts reference. PR 3 touches `hooks.ts`, so do it after the SEO work merges.
+- On error the hooks return empty data (`latest` is null), so hide the section.
+- `credit_cards_added` and `debit_cards_added` are net: cards issued less cards closed. RBI does not publish new cards.
+- `credit_cards_jump` and `debit_cards_jump` mark a change of over 10% and 1 lakh cards in a month. Don't present those as normal growth.
+- National "other" card payments are not the same as online. Only the bank-wise data has online.
+- A query needed on first render must be added to `pageQueries.ts` for pre-rendering, and the site rebuild step added to `ingest-rbi.yml`.
 
 ## Out of scope for now
 
