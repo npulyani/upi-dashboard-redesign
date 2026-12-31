@@ -14,6 +14,15 @@ All scripts live in `scripts/`, read credentials from `.env.local`, and support 
 
 All four `fetch_statewise*`/`fetch_p2p_p2m*`/`fetch_mcc*` scripts follow the same convention: the plain name is the single-month incremental updater (what you run each monthly cycle), `_all` is the full-history bulk backfill (rarely needed after initial setup). The bulk variants have a hardcoded end date (`y === 2026 ? 5 : 12`) that must be bumped by hand alongside the other monthly-update steps.
 
+## RBI payments and card data
+
+Run `supabase/migrations/add_rbi_data.sql` first. Background: `docs/rbi-data-plan.md`.
+
+- **`fetch_rbi.mjs`** — per-month update: fetches RBI's national payment series into `rbi_psi_monthly` and bank-wise card statistics into `rbi_banks`/`rbi_bank_card_stats`. Takes `--year`/`--month` (both required). Also applies RBI's revisions to the previous month and the year-ago month. If a report isn't published yet it prints "No data returned" and exits 0.
+- **`fetch_rbi_all.mjs`** — full load, Dec 2024 → latest published month. Works out the end month itself. Compares the result with the snapshot in `data/rbi/`; `--write-csv` refreshes that snapshot.
+- **`rbi.mjs`** — shared helper: page lookup, parsing, checks and upserts.
+- **`rbiMaps.mjs`** — the series, columns and banks we accept. The scripts stop without writing if RBI adds or renames one; update this file and re-run.
+
 ## Circulars pipeline (run in this order)
 
 1. **`fetch_npci_circulars.mjs`** — pulls circular metadata + PDFs from NPCI into Storage, upserts `npci_circulars` rows as `ocr_status='pending'`. Prints new-circular names and the remaining pipeline steps as a reminder.
