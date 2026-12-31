@@ -9,7 +9,7 @@ Written 31 Dec 2026. Covers getting both RBI datasets into the database and keep
 - [x] PR 1: tables and scripts written, dry run clean
 - [x] PR 1: run the migration, load the database
 - [x] Bank logos
-- [ ] PR 2: monthly automation
+- [x] PR 2: monthly automation
 - [ ] PR 3: query layer
 - [ ] Later: insights and charts
 
@@ -99,10 +99,13 @@ No new package is needed. Stop without writing on an unknown label or bank, a wr
 
 ## PR 2: monthly automation
 
-- New workflow `ingest-rbi.yml` and wrapper `scripts/run_rbi_update.mjs`, separate from the NPCI job so that a late RBI release cannot fail it.
-- Same 1st/11th/21st schedule and issue notifications as `ingest-monthly.yml`.
-- Each run reloads the latest three published months, which picks up revisions as well as new data.
-- **Untested:** whether RBI accepts requests from GitHub's servers. Do one manual dry run first. If it is blocked, run `fetch_rbi.mjs` locally each month.
+- `.github/workflows/ingest-rbi.yml` runs `scripts/run_rbi_update.mjs` at 09:45 IST on the 1st, 11th and 21st. It is separate from the NPCI job so that a late RBI release cannot fail it.
+- Each run re-reads the last five months, compares them with the database, and writes only new or revised rows. This covers late releases, revisions and missed runs.
+- It opens a GitHub issue when data is added or revised, or when the run fails. Otherwise it is silent.
+- A month still missing after about three months counts as a failure, since RBI has probably moved its pages.
+- RBI accepts requests from GitHub's servers: tested on 31 Dec 2026 with 12 requests from 3 runners.
+- An unknown series or bank stops the run. Add it to `scripts/rbiMaps.mjs`, plus a logo for a new bank, and re-run.
+- When the app starts showing this data, add the site rebuild step from `ingest-monthly.yml`.
 
 ## PR 3: query layer
 
