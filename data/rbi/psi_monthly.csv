@@ -1,0 +1,1993 @@
+year,month,month_num,series_key,part,label,volume_mn,value_cr,count_lakh,source_id
+2024,Dec,12,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.378,27448820,,55
+2024,Dec,12,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.149,16506680,,55
+2024,Dec,12,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.084,1348782,,55
+2024,Dec,12,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.041,6377679,,55
+2024,Dec,12,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.024,8780219,,55
+2024,Dec,12,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.216,9919285,,55
+2024,Dec,12,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.013,1022855,,55
+2024,Dec,12,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,26.229,19163587,,55
+2024,Dec,12,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,26.111,17161423,,55
+2024,Dec,12,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.117,2002163,,55
+2024,Dec,12,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,18378.641,6935632,,55
+2024,Dec,12,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.031,17,,55
+2024,Dec,12,payment_systems.2_2_apbs,payment_systems,2.2 APBS,245.141,58705,,55
+2024,Dec,12,payment_systems.2_3_imps,payment_systems,2.3 IMPS,441.164,601549,,55
+2024,Dec,12,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,131.594,135695,,55
+2024,Dec,12,payment_systems.2_5_neft,payment_systems,2.5 NEFT,830.702,3814966,,55
+2024,Dec,12,payment_systems.2_6_upi,payment_systems,2.6 UPI,16730.009,2324700,,55
+2024,Dec,12,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.156,16,,55
+2024,Dec,12,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,190.547,198303,,55
+2024,Dec,12,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.718,547,,55
+2024,Dec,12,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,173.832,197549,,55
+2024,Dec,12,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.997,207,,55
+2024,Dec,12,payment_systems.4_card_payments,payment_systems,4 Card Payments,560.859,228548,,55
+2024,Dec,12,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,432.85,187949,,55
+2024,Dec,12,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,224.003,73048,,55
+2024,Dec,12,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,208.846,114901,,55
+2024,Dec,12,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,128.01,40599,,55
+2024,Dec,12,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,96.45,27609,,55
+2024,Dec,12,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,31.56,12990,,55
+2024,Dec,12,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,637.799,18992,,55
+2024,Dec,12,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,483.075,14437,,55
+2024,Dec,12,payment_systems.5_2_cards,payment_systems,5.2 Cards,154.724,4556,,55
+2024,Dec,12,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,68.493,991,,55
+2024,Dec,12,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,86.231,3565,,55
+2024,Dec,12,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,50.656,587879,,55
+2024,Dec,12,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),50.656,587879,,55
+2024,Dec,12,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,55
+2024,Dec,12,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),19818.502,7969354,,55
+2024,Dec,12,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),19844.731,27132941,,55
+2024,Dec,12,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),19794.075,26545062,,55
+2024,Dec,12,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),15676.328,3455808,,55
+2024,Dec,12,channels.1_1_intra_bank,channels,1.1 Intra-bank,918.314,618347,,55
+2024,Dec,12,channels.1_2_inter_bank,channels,1.2 Inter-bank,14758.014,2837461,,55
+2024,Dec,12,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),407.271,12203095,,55
+2024,Dec,12,channels.2_1_intra_bank,channels,2.1 Intra-bank,115.5,6414756,,55
+2024,Dec,12,channels.2_2_inter_bank,channels,2.2 Inter-bank,291.771,5788339,,55
+2024,Dec,12,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,495.077,252471,,55
+2024,Dec,12,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.812,429,,55
+2024,Dec,12,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,492.354,251161,,55
+2024,Dec,12,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.911,881,,55
+2024,Dec,12,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.029,3,,55
+2024,Dec,12,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.026,3,,55
+2024,Dec,12,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,55
+2024,Dec,12,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,91.087,23195,,55
+2024,Dec,12,channels.5_1_aeps,channels,5.1 AePS,91.087,23195,,55
+2024,Dec,12,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,10990.04,55
+2024,Dec,12,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1080.56,55
+2024,Dec,12,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,9909.48,55
+2024,Dec,12,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,13272.19,55
+2024,Dec,12,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,8907.25,55
+2024,Dec,12,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4364.94,55
+2024,Dec,12,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.55,55
+2024,Dec,12,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.19,55
+2024,Dec,12,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,55
+2024,Dec,12,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.76,55
+2024,Dec,12,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,100.01,55
+2024,Dec,12,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,63.83,55
+2024,Dec,12,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,6335.3,55
+2024,Dec,12,international.1_card_payments,international,1. Card Payments,11.991,8965,,44
+2024,Dec,12,international.1_1_credit_cards,international,1.1 Credit Cards,7.529,6688,,44
+2024,Dec,12,international.1_1_1_pos_based,international,1.1.1 PoS based,3.024,2210,,44
+2024,Dec,12,international.1_1_2_online,international,1.1.2 Online,4.505,4478,,44
+2024,Dec,12,international.1_2_debit_cards,international,1.2 Debit Cards,4.462,2277,,44
+2024,Dec,12,international.1_2_1_pos_based,international,1.2.1 PoS based,2.084,835,,44
+2024,Dec,12,international.1_2_2_online,international,1.2.2 Online,2.378,1443,,44
+2024,Dec,12,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.013,1178,,44
+2024,Dec,12,international.2_1_pos_based,international,2.1 PoS based,2.597,945,,44
+2024,Dec,12,international.2_2_online,international,2.2 Online,0.415,233,,44
+2024,Dec,12,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.628,1391,,44
+2024,Dec,12,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.043,72,,44
+2024,Dec,12,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.416,746,,44
+2024,Dec,12,international.3_3_using_ppis,international,3.3 Using PPIs,0.169,573,,44
+2024,Dec,12,international.total_international_payments,international,Total International Payments,15.631,11534,,44
+2025,Jan,1,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.488,30296790,,56
+2025,Jan,1,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.177,17807347,,56
+2025,Jan,1,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.11,1627265,,56
+2025,Jan,1,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.041,7288494,,56
+2025,Jan,1,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.025,8891588,,56
+2025,Jan,1,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.294,11164125,,56
+2025,Jan,1,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.017,1325318,,56
+2025,Jan,1,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,26.815,17499363,,56
+2025,Jan,1,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,26.689,15571748,,56
+2025,Jan,1,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.126,1927615,,56
+2025,Jan,1,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,18653.841,7000487,,56
+2025,Jan,1,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.031,18,,56
+2025,Jan,1,payment_systems.2_2_apbs,payment_systems,2.2 APBS,226.321,52280,,56
+2025,Jan,1,payment_systems.2_3_imps,payment_systems,2.3 IMPS,444.223,606420,,56
+2025,Jan,1,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,130.472,145699,,56
+2025,Jan,1,payment_systems.2_5_neft,payment_systems,2.5 NEFT,856.793,3848033,,56
+2025,Jan,1,payment_systems.2_6_upi,payment_systems,2.6 UPI,16996.001,2348037,,56
+2025,Jan,1,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.138,16,,56
+2025,Jan,1,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,187.845,199535,,56
+2025,Jan,1,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.579,486,,56
+2025,Jan,1,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,171.583,198857,,56
+2025,Jan,1,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.683,193,,56
+2025,Jan,1,payment_systems.4_card_payments,payment_systems,4 Card Payments,552.242,223090,,56
+2025,Jan,1,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,430.572,184126,,56
+2025,Jan,1,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,217.743,69429,,56
+2025,Jan,1,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,212.829,114697,,56
+2025,Jan,1,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,121.669,38963,,56
+2025,Jan,1,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,91.091,25999,,56
+2025,Jan,1,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,30.578,12965,,56
+2025,Jan,1,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,654.71,19496,,56
+2025,Jan,1,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,487.514,14700,,56
+2025,Jan,1,payment_systems.5_2_cards,payment_systems,5.2 Cards,167.197,4796,,56
+2025,Jan,1,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,70.118,1000,,56
+2025,Jan,1,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,97.079,3796,,56
+2025,Jan,1,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,51.661,606756,,56
+2025,Jan,1,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),51.661,606756,,56
+2025,Jan,1,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,56
+2025,Jan,1,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),20100.3,8049363,,56
+2025,Jan,1,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),20127.114,25548726,,56
+2025,Jan,1,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),20075.453,24941970,,56
+2025,Jan,1,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),15879.478,3451865,,56
+2025,Jan,1,channels.1_1_intra_bank,channels,1.1 Intra-bank,923.472,607541,,56
+2025,Jan,1,channels.1_2_inter_bank,channels,1.2 Inter-bank,14956.006,2844325,,56
+2025,Jan,1,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),416.705,11639721,,56
+2025,Jan,1,channels.2_1_intra_bank,channels,2.1 Intra-bank,121.287,6130804,,56
+2025,Jan,1,channels.2_2_inter_bank,channels,2.2 Inter-bank,295.418,5508917,,56
+2025,Jan,1,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,491.007,251938,,56
+2025,Jan,1,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.779,412,,56
+2025,Jan,1,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,488.353,250646,,56
+2025,Jan,1,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.875,879,,56
+2025,Jan,1,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.027,3,,56
+2025,Jan,1,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.024,3,,56
+2025,Jan,1,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,56
+2025,Jan,1,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,91.509,23246,,56
+2025,Jan,1,channels.5_1_aeps,channels,5.1 AePS,91.509,23246,,56
+2025,Jan,1,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,10909.12,56
+2025,Jan,1,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1088.73,56
+2025,Jan,1,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,9820.39,56
+2025,Jan,1,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,13466.32,56
+2025,Jan,1,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,8957.73,56
+2025,Jan,1,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4508.59,56
+2025,Jan,1,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.57,56
+2025,Jan,1,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.21,56
+2025,Jan,1,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,56
+2025,Jan,1,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.74,56
+2025,Jan,1,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,103.53,56
+2025,Jan,1,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,64.43,56
+2025,Jan,1,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,6401.65,56
+2025,Jan,1,international.1_card_payments,international,1. Card Payments,10.847,8554,,45
+2025,Jan,1,international.1_1_credit_cards,international,1.1 Credit Cards,6.754,6350,,45
+2025,Jan,1,international.1_1_1_pos_based,international,1.1.1 PoS based,2.527,1876,,45
+2025,Jan,1,international.1_1_2_online,international,1.1.2 Online,4.228,4474,,45
+2025,Jan,1,international.1_2_debit_cards,international,1.2 Debit Cards,4.093,2205,,45
+2025,Jan,1,international.1_2_1_pos_based,international,1.2.1 PoS based,1.85,728,,45
+2025,Jan,1,international.1_2_2_online,international,1.2.2 Online,2.243,1477,,45
+2025,Jan,1,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.493,1098,,45
+2025,Jan,1,international.2_1_pos_based,international,2.1 PoS based,2.122,847,,45
+2025,Jan,1,international.2_2_online,international,2.2 Online,0.371,251,,45
+2025,Jan,1,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.562,1392,,45
+2025,Jan,1,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.036,64,,45
+2025,Jan,1,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.372,672,,45
+2025,Jan,1,international.3_3_using_ppis,international,3.3 Using PPIs,0.154,656,,45
+2025,Jan,1,international.total_international_payments,international,Total International Payments,13.903,11044,,45
+2025,Feb,2,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.372,25171733,,57
+2025,Feb,2,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.116,14137926,,57
+2025,Feb,2,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.063,1088598,,57
+2025,Feb,2,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.033,5916603,,57
+2025,Feb,2,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.02,7132725,,57
+2025,Feb,2,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.245,9957432,,57
+2025,Feb,2,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.012,1076374,,57
+2025,Feb,2,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,24.42,16099371,,57
+2025,Feb,2,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,24.305,14226027,,57
+2025,Feb,2,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.116,1873344,,57
+2025,Feb,2,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,17739.461,6497660,,57
+2025,Feb,2,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.028,16,,57
+2025,Feb,2,payment_systems.2_2_apbs,payment_systems,2.2 APBS,310.312,57097,,57
+2025,Feb,2,payment_systems.2_3_imps,payment_systems,2.3 IMPS,404.829,563082,,57
+2025,Feb,2,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,153.306,140881,,57
+2025,Feb,2,payment_systems.2_5_neft,payment_systems,2.5 NEFT,764.793,3540103,,57
+2025,Feb,2,payment_systems.2_6_upi,payment_systems,2.6 UPI,16106.193,2196482,,57
+2025,Feb,2,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.115,13,,57
+2025,Feb,2,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,186.28,193068,,57
+2025,Feb,2,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.567,494,,57
+2025,Feb,2,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,170.11,192387,,57
+2025,Feb,2,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.603,186,,57
+2025,Feb,2,payment_systems.4_card_payments,payment_systems,4 Card Payments,505.209,201522,,57
+2025,Feb,2,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,396.959,167208,,57
+2025,Feb,2,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,199.996,62125,,57
+2025,Feb,2,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,196.963,105083,,57
+2025,Feb,2,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,108.25,34314,,57
+2025,Feb,2,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,80.342,23216,,57
+2025,Feb,2,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,27.907,11098,,57
+2025,Feb,2,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,639.844,19236,,57
+2025,Feb,2,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,485.075,14404,,57
+2025,Feb,2,payment_systems.5_2_cards,payment_systems,5.2 Cards,154.769,4833,,57
+2025,Feb,2,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,64.184,969,,57
+2025,Feb,2,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,90.586,3863,,57
+2025,Feb,2,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,46.202,540834,,57
+2025,Feb,2,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),46.202,540834,,57
+2025,Feb,2,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,57
+2025,Feb,2,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),19116.995,7452321,,57
+2025,Feb,2,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),19141.416,23551692,,57
+2025,Feb,2,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),19095.214,23010857,,57
+2025,Feb,2,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),15003.146,3215517,,57
+2025,Feb,2,channels.1_1_intra_bank,channels,1.1 Intra-bank,870.342,558355,,57
+2025,Feb,2,channels.1_2_inter_bank,channels,1.2 Inter-bank,14132.804,2657162,,57
+2025,Feb,2,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),363.58,10339284,,57
+2025,Feb,2,channels.2_1_intra_bank,channels,2.1 Intra-bank,100.369,5354635,,57
+2025,Feb,2,channels.2_2_inter_bank,channels,2.2 Inter-bank,263.211,4984649,,57
+2025,Feb,2,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,449.797,235618,,57
+2025,Feb,2,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.684,370,,57
+2025,Feb,2,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,447.377,234408,,57
+2025,Feb,2,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.736,840,,57
+2025,Feb,2,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.022,2,,57
+2025,Feb,2,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.019,2,,57
+2025,Feb,2,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,57
+2025,Feb,2,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,92.164,23605,,57
+2025,Feb,2,channels.5_1_aeps,channels,5.1 AePS,92.164,23605,,57
+2025,Feb,2,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,10949.92,57
+2025,Feb,2,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1093.15,57
+2025,Feb,2,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,9856.77,57
+2025,Feb,2,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,13619.31,57
+2025,Feb,2,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,9006.43,57
+2025,Feb,2,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4612.88,57
+2025,Feb,2,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.58,57
+2025,Feb,2,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.22,57
+2025,Feb,2,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,57
+2025,Feb,2,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.68,57
+2025,Feb,2,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,107.18,57
+2025,Feb,2,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,65.48,57
+2025,Feb,2,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,6496.91,57
+2025,Feb,2,international.1_card_payments,international,1. Card Payments,9.796,7404,,46
+2025,Feb,2,international.1_1_credit_cards,international,1.1 Credit Cards,6.131,5645,,46
+2025,Feb,2,international.1_1_1_pos_based,international,1.1.1 PoS based,2.265,1681,,46
+2025,Feb,2,international.1_1_2_online,international,1.1.2 Online,3.866,3964,,46
+2025,Feb,2,international.1_2_debit_cards,international,1.2 Debit Cards,3.665,1759,,46
+2025,Feb,2,international.1_2_1_pos_based,international,1.2.1 PoS based,1.699,615,,46
+2025,Feb,2,international.1_2_2_online,international,1.2.2 Online,1.967,1144,,46
+2025,Feb,2,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.371,935,,46
+2025,Feb,2,international.2_1_pos_based,international,2.1 PoS based,2.012,733,,46
+2025,Feb,2,international.2_2_online,international,2.2 Online,0.359,202,,46
+2025,Feb,2,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.508,1155,,46
+2025,Feb,2,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.035,63,,46
+2025,Feb,2,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.328,568,,46
+2025,Feb,2,international.3_3_using_ppis,international,3.3 Using PPIs,0.145,524,,46
+2025,Feb,2,international.total_international_payments,international,Total International Payments,12.675,9493,,46
+2025,Mar,3,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.436,27936158,,58
+2025,Mar,3,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.133,15356048,,58
+2025,Mar,3,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.076,1297378,,58
+2025,Mar,3,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.036,6589738,,58
+2025,Mar,3,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.021,7468932,,58
+2025,Mar,3,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.294,11758724,,58
+2025,Mar,3,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.009,821387,,58
+2025,Mar,3,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,30.703,21401969,,58
+2025,Mar,3,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,30.571,19394683,,58
+2025,Mar,3,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.132,2007287,,58
+2025,Mar,3,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,20200.861,8242601,,58
+2025,Mar,3,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.031,16,,58
+2025,Mar,3,payment_systems.2_2_apbs,payment_systems,2.2 APBS,350.66,66841,,58
+2025,Mar,3,payment_systems.2_3_imps,payment_systems,2.3 IMPS,461.639,667813,,58
+2025,Mar,3,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,186.126,176401,,58
+2025,Mar,3,payment_systems.2_5_neft,payment_systems,2.5 NEFT,900.897,4854308,,58
+2025,Mar,3,payment_systems.2_6_upi,payment_systems,2.6 UPI,18301.508,2477222,,58
+2025,Mar,3,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.126,14,,58
+2025,Mar,3,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,189.135,211047,,58
+2025,Mar,3,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.959,611,,58
+2025,Mar,3,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,172.479,210246,,58
+2025,Mar,3,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.697,191,,58
+2025,Mar,3,payment_systems.4_card_payments,payment_systems,4 Card Payments,578.952,240549,,58
+2025,Mar,3,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,458.65,201494,,58
+2025,Mar,3,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,230.266,71473,,58
+2025,Mar,3,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,228.384,130021,,58
+2025,Mar,3,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,120.302,39055,,58
+2025,Mar,3,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,89.582,25818,,58
+2025,Mar,3,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,30.72,13237,,58
+2025,Mar,3,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,678.369,21465,,58
+2025,Mar,3,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,506.117,16077,,58
+2025,Mar,3,payment_systems.5_2_cards,payment_systems,5.2 Cards,172.252,5388,,58
+2025,Mar,3,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,64.824,1016,,58
+2025,Mar,3,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,107.428,4372,,58
+2025,Mar,3,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,53.176,659873,,58
+2025,Mar,3,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),53.176,659873,,58
+2025,Mar,3,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,58
+2025,Mar,3,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),21700.493,9375535,,58
+2025,Mar,3,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),21731.196,30777505,,58
+2025,Mar,3,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),21678.02,30117631,,58
+2025,Mar,3,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),17117.423,3769671,,58
+2025,Mar,3,channels.1_1_intra_bank,channels,1.1 Intra-bank,986.376,670272,,58
+2025,Mar,3,channels.1_2_inter_bank,channels,1.2 Inter-bank,16131.047,3099400,,58
+2025,Mar,3,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),409.624,13992340,,58
+2025,Mar,3,channels.2_1_intra_bank,channels,2.1 Intra-bank,100.909,7319249,,58
+2025,Mar,3,channels.2_2_inter_bank,channels,2.2 Inter-bank,308.715,6673091,,58
+2025,Mar,3,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,498.378,263892,,58
+2025,Mar,3,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.743,410,,58
+2025,Mar,3,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,495.722,262540,,58
+2025,Mar,3,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.913,942,,58
+2025,Mar,3,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.022,2,,58
+2025,Mar,3,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.019,2,,58
+2025,Mar,3,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,58
+2025,Mar,3,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,110.231,29561,,58
+2025,Mar,3,channels.5_1_aeps,channels,5.1 AePS,110.231,29561,,58
+2025,Mar,3,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11006.97,58
+2025,Mar,3,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1098.85,58
+2025,Mar,3,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,9908.12,58
+2025,Mar,3,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,13401.46,58
+2025,Mar,3,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,8678.44,58
+2025,Mar,3,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4723.02,58
+2025,Mar,3,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.56,58
+2025,Mar,3,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.2,58
+2025,Mar,3,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,58
+2025,Mar,3,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.82,58
+2025,Mar,3,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,110.98,58
+2025,Mar,3,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,67.18,58
+2025,Mar,3,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,6579.3,58
+2025,Mar,3,international.1_card_payments,international,1. Card Payments,11.848,9018,,47
+2025,Mar,3,international.1_1_credit_cards,international,1.1 Credit Cards,7.569,7056,,47
+2025,Mar,3,international.1_1_1_pos_based,international,1.1.1 PoS based,2.925,2105,,47
+2025,Mar,3,international.1_1_2_online,international,1.1.2 Online,4.644,4951,,47
+2025,Mar,3,international.1_2_debit_cards,international,1.2 Debit Cards,4.279,1961,,47
+2025,Mar,3,international.1_2_1_pos_based,international,1.2.1 PoS based,1.998,684,,47
+2025,Mar,3,international.1_2_2_online,international,1.2.2 Online,2.282,1277,,47
+2025,Mar,3,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.765,1067,,47
+2025,Mar,3,international.2_1_pos_based,international,2.1 PoS based,2.36,847,,47
+2025,Mar,3,international.2_2_online,international,2.2 Online,0.405,219,,47
+2025,Mar,3,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.564,1286,,47
+2025,Mar,3,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.041,72,,47
+2025,Mar,3,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.359,644,,47
+2025,Mar,3,international.3_3_using_ppis,international,3.3 Using PPIs,0.163,569,,47
+2025,Mar,3,international.total_international_payments,international,Total International Payments,15.177,11370,,47
+2025,Apr,4,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.507,29399814,,59
+2025,Apr,4,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.189,16657576,,59
+2025,Apr,4,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.13,2017823,,59
+2025,Apr,4,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.038,7078422,,59
+2025,Apr,4,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.02,7561331,,59
+2025,Apr,4,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.307,11992139,,59
+2025,Apr,4,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.011,750099,,59
+2025,Apr,4,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,26.241,16895789,,59
+2025,Apr,4,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,26.116,15060026,,59
+2025,Apr,4,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.124,1835763,,59
+2025,Apr,4,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,19492.594,7126205,,59
+2025,Apr,4,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.03,16,,59
+2025,Apr,4,payment_systems.2_2_apbs,payment_systems,2.2 APBS,261.051,57566,,59
+2025,Apr,4,payment_systems.2_3_imps,payment_systems,2.3 IMPS,449.253,621666,,59
+2025,Apr,4,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,120.084,154683,,59
+2025,Apr,4,payment_systems.2_5_neft,payment_systems,2.5 NEFT,768.752,3897348,,59
+2025,Apr,4,payment_systems.2_6_upi,payment_systems,2.6 UPI,17893.424,2394926,,59
+2025,Apr,4,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.122,13,,59
+2025,Apr,4,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,186.99,198565,,59
+2025,Apr,4,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.739,601,,59
+2025,Apr,4,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,170.927,197780,,59
+2025,Apr,4,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.324,184,,59
+2025,Apr,4,payment_systems.4_card_payments,payment_systems,4 Card Payments,567.364,222351,,59
+2025,Apr,4,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,450.27,184237,,59
+2025,Apr,4,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,228.141,67899,,59
+2025,Apr,4,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,222.129,116338,,59
+2025,Apr,4,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,117.093,38113,,59
+2025,Apr,4,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,87.53,26187,,59
+2025,Apr,4,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,29.563,11926,,59
+2025,Apr,4,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,676.843,21254,,59
+2025,Apr,4,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,515.738,15896,,59
+2025,Apr,4,payment_systems.5_2_cards,payment_systems,5.2 Cards,161.104,5358,,59
+2025,Apr,4,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,64.925,1093,,59
+2025,Apr,4,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,96.179,4265,,59
+2025,Apr,4,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,49.477,645079,,59
+2025,Apr,4,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),49.477,645079,,59
+2025,Apr,4,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,59
+2025,Apr,4,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),20973.267,8213454,,59
+2025,Apr,4,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),20999.508,25109243,,59
+2025,Apr,4,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),20950.031,24464164,,59
+2025,Apr,4,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),16582.622,3504510,,59
+2025,Apr,4,channels.1_1_intra_bank,channels,1.1 Intra-bank,930.48,617807,,59
+2025,Apr,4,channels.1_2_inter_bank,channels,1.2 Inter-bank,15652.142,2886703,,59
+2025,Apr,4,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),365.349,11633517,,59
+2025,Apr,4,channels.2_1_intra_bank,channels,2.1 Intra-bank,83.8,6048107,,59
+2025,Apr,4,channels.2_2_inter_bank,channels,2.2 Inter-bank,281.549,5585409,,59
+2025,Apr,4,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,460.265,244747,,59
+2025,Apr,4,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.686,373,,59
+2025,Apr,4,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,457.806,243494,,59
+2025,Apr,4,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.773,881,,59
+2025,Apr,4,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.017,2,,59
+2025,Apr,4,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.015,1,,59
+2025,Apr,4,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.002,0,,59
+2025,Apr,4,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,92.836,25662,,59
+2025,Apr,4,channels.5_1_aeps,channels,5.1 AePS,92.836,25662,,59
+2025,Apr,4,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11064.21,59
+2025,Apr,4,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1104.37,59
+2025,Apr,4,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,9959.84,59
+2025,Apr,4,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,13449.86,59
+2025,Apr,4,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,8724.36,59
+2025,Apr,4,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4725.51,59
+2025,Apr,4,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.55,59
+2025,Apr,4,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.19,59
+2025,Apr,4,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,59
+2025,Apr,4,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.74,59
+2025,Apr,4,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,112.83,59
+2025,Apr,4,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,66.64,59
+2025,Apr,4,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,6623.85,59
+2025,Apr,4,international.1_card_payments,international,1. Card Payments,12.262,9238,,48
+2025,Apr,4,international.1_1_credit_cards,international,1.1 Credit Cards,7.809,7161,,48
+2025,Apr,4,international.1_1_1_pos_based,international,1.1.1 PoS based,3.088,2129,,48
+2025,Apr,4,international.1_1_2_online,international,1.1.2 Online,4.721,5032,,48
+2025,Apr,4,international.1_2_debit_cards,international,1.2 Debit Cards,4.453,2076,,48
+2025,Apr,4,international.1_2_1_pos_based,international,1.2.1 PoS based,2.188,717,,48
+2025,Apr,4,international.1_2_2_online,international,1.2.2 Online,2.265,1360,,48
+2025,Apr,4,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.982,1169,,48
+2025,Apr,4,international.2_1_pos_based,international,2.1 PoS based,2.568,934,,48
+2025,Apr,4,international.2_2_online,international,2.2 Online,0.414,236,,48
+2025,Apr,4,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.582,1286,,48
+2025,Apr,4,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.042,71,,48
+2025,Apr,4,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.377,671,,48
+2025,Apr,4,international.3_3_using_ppis,international,3.3 Using PPIs,0.163,545,,48
+2025,Apr,4,international.total_international_payments,international,Total International Payments,15.826,11693,,48
+2025,May,5,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.548,29656042,,60
+2025,May,5,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.194,17500816,,60
+2025,May,5,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.128,1875057,,60
+2025,May,5,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.045,7645792,,60
+2025,May,5,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.021,7979967,,60
+2025,May,5,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.344,11363617,,60
+2025,May,5,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.01,791608,,60
+2025,May,5,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,27.471,17013770,,60
+2025,May,5,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,27.346,15219873,,60
+2025,May,5,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.125,1793897,,60
+2025,May,5,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,20365.672,7146649,,60
+2025,May,5,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.031,17,,60
+2025,May,5,payment_systems.2_2_apbs,payment_systems,2.2 APBS,278.617,50985,,60
+2025,May,5,payment_systems.2_3_imps,payment_systems,2.3 IMPS,463.66,640867,,60
+2025,May,5,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,124.357,147380,,60
+2025,May,5,payment_systems.2_5_neft,payment_systems,2.5 NEFT,821.547,3793103,,60
+2025,May,5,payment_systems.2_6_upi,payment_systems,2.6 UPI,18677.46,2514297,,60
+2025,May,5,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.179,33,,60
+2025,May,5,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,189.574,206368,,60
+2025,May,5,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.951,641,,60
+2025,May,5,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,172.365,205535,,60
+2025,May,5,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),15.258,192,,60
+2025,May,5,payment_systems.4_card_payments,payment_systems,4 Card Payments,582.74,226810,,60
+2025,May,5,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,467.693,189832,,60
+2025,May,5,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,235.914,69607,,60
+2025,May,5,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,231.779,120224,,60
+2025,May,5,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,115.047,36978,,60
+2025,May,5,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,86.157,24735,,60
+2025,May,5,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,28.89,12243,,60
+2025,May,5,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,710.639,20722,,60
+2025,May,5,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,547.425,16668,,60
+2025,May,5,payment_systems.5_2_cards,payment_systems,5.2 Cards,163.213,4053,,60
+2025,May,5,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,65.054,981,,60
+2025,May,5,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,98.159,3072,,60
+2025,May,5,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,48.193,596239,,60
+2025,May,5,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),48.193,596239,,60
+2025,May,5,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,60
+2025,May,5,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),21896.818,8196787,,60
+2025,May,5,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),21924.289,25210557,,60
+2025,May,5,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),21876.096,24614318,,60
+2025,May,5,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),17323.886,3641732,,60
+2025,May,5,channels.1_1_intra_bank,channels,1.1 Intra-bank,974.376,638768,,60
+2025,May,5,channels.1_2_inter_bank,channels,1.2 Inter-bank,16349.51,3002964,,60
+2025,May,5,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),366.866,11661241,,60
+2025,May,5,channels.2_1_intra_bank,channels,2.1 Intra-bank,85.154,6068349,,60
+2025,May,5,channels.2_2_inter_bank,channels,2.2 Inter-bank,281.712,5592892,,60
+2025,May,5,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,460.461,246201,,60
+2025,May,5,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.67,370,,60
+2025,May,5,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,457.988,244945,,60
+2025,May,5,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.803,886,,60
+2025,May,5,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.015,2,,60
+2025,May,5,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.013,1,,60
+2025,May,5,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,60
+2025,May,5,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,101.725,27668,,60
+2025,May,5,channels.5_1_aeps,channels,5.1 AePS,101.725,27668,,60
+2025,May,5,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11114.19,60
+2025,May,5,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1110.5,60
+2025,May,5,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10003.7,60
+2025,May,5,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,13518.33,60
+2025,May,5,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,8696.94,60
+2025,May,5,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4821.38,60
+2025,May,5,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.57,60
+2025,May,5,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.21,60
+2025,May,5,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,60
+2025,May,5,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.78,60
+2025,May,5,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,115.81,60
+2025,May,5,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,66.42,60
+2025,May,5,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,6697.3,60
+2025,May,5,international.1_card_payments,international,1. Card Payments,14.155,10482,,49
+2025,May,5,international.1_1_credit_cards,international,1.1 Credit Cards,9.196,8221,,49
+2025,May,5,international.1_1_1_pos_based,international,1.1.1 PoS based,3.959,2725,,49
+2025,May,5,international.1_1_2_online,international,1.1.2 Online,5.237,5496,,49
+2025,May,5,international.1_2_debit_cards,international,1.2 Debit Cards,4.96,2261,,49
+2025,May,5,international.1_2_1_pos_based,international,1.2.1 PoS based,2.508,839,,49
+2025,May,5,international.1_2_2_online,international,1.2.2 Online,2.452,1421,,49
+2025,May,5,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.851,1576,,49
+2025,May,5,international.2_1_pos_based,international,2.1 PoS based,3.364,1295,,49
+2025,May,5,international.2_2_online,international,2.2 Online,0.486,281,,49
+2025,May,5,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.61,1346,,49
+2025,May,5,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.045,80,,49
+2025,May,5,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.386,659,,49
+2025,May,5,international.3_3_using_ppis,international,3.3 Using PPIs,0.18,607,,49
+2025,May,5,international.total_international_payments,international,Total International Payments,18.617,13404,,49
+2025,Jun,6,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.53,30959727,,61
+2025,Jun,6,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.177,17946468,,61
+2025,Jun,6,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.105,1611829,,61
+2025,Jun,6,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.051,7894091,,61
+2025,Jun,6,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.021,8440549,,61
+2025,Jun,6,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.339,11968143,,61
+2025,Jun,6,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.014,1045117,,61
+2025,Jun,6,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,25.488,19012360,,61
+2025,Jun,6,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,25.373,16983278,,61
+2025,Jun,6,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.115,2029082,,61
+2025,Jun,6,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,20051.984,6957478,,61
+2025,Jun,6,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.03,16,,61
+2025,Jun,6,payment_systems.2_2_apbs,payment_systems,2.2 APBS,284.194,48247,,61
+2025,Jun,6,payment_systems.2_3_imps,payment_systems,2.3 IMPS,448.105,606356,,61
+2025,Jun,6,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,132.597,134188,,61
+2025,Jun,6,payment_systems.2_5_neft,payment_systems,2.5 NEFT,792.052,3764742,,61
+2025,Jun,6,payment_systems.2_6_upi,payment_systems,2.6 UPI,18395.006,2403931,,61
+2025,Jun,6,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.118,21,,61
+2025,Jun,6,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,189.136,210754,,61
+2025,Jun,6,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.827,615,,61
+2025,Jun,6,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,172.839,209956,,61
+2025,Jun,6,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.47,183,,61
+2025,Jun,6,payment_systems.4_card_payments,payment_systems,4 Card Payments,567.282,218552,,61
+2025,Jun,6,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,458.71,183088,,61
+2025,Jun,6,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,233.87,67468,,61
+2025,Jun,6,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,224.841,115620,,61
+2025,Jun,6,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,108.572,35463,,61
+2025,Jun,6,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,81.29,23079,,61
+2025,Jun,6,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,27.282,12384,,61
+2025,Jun,6,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,686.839,20740,,61
+2025,Jun,6,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,533.882,17308,,61
+2025,Jun,6,payment_systems.5_2_cards,payment_systems,5.2 Cards,152.957,3432,,61
+2025,Jun,6,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,59.505,888,,61
+2025,Jun,6,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,93.451,2544,,61
+2025,Jun,6,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,44.743,550176,,61
+2025,Jun,6,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),44.743,550176,,61
+2025,Jun,6,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,61
+2025,Jun,6,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),21539.984,7957700,,61
+2025,Jun,6,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),21565.472,26970060,,61
+2025,Jun,6,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),21520.729,26419884,,61
+2025,Jun,6,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),17064.006,3467471,,61
+2025,Jun,6,channels.1_1_intra_bank,channels,1.1 Intra-bank,956.056,611425,,61
+2025,Jun,6,channels.1_2_inter_bank,channels,1.2 Inter-bank,16107.95,2856046,,61
+2025,Jun,6,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),363.582,12824960,,61
+2025,Jun,6,channels.2_1_intra_bank,channels,2.1 Intra-bank,83.99,6918867,,61
+2025,Jun,6,channels.2_2_inter_bank,channels,2.2 Inter-bank,279.592,5906093,,61
+2025,Jun,6,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,438.208,229907,,61
+2025,Jun,6,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.628,345,,61
+2025,Jun,6,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,435.858,228735,,61
+2025,Jun,6,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.722,827,,61
+2025,Jun,6,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.014,1,,61
+2025,Jun,6,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.011,1,,61
+2025,Jun,6,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.002,0,,61
+2025,Jun,6,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,94.462,25646,,61
+2025,Jun,6,channels.5_1_aeps,channels,5.1 AePS,94.462,25646,,61
+2025,Jun,6,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11161.5,61
+2025,Jun,6,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1109.69,61
+2025,Jun,6,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10051.8,61
+2025,Jun,6,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,13520.65,61
+2025,Jun,6,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,8681.92,61
+2025,Jun,6,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4838.73,61
+2025,Jun,6,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.51,61
+2025,Jun,6,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.15,61
+2025,Jun,6,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,61
+2025,Jun,6,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.59,61
+2025,Jun,6,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,117.83,61
+2025,Jun,6,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,66.99,61
+2025,Jun,6,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,6781.61,61
+2025,Jun,6,international.1_card_payments,international,1. Card Payments,13.864,10434,,50
+2025,Jun,6,international.1_1_credit_cards,international,1.1 Credit Cards,9.146,8251,,50
+2025,Jun,6,international.1_1_1_pos_based,international,1.1.1 PoS based,4.033,3024,,50
+2025,Jun,6,international.1_1_2_online,international,1.1.2 Online,5.113,5228,,50
+2025,Jun,6,international.1_2_debit_cards,international,1.2 Debit Cards,4.718,2182,,50
+2025,Jun,6,international.1_2_1_pos_based,international,1.2.1 PoS based,2.337,837,,50
+2025,Jun,6,international.1_2_2_online,international,1.2.2 Online,2.38,1345,,50
+2025,Jun,6,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.854,1653,,50
+2025,Jun,6,international.2_1_pos_based,international,2.1 PoS based,3.392,1393,,50
+2025,Jun,6,international.2_2_online,international,2.2 Online,0.462,260,,50
+2025,Jun,6,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.557,1227,,50
+2025,Jun,6,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.044,82,,50
+2025,Jun,6,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.347,591,,50
+2025,Jun,6,international.3_3_using_ppis,international,3.3 Using PPIs,0.165,554,,50
+2025,Jun,6,international.total_international_payments,international,Total International Payments,18.274,13313,,50
+2025,Jul,7,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.521,32781616,,62
+2025,Jul,7,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.163,19293299,,62
+2025,Jul,7,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.084,1274228,,62
+2025,Jul,7,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.055,8664018,,62
+2025,Jul,7,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.024,9355053,,62
+2025,Jul,7,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.348,12739681,,62
+2025,Jul,7,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.01,748636,,62
+2025,Jul,7,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,27.767,18863902,,62
+2025,Jul,7,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,27.646,16624624,,62
+2025,Jul,7,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.121,2239279,,62
+2025,Jul,7,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,21233.507,7319321,,62
+2025,Jul,7,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.031,16,,62
+2025,Jul,7,payment_systems.2_2_apbs,payment_systems,2.2 APBS,270.504,42355,,62
+2025,Jul,7,payment_systems.2_3_imps,payment_systems,2.3 IMPS,482.19,631411,,62
+2025,Jul,7,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,162.82,143081,,62
+2025,Jul,7,payment_systems.2_5_neft,payment_systems,2.5 NEFT,850.014,3993960,,62
+2025,Jul,7,payment_systems.2_6_upi,payment_systems,2.6 UPI,19467.948,2508498,,62
+2025,Jul,7,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.159,31,,62
+2025,Jul,7,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,191.272,217899,,62
+2025,Jul,7,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.995,619,,62
+2025,Jul,7,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,175.366,217102,,62
+2025,Jul,7,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),13.911,179,,62
+2025,Jul,7,payment_systems.4_card_payments,payment_systems,4 Card Payments,598.242,231987,,62
+2025,Jul,7,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,486.181,193849,,62
+2025,Jul,7,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,243.275,70380,,62
+2025,Jul,7,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,242.906,123469,,62
+2025,Jul,7,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,112.061,38138,,62
+2025,Jul,7,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,83.219,23921,,62
+2025,Jul,7,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,28.842,14216,,62
+2025,Jul,7,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,712.406,20758,,62
+2025,Jul,7,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,543.145,16915,,62
+2025,Jul,7,payment_systems.5_2_cards,payment_systems,5.2 Cards,169.261,3842,,62
+2025,Jul,7,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,66.066,908,,62
+2025,Jul,7,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,103.195,2935,,62
+2025,Jul,7,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,49.459,607504,,62
+2025,Jul,7,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),49.459,607504,,62
+2025,Jul,7,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,62
+2025,Jul,7,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),22784.886,8397469,,62
+2025,Jul,7,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),22812.654,27261371,,62
+2025,Jul,7,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),22763.195,26653867,,62
+2025,Jul,7,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),18036.799,3658441,,62
+2025,Jul,7,channels.1_1_intra_bank,channels,1.1 Intra-bank,1020.569,634811,,62
+2025,Jul,7,channels.1_2_inter_bank,channels,1.2 Inter-bank,17016.23,3023629,,62
+2025,Jul,7,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),398.757,12803198,,62
+2025,Jul,7,channels.2_1_intra_bank,channels,2.1 Intra-bank,93.566,6734105,,62
+2025,Jul,7,channels.2_2_inter_bank,channels,2.2 Inter-bank,305.19,6069093,,62
+2025,Jul,7,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,447.241,232955,,62
+2025,Jul,7,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.663,362,,62
+2025,Jul,7,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,444.766,231722,,62
+2025,Jul,7,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.813,871,,62
+2025,Jul,7,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.013,1,,62
+2025,Jul,7,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.011,1,,62
+2025,Jul,7,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.002,0,,62
+2025,Jul,7,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,99.695,25574,,62
+2025,Jul,7,channels.5_1_aeps,channels,5.1 AePS,99.695,25574,,62
+2025,Jul,7,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11245.35,62
+2025,Jul,7,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1118.08,62
+2025,Jul,7,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10127.27,62
+2025,Jul,7,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,13746.53,62
+2025,Jul,7,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,8870.16,62
+2025,Jul,7,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4876.37,62
+2025,Jul,7,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.49,62
+2025,Jul,7,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.13,62
+2025,Jul,7,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,62
+2025,Jul,7,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.67,62
+2025,Jul,7,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,119.13,62
+2025,Jul,7,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,66.41,62
+2025,Jul,7,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,6880.31,62
+2025,Jul,7,international.1_card_payments,international,1. Card Payments,12.809,9714,,51
+2025,Jul,7,international.1_1_credit_cards,international,1.1 Credit Cards,8.288,7467,,51
+2025,Jul,7,international.1_1_1_pos_based,international,1.1.1 PoS based,3.234,2375,,51
+2025,Jul,7,international.1_1_2_online,international,1.1.2 Online,5.053,5092,,51
+2025,Jul,7,international.1_2_debit_cards,international,1.2 Debit Cards,4.521,2247,,51
+2025,Jul,7,international.1_2_1_pos_based,international,1.2.1 PoS based,2.006,733,,51
+2025,Jul,7,international.1_2_2_online,international,1.2.2 Online,2.515,1514,,51
+2025,Jul,7,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.154,1333,,51
+2025,Jul,7,international.2_1_pos_based,international,2.1 PoS based,2.733,1085,,51
+2025,Jul,7,international.2_2_online,international,2.2 Online,0.421,248,,51
+2025,Jul,7,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.488,1146,,51
+2025,Jul,7,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.041,83,,51
+2025,Jul,7,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.295,541,,51
+2025,Jul,7,international.3_3_using_ppis,international,3.3 Using PPIs,0.151,522,,51
+2025,Jul,7,international.total_international_payments,international,Total International Payments,16.451,12193,,51
+2025,Aug,8,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.428,28151946,,63
+2025,Aug,8,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.15,16614170,,63
+2025,Aug,8,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.081,1240951,,63
+2025,Aug,8,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.047,7489700,,63
+2025,Aug,8,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.022,7883520,,63
+2025,Aug,8,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.269,10788097,,63
+2025,Aug,8,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.01,749679,,63
+2025,Aug,8,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,25.968,16371216,,63
+2025,Aug,8,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,25.852,14993007,,63
+2025,Aug,8,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.116,1378209,,63
+2025,Aug,8,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,21881.617,7102303,,63
+2025,Aug,8,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.031,16,,63
+2025,Aug,8,payment_systems.2_2_apbs,payment_systems,2.2 APBS,381.708,66150,,63
+2025,Aug,8,payment_systems.2_3_imps,payment_systems,2.3 IMPS,477.262,597549,,63
+2025,Aug,8,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,185.446,167856,,63
+2025,Aug,8,payment_systems.2_5_neft,payment_systems,2.5 NEFT,828.86,3785260,,63
+2025,Aug,8,payment_systems.2_6_upi,payment_systems,2.6 UPI,20008.31,2485473,,63
+2025,Aug,8,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.069,7,,63
+2025,Aug,8,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,192.902,214928,,63
+2025,Aug,8,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,2.538,718,,63
+2025,Aug,8,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,176.413,214031,,63
+2025,Aug,8,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),13.951,178,,63
+2025,Aug,8,payment_systems.4_card_payments,payment_systems,4 Card Payments,605.657,228576,,63
+2025,Aug,8,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,493.577,191170,,63
+2025,Aug,8,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,250.163,72753,,63
+2025,Aug,8,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,243.415,118417,,63
+2025,Aug,8,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,112.08,37406,,63
+2025,Aug,8,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,84.359,24663,,63
+2025,Aug,8,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,27.721,12743,,63
+2025,Aug,8,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,796.616,22253,,63
+2025,Aug,8,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,624.619,17169,,63
+2025,Aug,8,payment_systems.5_2_cards,payment_systems,5.2 Cards,171.997,5083,,63
+2025,Aug,8,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,66.951,1030,,63
+2025,Aug,8,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,105.045,4054,,63
+2025,Aug,8,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,44.603,540025,,63
+2025,Aug,8,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),44.603,540025,,63
+2025,Aug,8,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,63
+2025,Aug,8,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),23521.395,8108084,,63
+2025,Aug,8,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),23547.363,24479300,,63
+2025,Aug,8,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),23502.76,23939275,,63
+2025,Aug,8,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),18442.197,3539156,,63
+2025,Aug,8,channels.1_1_intra_bank,channels,1.1 Intra-bank,1051.394,605043,,63
+2025,Aug,8,channels.1_2_inter_bank,channels,1.2 Inter-bank,17390.803,2934113,,63
+2025,Aug,8,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),363.812,11554723,,63
+2025,Aug,8,channels.2_1_intra_bank,channels,2.1 Intra-bank,79.811,6020479,,63
+2025,Aug,8,channels.2_2_inter_bank,channels,2.2 Inter-bank,284.001,5534243,,63
+2025,Aug,8,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,462.594,240098,,63
+2025,Aug,8,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.671,366,,63
+2025,Aug,8,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,460.137,238883,,63
+2025,Aug,8,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.786,849,,63
+2025,Aug,8,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.013,1,,63
+2025,Aug,8,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.01,1,,63
+2025,Aug,8,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.002,0,,63
+2025,Aug,8,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,124.548,31157,,63
+2025,Aug,8,channels.5_1_aeps,channels,5.1 AePS,124.548,31157,,63
+2025,Aug,8,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11305.38,63
+2025,Aug,8,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1124.96,63
+2025,Aug,8,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10180.42,63
+2025,Aug,8,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,14584.13,63
+2025,Aug,8,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,9692.18,63
+2025,Aug,8,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4891.95,63
+2025,Aug,8,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.49,63
+2025,Aug,8,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.12,63
+2025,Aug,8,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,63
+2025,Aug,8,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.71,63
+2025,Aug,8,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,119.65,63
+2025,Aug,8,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,65.73,63
+2025,Aug,8,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,6977.47,63
+2025,Aug,8,international.1_card_payments,international,1. Card Payments,12.04,9166,,52
+2025,Aug,8,international.1_1_credit_cards,international,1.1 Credit Cards,7.794,6917,,52
+2025,Aug,8,international.1_1_1_pos_based,international,1.1.1 PoS based,2.932,2009,,52
+2025,Aug,8,international.1_1_2_online,international,1.1.2 Online,4.862,4908,,52
+2025,Aug,8,international.1_2_debit_cards,international,1.2 Debit Cards,4.247,2249,,52
+2025,Aug,8,international.1_2_1_pos_based,international,1.2.1 PoS based,1.833,654,,52
+2025,Aug,8,international.1_2_2_online,international,1.2.2 Online,2.414,1595,,52
+2025,Aug,8,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.807,1204,,52
+2025,Aug,8,international.2_1_pos_based,international,2.1 PoS based,2.394,922,,52
+2025,Aug,8,international.2_2_online,international,2.2 Online,0.413,283,,52
+2025,Aug,8,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.463,1184,,52
+2025,Aug,8,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.037,69,,52
+2025,Aug,8,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.28,524,,52
+2025,Aug,8,international.3_3_using_ppis,international,3.3 Using PPIs,0.147,592,,52
+2025,Aug,8,international.total_international_payments,international,Total International Payments,15.311,11555,,52
+2025,Sep,9,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.495,30270023,,64
+2025,Sep,9,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.175,18003263,,64
+2025,Sep,9,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.104,1499643,,64
+2025,Sep,9,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.048,7926471,,64
+2025,Sep,9,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.023,8577149,,64
+2025,Sep,9,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.311,11417001,,64
+2025,Sep,9,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.009,849759,,64
+2025,Sep,9,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,28.083,19836942,,64
+2025,Sep,9,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,27.964,18220475,,64
+2025,Sep,9,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.119,1616467,,64
+2025,Sep,9,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,21307.492,7543380,,64
+2025,Sep,9,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.026,12,,64
+2025,Sep,9,payment_systems.2_2_apbs,payment_systems,2.2 APBS,254.29,41746,,64
+2025,Sep,9,payment_systems.2_3_imps,payment_systems,2.3 IMPS,394.379,596847,,64
+2025,Sep,9,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,185.043,149729,,64
+2025,Sep,9,payment_systems.2_5_neft,payment_systems,2.5 NEFT,840.321,4265310,,64
+2025,Sep,9,payment_systems.2_6_upi,payment_systems,2.6 UPI,19633.433,2489737,,64
+2025,Sep,9,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.094,10,,64
+2025,Sep,9,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,192.697,222919,,64
+2025,Sep,9,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.89,591,,64
+2025,Sep,9,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,178.647,222164,,64
+2025,Sep,9,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),12.16,164,,64
+2025,Sep,9,payment_systems.4_card_payments,payment_systems,4 Card Payments,599.98,253483,,64
+2025,Sep,9,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,495.241,216707,,64
+2025,Sep,9,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,241.615,72544,,64
+2025,Sep,9,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,253.626,144163,,64
+2025,Sep,9,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,104.739,36776,,64
+2025,Sep,9,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,77.756,22773,,64
+2025,Sep,9,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,26.983,14003,,64
+2025,Sep,9,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,855.151,22637,,64
+2025,Sep,9,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,687.158,17183,,64
+2025,Sep,9,payment_systems.5_2_cards,payment_systems,5.2 Cards,167.993,5454,,64
+2025,Sep,9,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,68.872,1092,,64
+2025,Sep,9,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,99.122,4362,,64
+2025,Sep,9,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,46.486,570467,,64
+2025,Sep,9,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),46.486,570467,,64
+2025,Sep,9,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,64
+2025,Sep,9,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),23001.806,8612885,,64
+2025,Sep,9,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),23029.889,28449827,,64
+2025,Sep,9,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),22983.403,27879360,,64
+2025,Sep,9,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),18100.861,3618114,,64
+2025,Sep,9,channels.1_1_intra_bank,channels,1.1 Intra-bank,1046.949,633733,,64
+2025,Sep,9,channels.1_2_inter_bank,channels,1.2 Inter-bank,17053.912,2984381,,64
+2025,Sep,9,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),375.537,13654298,,64
+2025,Sep,9,channels.2_1_intra_bank,channels,2.1 Intra-bank,85.38,7091903,,64
+2025,Sep,9,channels.2_2_inter_bank,channels,2.2 Inter-bank,290.157,6562395,,64
+2025,Sep,9,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,439.548,230952,,64
+2025,Sep,9,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.669,369,,64
+2025,Sep,9,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,437.09,229713,,64
+2025,Sep,9,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.789,870,,64
+2025,Sep,9,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.012,2,,64
+2025,Sep,9,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.01,1,,64
+2025,Sep,9,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.002,0,,64
+2025,Sep,9,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,103.496,26356,,64
+2025,Sep,9,channels.5_1_aeps,channels,5.1 AePS,103.496,26356,,64
+2025,Sep,9,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11383.16,64
+2025,Sep,9,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1135.07,64
+2025,Sep,9,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10248.09,64
+2025,Sep,9,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,16180.4,64
+2025,Sep,9,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,11478.95,64
+2025,Sep,9,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4701.45,64
+2025,Sep,9,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.49,64
+2025,Sep,9,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.12,64
+2025,Sep,9,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.37,64
+2025,Sep,9,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.6,64
+2025,Sep,9,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,121.16,64
+2025,Sep,9,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,60.71,64
+2025,Sep,9,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7089.75,64
+2025,Sep,9,international.1_card_payments,international,1. Card Payments,13.604,10212,,53
+2025,Sep,9,international.1_1_credit_cards,international,1.1 Credit Cards,8.755,7821,,53
+2025,Sep,9,international.1_1_1_pos_based,international,1.1.1 PoS based,3.609,2547,,53
+2025,Sep,9,international.1_1_2_online,international,1.1.2 Online,5.146,5274,,53
+2025,Sep,9,international.1_2_debit_cards,international,1.2 Debit Cards,4.848,2391,,53
+2025,Sep,9,international.1_2_1_pos_based,international,1.2.1 PoS based,2.355,799,,53
+2025,Sep,9,international.1_2_2_online,international,1.2.2 Online,2.493,1592,,53
+2025,Sep,9,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.526,1463,,53
+2025,Sep,9,international.2_1_pos_based,international,2.1 PoS based,3.033,1153,,53
+2025,Sep,9,international.2_2_online,international,2.2 Online,0.493,309,,53
+2025,Sep,9,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.532,1299,,53
+2025,Sep,9,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.042,78,,53
+2025,Sep,9,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.329,631,,53
+2025,Sep,9,international.3_3_using_ppis,international,3.3 Using PPIs,0.161,591,,53
+2025,Sep,9,international.total_international_payments,international,Total International Payments,17.662,12974,,53
+2025,Oct,10,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.425,30434601,,65
+2025,Oct,10,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.163,18365111,,65
+2025,Oct,10,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.095,1439939,,65
+2025,Oct,10,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.046,8365990,,65
+2025,Oct,10,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.023,8559182,,65
+2025,Oct,10,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.251,11161871,,65
+2025,Oct,10,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.011,907620,,65
+2025,Oct,10,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,29.676,18732702,,65
+2025,Oct,10,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,29.556,17108666,,65
+2025,Oct,10,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.12,1624036,,65
+2025,Oct,10,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,22431.823,7851867,,65
+2025,Oct,10,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.027,12,,65
+2025,Oct,10,payment_systems.2_2_apbs,payment_systems,2.2 APBS,274.564,43353,,65
+2025,Oct,10,payment_systems.2_3_imps,payment_systems,2.3 IMPS,403.588,641964,,65
+2025,Oct,10,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,173.626,165141,,65
+2025,Oct,10,payment_systems.2_5_neft,payment_systems,2.5 NEFT,879.097,4273608,,65
+2025,Oct,10,payment_systems.2_6_upi,payment_systems,2.6 UPI,20700.921,2727791,,65
+2025,Oct,10,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.114,13,,65
+2025,Oct,10,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,196.466,223881,,65
+2025,Oct,10,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,2.058,661,,65
+2025,Oct,10,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,181.226,223048,,65
+2025,Oct,10,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),13.182,172,,65
+2025,Oct,10,payment_systems.4_card_payments,payment_systems,4 Card Payments,627.914,256373,,65
+2025,Oct,10,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,518.29,214230,,65
+2025,Oct,10,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,260.942,88357,,65
+2025,Oct,10,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,257.348,125873,,65
+2025,Oct,10,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,109.625,42143,,65
+2025,Oct,10,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,82.879,29104,,65
+2025,Oct,10,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,26.746,13039,,65
+2025,Oct,10,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,893.926,24227,,65
+2025,Oct,10,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,728.156,18515,,65
+2025,Oct,10,payment_systems.5_2_cards,payment_systems,5.2 Cards,165.77,5712,,65
+2025,Oct,10,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,64.916,1274,,65
+2025,Oct,10,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,100.854,4437,,65
+2025,Oct,10,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,45.212,574554,,65
+2025,Oct,10,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),45.212,574554,,65
+2025,Oct,10,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,65
+2025,Oct,10,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),24195.342,8930903,,65
+2025,Oct,10,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),24225.018,27663605,,65
+2025,Oct,10,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),24179.806,27089051,,65
+2025,Oct,10,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),19001.012,3908175,,65
+2025,Oct,10,channels.1_1_intra_bank,channels,1.1 Intra-bank,1088.039,685229,,65
+2025,Oct,10,channels.1_2_inter_bank,channels,1.2 Inter-bank,17912.973,3222946,,65
+2025,Oct,10,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),380.342,13199799,,65
+2025,Oct,10,channels.2_1_intra_bank,channels,2.1 Intra-bank,87.208,6840494,,65
+2025,Oct,10,channels.2_2_inter_bank,channels,2.2 Inter-bank,293.134,6359305,,65
+2025,Oct,10,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,466.198,251643,,65
+2025,Oct,10,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.712,404,,65
+2025,Oct,10,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,463.634,250321,,65
+2025,Oct,10,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.853,917,,65
+2025,Oct,10,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.015,2,,65
+2025,Oct,10,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.013,2,,65
+2025,Oct,10,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.002,0,,65
+2025,Oct,10,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,108.434,29379,,65
+2025,Oct,10,channels.5_1_aeps,channels,5.1 AePS,108.434,29379,,65
+2025,Oct,10,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11412.84,65
+2025,Oct,10,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1141.34,65
+2025,Oct,10,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10271.5,65
+2025,Oct,10,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,17710.95,65
+2025,Oct,10,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,12993.66,65
+2025,Oct,10,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4717.28,65
+2025,Oct,10,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.5,65
+2025,Oct,10,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.13,65
+2025,Oct,10,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.37,65
+2025,Oct,10,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.65,65
+2025,Oct,10,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,123.08,65
+2025,Oct,10,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,60.48,65
+2025,Oct,10,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7174.34,65
+2025,Oct,10,international.1_card_payments,international,1. Card Payments,14.57,10097,,54
+2025,Oct,10,international.1_1_credit_cards,international,1.1 Credit Cards,9.124,7695,,54
+2025,Oct,10,international.1_1_1_pos_based,international,1.1.1 PoS based,3.835,2671,,54
+2025,Oct,10,international.1_1_2_online,international,1.1.2 Online,5.289,5024,,54
+2025,Oct,10,international.1_2_debit_cards,international,1.2 Debit Cards,5.446,2403,,54
+2025,Oct,10,international.1_2_1_pos_based,international,1.2.1 PoS based,2.789,918,,54
+2025,Oct,10,international.1_2_2_online,international,1.2.2 Online,2.657,1485,,54
+2025,Oct,10,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.627,1390,,54
+2025,Oct,10,international.2_1_pos_based,international,2.1 PoS based,3.128,1122,,54
+2025,Oct,10,international.2_2_online,international,2.2 Online,0.499,268,,54
+2025,Oct,10,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.6,1399,,54
+2025,Oct,10,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.047,88,,54
+2025,Oct,10,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.384,725,,54
+2025,Oct,10,international.3_3_using_ppis,international,3.3 Using PPIs,0.169,585,,54
+2025,Oct,10,international.total_international_payments,international,Total International Payments,18.797,12886,,54
+2025,Nov,11,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.408,28209256,,66
+2025,Nov,11,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.153,17161813,,66
+2025,Nov,11,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.088,1226375,,66
+2025,Nov,11,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.044,7838569,,66
+2025,Nov,11,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.021,8096869,,66
+2025,Nov,11,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.246,10100567,,66
+2025,Nov,11,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.008,946876,,66
+2025,Nov,11,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,28.489,16881605,,66
+2025,Nov,11,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,28.375,15505696,,66
+2025,Nov,11,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.114,1375908,,66
+2025,Nov,11,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,22160.052,7313610,,66
+2025,Nov,11,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.026,11,,66
+2025,Nov,11,payment_systems.2_2_apbs,payment_systems,2.2 APBS,337.531,69483,,66
+2025,Nov,11,payment_systems.2_3_imps,payment_systems,2.3 IMPS,368.931,615177,,66
+2025,Nov,11,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,169.081,163208,,66
+2025,Nov,11,payment_systems.2_5_neft,payment_systems,2.5 NEFT,817.504,3834099,,66
+2025,Nov,11,payment_systems.2_6_upi,payment_systems,2.6 UPI,20466.979,2631633,,66
+2025,Nov,11,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.056,7,,66
+2025,Nov,11,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,198.704,226304,,66
+2025,Nov,11,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.928,609,,66
+2025,Nov,11,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,183.573,225517,,66
+2025,Nov,11,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),13.203,178,,66
+2025,Nov,11,payment_systems.4_card_payments,payment_systems,4 Card Payments,604.195,222942,,66
+2025,Nov,11,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,502.984,188799,,66
+2025,Nov,11,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,253.84,75640,,66
+2025,Nov,11,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,249.145,113159,,66
+2025,Nov,11,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,101.211,34143,,66
+2025,Nov,11,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,76.331,22754,,66
+2025,Nov,11,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,24.88,11389,,66
+2025,Nov,11,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,897.335,24639,,66
+2025,Nov,11,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,734.733,19265,,66
+2025,Nov,11,payment_systems.5_2_cards,payment_systems,5.2 Cards,162.602,5374,,66
+2025,Nov,11,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,68.235,1365,,66
+2025,Nov,11,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,94.366,4010,,66
+2025,Nov,11,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,44.86,570251,,66
+2025,Nov,11,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),44.86,570251,,66
+2025,Nov,11,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,66
+2025,Nov,11,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),23905.146,8357746,,66
+2025,Nov,11,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),23933.634,25239350,,66
+2025,Nov,11,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),23888.774,24669100,,66
+2025,Nov,11,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),18778.715,3769403,,66
+2025,Nov,11,channels.1_1_intra_bank,channels,1.1 Intra-bank,1030.694,637681,,66
+2025,Nov,11,channels.1_2_inter_bank,channels,1.2 Inter-bank,17748.021,3131722,,66
+2025,Nov,11,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),352.71,11864143,,66
+2025,Nov,11,channels.2_1_intra_bank,channels,2.1 Intra-bank,80.963,6241771,,66
+2025,Nov,11,channels.2_2_inter_bank,channels,2.2 Inter-bank,271.748,5622372,,66
+2025,Nov,11,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,440.478,235313,,66
+2025,Nov,11,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.672,378,,66
+2025,Nov,11,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,438.023,234055,,66
+2025,Nov,11,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.783,880,,66
+2025,Nov,11,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.014,2,,66
+2025,Nov,11,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.012,2,,66
+2025,Nov,11,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.002,0,,66
+2025,Nov,11,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,104.896,27358,,66
+2025,Nov,11,channels.5_1_aeps,channels,5.1 AePS,104.896,27358,,66
+2025,Nov,11,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11467.05,66
+2025,Nov,11,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1150.02,66
+2025,Nov,11,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10317.03,66
+2025,Nov,11,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,19107.13,66
+2025,Nov,11,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,14410.18,66
+2025,Nov,11,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4696.95,66
+2025,Nov,11,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.51,66
+2025,Nov,11,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.13,66
+2025,Nov,11,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.37,66
+2025,Nov,11,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.27,66
+2025,Nov,11,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,112.53,66
+2025,Nov,11,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,59.53,66
+2025,Nov,11,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7282,66
+2025,Nov,11,international.1_card_payments,international,1. Card Payments,13.942,9606,,55
+2025,Nov,11,international.1_1_credit_cards,international,1.1 Credit Cards,8.766,7436,,55
+2025,Nov,11,international.1_1_1_pos_based,international,1.1.1 PoS based,3.571,2556,,55
+2025,Nov,11,international.1_1_2_online,international,1.1.2 Online,5.195,4880,,55
+2025,Nov,11,international.1_2_debit_cards,international,1.2 Debit Cards,5.175,2171,,55
+2025,Nov,11,international.1_2_1_pos_based,international,1.2.1 PoS based,2.551,797,,55
+2025,Nov,11,international.1_2_2_online,international,1.2.2 Online,2.625,1374,,55
+2025,Nov,11,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.155,1221,,55
+2025,Nov,11,international.2_1_pos_based,international,2.1 PoS based,2.694,989,,55
+2025,Nov,11,international.2_2_online,international,2.2 Online,0.461,232,,55
+2025,Nov,11,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.554,1211,,55
+2025,Nov,11,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.04,70,,55
+2025,Nov,11,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.359,628,,55
+2025,Nov,11,international.3_3_using_ppis,international,3.3 Using PPIs,0.155,513,,55
+2025,Nov,11,international.total_international_payments,international,Total International Payments,17.651,12038,,55
+2025,Dec,12,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.507,34813891,,56
+2025,Dec,12,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.171,20459216,,56
+2025,Dec,12,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.094,1358772,,56
+2025,Dec,12,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.051,9176297,,56
+2025,Dec,12,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.026,9924147,,56
+2025,Dec,12,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.327,13484010,,56
+2025,Dec,12,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.01,870666,,56
+2025,Dec,12,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,31.767,21969481,,56
+2025,Dec,12,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,31.641,19992108,,56
+2025,Dec,12,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.126,1977373,,56
+2025,Dec,12,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,23252.227,8086110,,56
+2025,Dec,12,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.021,12,,56
+2025,Dec,12,payment_systems.2_2_apbs,payment_systems,2.2 APBS,235.778,81224,,56
+2025,Dec,12,payment_systems.2_3_imps,payment_systems,2.3 IMPS,379.933,662452,,56
+2025,Dec,12,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,124.069,168800,,56
+2025,Dec,12,payment_systems.2_5_neft,payment_systems,2.5 NEFT,877.758,4376909,,56
+2025,Dec,12,payment_systems.2_6_upi,payment_systems,2.6 UPI,21634.668,2796713,,56
+2025,Dec,12,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.052,5,,56
+2025,Dec,12,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,201.239,242667,,56
+2025,Dec,12,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.739,600,,56
+2025,Dec,12,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,185.815,241878,,56
+2025,Dec,12,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),13.685,189,,56
+2025,Dec,12,payment_systems.4_card_payments,payment_systems,4 Card Payments,644.758,241961,,56
+2025,Dec,12,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,539.834,204687,,56
+2025,Dec,12,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,272.632,78476,,56
+2025,Dec,12,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,267.202,126210,,56
+2025,Dec,12,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,104.924,37274,,56
+2025,Dec,12,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,79.435,24599,,56
+2025,Dec,12,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,25.489,12675,,56
+2025,Dec,12,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,975.515,27044,,56
+2025,Dec,12,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,809.462,20834,,56
+2025,Dec,12,payment_systems.5_2_cards,payment_systems,5.2 Cards,166.053,6210,,56
+2025,Dec,12,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,69.423,1391,,56
+2025,Dec,12,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,96.63,4819,,56
+2025,Dec,12,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,47.639,620352,,56
+2025,Dec,12,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),47.639,620352,,56
+2025,Dec,12,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,56
+2025,Dec,12,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),25121.379,9218135,,56
+2025,Dec,12,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),25153.146,31187617,,56
+2025,Dec,12,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),25105.507,30567264,,56
+2025,Dec,12,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),19874.092,4029352,,56
+2025,Dec,12,channels.1_1_intra_bank,channels,1.1 Intra-bank,1067.951,694233,,56
+2025,Dec,12,channels.1_2_inter_bank,channels,1.2 Inter-bank,18806.141,3335119,,56
+2025,Dec,12,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),375.766,15193135,,56
+2025,Dec,12,channels.2_1_intra_bank,channels,2.1 Intra-bank,87.529,8063055,,56
+2025,Dec,12,channels.2_2_inter_bank,channels,2.2 Inter-bank,288.236,7130080,,56
+2025,Dec,12,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,446.909,240222,,56
+2025,Dec,12,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.696,393,,56
+2025,Dec,12,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,444.402,238925,,56
+2025,Dec,12,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.811,904,,56
+2025,Dec,12,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.014,2,,56
+2025,Dec,12,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.012,2,,56
+2025,Dec,12,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.002,0,,56
+2025,Dec,12,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,92.603,24083,,56
+2025,Dec,12,channels.5_1_aeps,channels,5.1 AePS,92.603,24083,,56
+2025,Dec,12,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11501.38,56
+2025,Dec,12,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1157.92,56
+2025,Dec,12,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10343.46,56
+2025,Dec,12,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,20873.16,56
+2025,Dec,12,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,16170.73,56
+2025,Dec,12,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4702.43,56
+2025,Dec,12,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.5,56
+2025,Dec,12,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.13,56
+2025,Dec,12,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.37,56
+2025,Dec,12,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,14.15,56
+2025,Dec,12,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,114.75,56
+2025,Dec,12,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,58.9,56
+2025,Dec,12,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7313.65,56
+2025,Dec,12,international.1_card_payments,international,1. Card Payments,14.456,10110,,56
+2025,Dec,12,international.1_1_credit_cards,international,1.1 Credit Cards,9.097,7756,,56
+2025,Dec,12,international.1_1_1_pos_based,international,1.1.1 PoS based,3.821,2667,,56
+2025,Dec,12,international.1_1_2_online,international,1.1.2 Online,5.276,5090,,56
+2025,Dec,12,international.1_2_debit_cards,international,1.2 Debit Cards,5.359,2354,,56
+2025,Dec,12,international.1_2_1_pos_based,international,1.2.1 PoS based,2.696,833,,56
+2025,Dec,12,international.1_2_2_online,international,1.2.2 Online,2.663,1521,,56
+2025,Dec,12,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.919,1161,,56
+2025,Dec,12,international.2_1_pos_based,international,2.1 PoS based,2.506,939,,56
+2025,Dec,12,international.2_2_online,international,2.2 Online,0.414,221,,56
+2025,Dec,12,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.564,1202,,56
+2025,Dec,12,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.035,53,,56
+2025,Dec,12,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.381,664,,56
+2025,Dec,12,international.3_3_using_ppis,international,3.3 Using PPIs,0.148,485,,56
+2025,Dec,12,international.total_international_payments,international,Total International Payments,17.939,12474,,56
+2026,Jan,1,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.435,32155354,,57
+2026,Jan,1,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.161,18709470,,57
+2026,Jan,1,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.09,1235356,,57
+2026,Jan,1,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.046,7775968,,57
+2026,Jan,1,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.025,9698147,,57
+2026,Jan,1,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.264,12450917,,57
+2026,Jan,1,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.01,994967,,57
+2026,Jan,1,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,31.699,19176704,,57
+2026,Jan,1,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,31.576,17580604,,57
+2026,Jan,1,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.123,1596100,,57
+2026,Jan,1,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,23336.466,8078680,,57
+2026,Jan,1,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.024,14,,57
+2026,Jan,1,payment_systems.2_2_apbs,payment_systems,2.2 APBS,261.649,81195,,57
+2026,Jan,1,payment_systems.2_3_imps,payment_systems,2.3 IMPS,374.033,672989,,57
+2026,Jan,1,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,124.895,161580,,57
+2026,Jan,1,payment_systems.2_5_neft,payment_systems,2.5 NEFT,872.42,4329421,,57
+2026,Jan,1,payment_systems.2_6_upi,payment_systems,2.6 UPI,21703.445,2833481,,57
+2026,Jan,1,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.114,12,,57
+2026,Jan,1,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,201.68,240345,,57
+2026,Jan,1,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.787,648,,57
+2026,Jan,1,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,186.564,239514,,57
+2026,Jan,1,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),13.329,184,,57
+2026,Jan,1,payment_systems.4_card_payments,payment_systems,4 Card Payments,641.541,237042,,57
+2026,Jan,1,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,539.711,199085,,57
+2026,Jan,1,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,267.495,75988,,57
+2026,Jan,1,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,272.216,123097,,57
+2026,Jan,1,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,101.829,37957,,57
+2026,Jan,1,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,77.32,25513,,57
+2026,Jan,1,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,24.51,12444,,57
+2026,Jan,1,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,953.791,27626,,57
+2026,Jan,1,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,771.641,20985,,57
+2026,Jan,1,payment_systems.5_2_cards,payment_systems,5.2 Cards,182.15,6641,,57
+2026,Jan,1,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,82.776,1582,,57
+2026,Jan,1,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,99.374,5059,,57
+2026,Jan,1,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,45.871,601415,,57
+2026,Jan,1,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),45.871,601415,,57
+2026,Jan,1,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,57
+2026,Jan,1,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),25179.349,9185108,,57
+2026,Jan,1,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),25211.048,28361812,,57
+2026,Jan,1,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),25165.177,27760397,,57
+2026,Jan,1,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),19903.019,4120743,,57
+2026,Jan,1,channels.1_1_intra_bank,channels,1.1 Intra-bank,1065.294,709083,,57
+2026,Jan,1,channels.1_2_inter_bank,channels,1.2 Inter-bank,18837.724,3411659,,57
+2026,Jan,1,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),372.295,13897998,,57
+2026,Jan,1,channels.2_1_intra_bank,channels,2.1 Intra-bank,84.498,7378948,,57
+2026,Jan,1,channels.2_2_inter_bank,channels,2.2 Inter-bank,287.797,6519051,,57
+2026,Jan,1,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,443.706,240472,,57
+2026,Jan,1,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.697,394,,57
+2026,Jan,1,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,441.2,239172,,57
+2026,Jan,1,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.809,906,,57
+2026,Jan,1,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.015,2,,57
+2026,Jan,1,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.012,2,,57
+2026,Jan,1,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.002,0,,57
+2026,Jan,1,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,95.667,24737,,57
+2026,Jan,1,channels.5_1_aeps,channels,5.1 AePS,95.667,24737,,57
+2026,Jan,1,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11544.09,57
+2026,Jan,1,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1166.52,57
+2026,Jan,1,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10377.57,57
+2026,Jan,1,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,22053.38,57
+2026,Jan,1,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,17268.45,57
+2026,Jan,1,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4784.92,57
+2026,Jan,1,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.52,57
+2026,Jan,1,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.14,57
+2026,Jan,1,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.38,57
+2026,Jan,1,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.92,57
+2026,Jan,1,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,115.45,57
+2026,Jan,1,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,58.44,57
+2026,Jan,1,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7383.8,57
+2026,Jan,1,international.1_card_payments,international,1. Card Payments,13.127,9852,,57
+2026,Jan,1,international.1_1_credit_cards,international,1.1 Credit Cards,8.192,7477,,57
+2026,Jan,1,international.1_1_1_pos_based,international,1.1.1 PoS based,3.211,2422,,57
+2026,Jan,1,international.1_1_2_online,international,1.1.2 Online,4.981,5055,,57
+2026,Jan,1,international.1_2_debit_cards,international,1.2 Debit Cards,4.935,2375,,57
+2026,Jan,1,international.1_2_1_pos_based,international,1.2.1 PoS based,2.373,767,,57
+2026,Jan,1,international.1_2_2_online,international,1.2.2 Online,2.562,1608,,57
+2026,Jan,1,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.417,1060,,57
+2026,Jan,1,international.2_1_pos_based,international,2.1 PoS based,2.054,830,,57
+2026,Jan,1,international.2_2_online,international,2.2 Online,0.364,229,,57
+2026,Jan,1,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.523,1206,,57
+2026,Jan,1,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.03,51,,57
+2026,Jan,1,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.36,671,,57
+2026,Jan,1,international.3_3_using_ppis,international,3.3 Using PPIs,0.132,484,,57
+2026,Jan,1,international.total_international_payments,international,Total International Payments,16.068,12118,,57
+2026,Feb,2,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.437,29363078,,58
+2026,Feb,2,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.162,17227564,,58
+2026,Feb,2,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.094,1339433,,58
+2026,Feb,2,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.046,6696115,,58
+2026,Feb,2,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.022,9192017,,58
+2026,Feb,2,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.262,11010746,,58
+2026,Feb,2,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.013,1124767,,58
+2026,Feb,2,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,30.585,18859418,,58
+2026,Feb,2,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,30.471,17509377,,58
+2026,Feb,2,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.114,1350041,,58
+2026,Feb,2,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,21924.739,7793908,,58
+2026,Feb,2,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.023,14,,58
+2026,Feb,2,payment_systems.2_2_apbs,payment_systems,2.2 APBS,211.952,51081,,58
+2026,Feb,2,payment_systems.2_3_imps,payment_systems,2.3 IMPS,336.096,642474,,58
+2026,Feb,2,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,170.237,164970,,58
+2026,Feb,2,payment_systems.2_5_neft,payment_systems,2.5 NEFT,812.247,4251141,,58
+2026,Feb,2,payment_systems.2_6_upi,payment_systems,2.6 UPI,20394.184,2684229,,58
+2026,Feb,2,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.232,25,,58
+2026,Feb,2,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,198.909,235001,,58
+2026,Feb,2,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.645,636,,58
+2026,Feb,2,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,184.939,234191,,58
+2026,Feb,2,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),12.325,174,,58
+2026,Feb,2,payment_systems.4_card_payments,payment_systems,4 Card Payments,585.508,210427,,58
+2026,Feb,2,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,493.795,177292,,58
+2026,Feb,2,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,243.4,67435,,58
+2026,Feb,2,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,250.395,109857,,58
+2026,Feb,2,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,91.712,33135,,58
+2026,Feb,2,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,68.977,21862,,58
+2026,Feb,2,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,22.736,11273,,58
+2026,Feb,2,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,835.924,25969,,58
+2026,Feb,2,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,665.206,19829,,58
+2026,Feb,2,payment_systems.5_2_cards,payment_systems,5.2 Cards,170.718,6140,,58
+2026,Feb,2,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,79.35,1427,,58
+2026,Feb,2,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,91.368,4713,,58
+2026,Feb,2,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,43.051,579783,,58
+2026,Feb,2,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),43.051,579783,,58
+2026,Feb,2,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,58
+2026,Feb,2,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),23588.131,8845088,,58
+2026,Feb,2,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),23618.716,27704507,,58
+2026,Feb,2,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),23575.665,27124723,,58
+2026,Feb,2,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),18683.481,3914512,,58
+2026,Feb,2,channels.1_1_intra_bank,channels,1.1 Intra-bank,971.748,685836,,58
+2026,Feb,2,channels.1_2_inter_bank,channels,1.2 Inter-bank,17711.733,3228676,,58
+2026,Feb,2,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),352.13,13824038,,58
+2026,Feb,2,channels.2_1_intra_bank,channels,2.1 Intra-bank,80.489,7438766,,58
+2026,Feb,2,channels.2_2_inter_bank,channels,2.2 Inter-bank,271.641,6385272,,58
+2026,Feb,2,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,416.836,231465,,58
+2026,Feb,2,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.635,364,,58
+2026,Feb,2,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,414.512,230242,,58
+2026,Feb,2,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.689,859,,58
+2026,Feb,2,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.014,2,,58
+2026,Feb,2,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.011,2,,58
+2026,Feb,2,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,58
+2026,Feb,2,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,86.737,24595,,58
+2026,Feb,2,channels.5_1_aeps,channels,5.1 AePS,86.737,24595,,58
+2026,Feb,2,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11594.71,58
+2026,Feb,2,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1177.04,58
+2026,Feb,2,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10417.67,58
+2026,Feb,2,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,22672.93,58
+2026,Feb,2,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,17930.53,58
+2026,Feb,2,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4742.39,58
+2026,Feb,2,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.53,58
+2026,Feb,2,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.15,58
+2026,Feb,2,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.38,58
+2026,Feb,2,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.9,58
+2026,Feb,2,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,116.65,58
+2026,Feb,2,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,58.97,58
+2026,Feb,2,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7542.04,58
+2026,Feb,2,international.1_card_payments,international,1. Card Payments,11.774,8367,,58
+2026,Feb,2,international.1_1_credit_cards,international,1.1 Credit Cards,7.332,6438,,58
+2026,Feb,2,international.1_1_1_pos_based,international,1.1.1 PoS based,2.716,1946,,58
+2026,Feb,2,international.1_1_2_online,international,1.1.2 Online,4.616,4492,,58
+2026,Feb,2,international.1_2_debit_cards,international,1.2 Debit Cards,4.442,1929,,58
+2026,Feb,2,international.1_2_1_pos_based,international,1.2.1 PoS based,2.102,630,,58
+2026,Feb,2,international.1_2_2_online,international,1.2.2 Online,2.34,1299,,58
+2026,Feb,2,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.254,884,,58
+2026,Feb,2,international.2_1_pos_based,international,2.1 PoS based,1.886,698,,58
+2026,Feb,2,international.2_2_online,international,2.2 Online,0.368,186,,58
+2026,Feb,2,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.47,1110,,58
+2026,Feb,2,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.026,46,,58
+2026,Feb,2,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.321,629,,58
+2026,Feb,2,international.3_3_using_ppis,international,3.3 Using PPIs,0.122,435,,58
+2026,Feb,2,international.total_international_payments,international,Total International Payments,14.498,10360,,58
+2026,Mar,3,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.444,30819254,,59
+2026,Mar,3,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.151,16548550,,59
+2026,Mar,3,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.084,1200663,,59
+2026,Mar,3,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.046,6833924,,59
+2026,Mar,3,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.022,8513963,,59
+2026,Mar,3,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.276,13006222,,59
+2026,Mar,3,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.016,1264482,,59
+2026,Mar,3,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,36.745,23758759,,59
+2026,Mar,3,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,36.626,22131384,,59
+2026,Mar,3,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.12,1627375,,59
+2026,Mar,3,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,24435.627,9619673,,59
+2026,Mar,3,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.027,16,,59
+2026,Mar,3,payment_systems.2_2_apbs,payment_systems,2.2 APBS,333.583,83656,,59
+2026,Mar,3,payment_systems.2_3_imps,payment_systems,2.3 IMPS,365.679,740176,,59
+2026,Mar,3,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,156.187,181678,,59
+2026,Mar,3,payment_systems.2_5_neft,payment_systems,2.5 NEFT,939.043,5661604,,59
+2026,Mar,3,payment_systems.2_6_upi,payment_systems,2.6 UPI,22641.108,2952542,,59
+2026,Mar,3,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.123,13,,59
+2026,Mar,3,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,207.565,257724,,59
+2026,Mar,3,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,2.099,800,,59
+2026,Mar,3,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,192.745,256744,,59
+2026,Mar,3,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),12.721,180,,59
+2026,Mar,3,payment_systems.4_card_payments,payment_systems,4 Card Payments,678.794,257443,,59
+2026,Mar,3,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,577.476,219495,,59
+2026,Mar,3,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,284.035,78470,,59
+2026,Mar,3,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,293.441,141024,,59
+2026,Mar,3,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,101.317,37948,,59
+2026,Mar,3,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,74.932,24346,,59
+2026,Mar,3,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,26.385,13602,,59
+2026,Mar,3,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,874.963,28563,,59
+2026,Mar,3,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,695.928,22448,,59
+2026,Mar,3,payment_systems.5_2_cards,payment_systems,5.2 Cards,179.035,6114,,59
+2026,Mar,3,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,79.576,1343,,59
+2026,Mar,3,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,99.459,4771,,59
+2026,Mar,3,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,49.189,691723,,59
+2026,Mar,3,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),49.189,691723,,59
+2026,Mar,3,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,59
+2026,Mar,3,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),26246.138,10855126,,59
+2026,Mar,3,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),26282.883,34613885,,59
+2026,Mar,3,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),26233.694,33922162,,59
+2026,Mar,3,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),20880.396,4386940,,59
+2026,Mar,3,channels.1_1_intra_bank,channels,1.1 Intra-bank,1080.229,764233,,59
+2026,Mar,3,channels.1_2_inter_bank,channels,1.2 Inter-bank,19800.167,3622707,,59
+2026,Mar,3,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),386.96,16819300,,59
+2026,Mar,3,channels.2_1_intra_bank,channels,2.1 Intra-bank,88.888,8836592,,59
+2026,Mar,3,channels.2_2_inter_bank,channels,2.2 Inter-bank,298.072,7982708,,59
+2026,Mar,3,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,446.503,249762,,59
+2026,Mar,3,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.708,408,,59
+2026,Mar,3,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,443.999,248419,,59
+2026,Mar,3,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.796,935,,59
+2026,Mar,3,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.013,2,,59
+2026,Mar,3,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.01,2,,59
+2026,Mar,3,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,59
+2026,Mar,3,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,107.537,30529,,59
+2026,Mar,3,channels.5_1_aeps,channels,5.1 AePS,107.537,30529,,59
+2026,Mar,3,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11632.02,59
+2026,Mar,3,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1186.34,59
+2026,Mar,3,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10445.69,59
+2026,Mar,3,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,22992.54,59
+2026,Mar,3,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,18253.41,59
+2026,Mar,3,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4739.13,59
+2026,Mar,3,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.54,59
+2026,Mar,3,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.16,59
+2026,Mar,3,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.38,59
+2026,Mar,3,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.9,59
+2026,Mar,3,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,117.69,59
+2026,Mar,3,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,56.33,59
+2026,Mar,3,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7612.17,59
+2026,Mar,3,international.1_card_payments,international,1. Card Payments,12.799,8557,,59
+2026,Mar,3,international.1_1_credit_cards,international,1.1 Credit Cards,8.031,6657,,59
+2026,Mar,3,international.1_1_1_pos_based,international,1.1.1 PoS based,2.844,1834,,59
+2026,Mar,3,international.1_1_2_online,international,1.1.2 Online,5.187,4823,,59
+2026,Mar,3,international.1_2_debit_cards,international,1.2 Debit Cards,4.768,1900,,59
+2026,Mar,3,international.1_2_1_pos_based,international,1.2.1 PoS based,2.196,556,,59
+2026,Mar,3,international.1_2_2_online,international,1.2.2 Online,2.571,1344,,59
+2026,Mar,3,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.197,816,,59
+2026,Mar,3,international.2_1_pos_based,international,2.1 PoS based,1.869,645,,59
+2026,Mar,3,international.2_2_online,international,2.2 Online,0.327,172,,59
+2026,Mar,3,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.483,1072,,59
+2026,Mar,3,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.029,47,,59
+2026,Mar,3,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.334,608,,59
+2026,Mar,3,international.3_3_using_ppis,international,3.3 Using PPIs,0.121,417,,59
+2026,Mar,3,international.total_international_payments,international,Total International Payments,15.479,10445,,59
+2026,Apr,4,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.465,32290516,,60
+2026,Apr,4,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.167,16817588,,60
+2026,Apr,4,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.099,1351982,,60
+2026,Apr,4,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.046,6706602,,60
+2026,Apr,4,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.022,8759004,,60
+2026,Apr,4,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.281,14216020,,60
+2026,Apr,4,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.016,1256908,,60
+2026,Apr,4,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,31.556,19248590,,60
+2026,Apr,4,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,31.447,17613014,,60
+2026,Apr,4,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.109,1635576,,60
+2026,Apr,4,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,23882.691,8240533,,60
+2026,Apr,4,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.027,17,,60
+2026,Apr,4,payment_systems.2_2_apbs,payment_systems,2.2 APBS,237.204,44625,,60
+2026,Apr,4,payment_systems.2_3_imps,payment_systems,2.3 IMPS,362.487,700909,,60
+2026,Apr,4,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,103.128,167523,,60
+2026,Apr,4,payment_systems.2_5_neft,payment_systems,2.5 NEFT,833.047,4424471,,60
+2026,Apr,4,payment_systems.2_6_upi,payment_systems,2.6 UPI,22346.797,2902988,,60
+2026,Apr,4,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.115,12,,60
+2026,Apr,4,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,203.108,241715,,60
+2026,Apr,4,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,2.126,850,,60
+2026,Apr,4,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,188.326,240687,,60
+2026,Apr,4,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),12.656,178,,60
+2026,Apr,4,payment_systems.4_card_payments,payment_systems,4 Card Payments,657.042,234177,,60
+2026,Apr,4,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,559.527,197274,,60
+2026,Apr,4,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,275.556,73835,,60
+2026,Apr,4,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,283.971,123439,,60
+2026,Apr,4,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,97.514,36903,,60
+2026,Apr,4,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,71.805,24269,,60
+2026,Apr,4,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,25.709,12633,,60
+2026,Apr,4,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,857.306,28125,,60
+2026,Apr,4,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,676.834,22201,,60
+2026,Apr,4,payment_systems.5_2_cards,payment_systems,5.2 Cards,180.472,5924,,60
+2026,Apr,4,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,80.955,1244,,60
+2026,Apr,4,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,99.517,4680,,60
+2026,Apr,4,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,45.432,693190,,60
+2026,Apr,4,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),45.432,693190,,60
+2026,Apr,4,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,60
+2026,Apr,4,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),25645.578,9437739,,60
+2026,Apr,4,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),25677.134,28686328,,60
+2026,Apr,4,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),25631.702,27993139,,60
+2026,Apr,4,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),20689.87,4189507,,60
+2026,Apr,4,channels.1_1_intra_bank,channels,1.1 Intra-bank,1061.115,711134,,60
+2026,Apr,4,channels.1_2_inter_bank,channels,1.2 Inter-bank,19628.756,3478373,,60
+2026,Apr,4,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),350.417,13660002,,60
+2026,Apr,4,channels.2_1_intra_bank,channels,2.1 Intra-bank,85.35,7063192,,60
+2026,Apr,4,channels.2_2_inter_bank,channels,2.2 Inter-bank,265.067,6596810,,60
+2026,Apr,4,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,412.695,231125,,60
+2026,Apr,4,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.64,365,,60
+2026,Apr,4,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,410.323,229849,,60
+2026,Apr,4,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.732,911,,60
+2026,Apr,4,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.011,2,,60
+2026,Apr,4,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.008,2,,60
+2026,Apr,4,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,60
+2026,Apr,4,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,90.383,26214,,60
+2026,Apr,4,channels.5_1_aeps,channels,5.1 AePS,90.383,26214,,60
+2026,Apr,4,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11431.3,60
+2026,Apr,4,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1194.59,60
+2026,Apr,4,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10236.7,60
+2026,Apr,4,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,23185.47,60
+2026,Apr,4,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,18390.92,60
+2026,Apr,4,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4794.55,60
+2026,Apr,4,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.54,60
+2026,Apr,4,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.16,60
+2026,Apr,4,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.38,60
+2026,Apr,4,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.68,60
+2026,Apr,4,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,114.47,60
+2026,Apr,4,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,56.17,60
+2026,Apr,4,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7708.29,60
+2026,Apr,4,international.1_card_payments,international,1. Card Payments,13.482,9717,,60
+2026,Apr,4,international.1_1_credit_cards,international,1.1 Credit Cards,8.502,7595,,60
+2026,Apr,4,international.1_1_1_pos_based,international,1.1.1 PoS based,3.115,2123,,60
+2026,Apr,4,international.1_1_2_online,international,1.1.2 Online,5.387,5471,,60
+2026,Apr,4,international.1_2_debit_cards,international,1.2 Debit Cards,4.98,2123,,60
+2026,Apr,4,international.1_2_1_pos_based,international,1.2.1 PoS based,2.37,609,,60
+2026,Apr,4,international.1_2_2_online,international,1.2.2 Online,2.61,1513,,60
+2026,Apr,4,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.302,956,,60
+2026,Apr,4,international.2_1_pos_based,international,2.1 PoS based,1.976,765,,60
+2026,Apr,4,international.2_2_online,international,2.2 Online,0.326,192,,60
+2026,Apr,4,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.484,1103,,60
+2026,Apr,4,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.028,49,,60
+2026,Apr,4,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.337,628,,60
+2026,Apr,4,international.3_3_using_ppis,international,3.3 Using PPIs,0.118,427,,60
+2026,Apr,4,international.total_international_payments,international,Total International Payments,16.268,11777,,60
+2026,May,5,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.487,32125386,,61
+2026,May,5,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.171,18071700,,61
+2026,May,5,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.103,1254908,,61
+2026,May,5,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.043,6790220,,61
+2026,May,5,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.025,10026571,,61
+2026,May,5,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.296,12462096,,61
+2026,May,5,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.021,1591591,,61
+2026,May,5,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,31.538,18618676,,61
+2026,May,5,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,31.427,17246274,,61
+2026,May,5,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.111,1372402,,61
+2026,May,5,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,24688.568,8135516,,61
+2026,May,5,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.024,14,,61
+2026,May,5,payment_systems.2_2_apbs,payment_systems,2.2 APBS,204.84,62137,,61
+2026,May,5,payment_systems.2_3_imps,payment_systems,2.3 IMPS,358.097,695701,,61
+2026,May,5,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,74.05,154628,,61
+2026,May,5,payment_systems.2_5_neft,payment_systems,2.5 NEFT,849.629,4232611,,61
+2026,May,5,payment_systems.2_6_upi,payment_systems,2.6 UPI,23201.928,2990424,,61
+2026,May,5,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.128,13,,61
+2026,May,5,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,208.774,247007,,61
+2026,May,5,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,2.729,968,,61
+2026,May,5,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,189.725,245849,,61
+2026,May,5,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),16.32,190,,61
+2026,May,5,payment_systems.4_card_payments,payment_systems,4 Card Payments,695.363,238163,,61
+2026,May,5,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,595.502,202742,,61
+2026,May,5,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,290.364,76095,,61
+2026,May,5,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,305.138,126647,,61
+2026,May,5,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,99.862,35420,,61
+2026,May,5,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,73.779,22187,,61
+2026,May,5,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,26.083,13233,,61
+2026,May,5,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,902.257,29443,,61
+2026,May,5,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,713.274,22677,,61
+2026,May,5,payment_systems.5_2_cards,payment_systems,5.2 Cards,188.982,6766,,61
+2026,May,5,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,78.194,1408,,61
+2026,May,5,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,110.788,5358,,61
+2026,May,5,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,41.939,596835,,61
+2026,May,5,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),41.939,596835,,61
+2026,May,5,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,61
+2026,May,5,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),26536.901,9246964,,61
+2026,May,5,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),26568.439,27865640,,61
+2026,May,5,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),26526.5,27268805,,61
+2026,May,5,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),19920.046,3950902,,61
+2026,May,5,channels.1_1_intra_bank,channels,1.1 Intra-bank,1098.543,704120,,61
+2026,May,5,channels.1_2_inter_bank,channels,1.2 Inter-bank,18821.503,3246782,,61
+2026,May,5,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),309.594,11236640,,61
+2026,May,5,channels.2_1_intra_bank,channels,2.1 Intra-bank,62.992,5181064,,61
+2026,May,5,channels.2_2_inter_bank,channels,2.2 Inter-bank,246.602,6055576,,61
+2026,May,5,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,417.639,231340,,61
+2026,May,5,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.642,366,,61
+2026,May,5,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,415.255,230088,,61
+2026,May,5,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.743,885,,61
+2026,May,5,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.011,2,,61
+2026,May,5,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.008,1,,61
+2026,May,5,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,61
+2026,May,5,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,84.466,23729,,61
+2026,May,5,channels.5_1_aeps,channels,5.1 AePS,84.466,23729,,61
+2026,May,5,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11483.62,61
+2026,May,5,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1204.54,61
+2026,May,5,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10279.08,61
+2026,May,5,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,22221.66,61
+2026,May,5,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,17596.04,61
+2026,May,5,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4625.61,61
+2026,May,5,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.54,61
+2026,May,5,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.17,61
+2026,May,5,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.37,61
+2026,May,5,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.58,61
+2026,May,5,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,115.25,61
+2026,May,5,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,56.05,61
+2026,May,5,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7797.65,61
+2026,May,5,international.1_card_payments,international,1. Card Payments,15.898,11576,,61
+2026,May,5,international.1_1_credit_cards,international,1.1 Credit Cards,10.375,9226,,61
+2026,May,5,international.1_1_1_pos_based,international,1.1.1 PoS based,4.312,3063,,61
+2026,May,5,international.1_1_2_online,international,1.1.2 Online,6.063,6164,,61
+2026,May,5,international.1_2_debit_cards,international,1.2 Debit Cards,5.524,2350,,61
+2026,May,5,international.1_2_1_pos_based,international,1.2.1 PoS based,2.748,776,,61
+2026,May,5,international.1_2_2_online,international,1.2.2 Online,2.776,1574,,61
+2026,May,5,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.207,1411,,61
+2026,May,5,international.2_1_pos_based,international,2.1 PoS based,2.809,1174,,61
+2026,May,5,international.2_2_online,international,2.2 Online,0.398,238,,61
+2026,May,5,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.528,1242,,61
+2026,May,5,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.031,54,,61
+2026,May,5,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.355,631,,61
+2026,May,5,international.3_3_using_ppis,international,3.3 Using PPIs,0.141,557,,61
+2026,May,5,international.total_international_payments,international,Total International Payments,19.633,14230,,61
+2026,Jun,6,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.56,35295220,,62
+2026,Jun,6,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.203,19743616,,62
+2026,Jun,6,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.131,1726964,,62
+2026,Jun,6,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.046,7575558,,62
+2026,Jun,6,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.026,10441094,,62
+2026,Jun,6,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.339,14283593,,62
+2026,Jun,6,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.018,1268011,,62
+2026,Jun,6,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,31.929,22984140,,62
+2026,Jun,6,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,31.814,21210783,,62
+2026,Jun,6,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.115,1773357,,62
+2026,Jun,6,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,24362.631,8255460,,62
+2026,Jun,6,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.023,13,,62
+2026,Jun,6,payment_systems.2_2_apbs,payment_systems,2.2 APBS,315.162,62653,,62
+2026,Jun,6,payment_systems.2_3_imps,payment_systems,2.3 IMPS,353.918,676543,,62
+2026,Jun,6,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,119.232,170436,,62
+2026,Jun,6,payment_systems.2_5_neft,payment_systems,2.5 NEFT,858.23,4453677,,62
+2026,Jun,6,payment_systems.2_6_upi,payment_systems,2.6 UPI,22716.066,2892139,,62
+2026,Jun,6,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.128,13,,62
+2026,Jun,6,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,209.413,260337,,62
+2026,Jun,6,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,3.23,1079,,62
+2026,Jun,6,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,191.295,259076,,62
+2026,Jun,6,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.888,182,,62
+2026,Jun,6,payment_systems.4_card_payments,payment_systems,4 Card Payments,678.352,236660,,62
+2026,Jun,6,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,581.259,201362,,62
+2026,Jun,6,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,285.564,74262,,62
+2026,Jun,6,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,295.695,127100,,62
+2026,Jun,6,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,97.093,35299,,62
+2026,Jun,6,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,71.256,21692,,62
+2026,Jun,6,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,25.837,13607,,62
+2026,Jun,6,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,888.779,27495,,62
+2026,Jun,6,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,698.41,20970,,62
+2026,Jun,6,payment_systems.5_2_cards,payment_systems,5.2 Cards,190.369,6525,,62
+2026,Jun,6,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,79.448,1343,,62
+2026,Jun,6,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,110.921,5182,,62
+2026,Jun,6,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,42.555,607843,,62
+2026,Jun,6,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),42.555,607843,,62
+2026,Jun,6,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,62
+2026,Jun,6,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),26181.73,9387796,,62
+2026,Jun,6,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),26213.659,32371936,,62
+2026,Jun,6,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),26171.104,31764092,,62
+2026,Jun,6,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),19523.002,3913727,,62
+2026,Jun,6,channels.1_1_intra_bank,channels,1.1 Intra-bank,1071.964,723073,,62
+2026,Jun,6,channels.1_2_inter_bank,channels,1.2 Inter-bank,18451.038,3190654,,62
+2026,Jun,6,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),318.259,13165541,,62
+2026,Jun,6,channels.2_1_intra_bank,channels,2.1 Intra-bank,65.168,6035123,,62
+2026,Jun,6,channels.2_2_inter_bank,channels,2.2 Inter-bank,253.091,7130418,,62
+2026,Jun,6,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,400.778,217595,,62
+2026,Jun,6,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.63,357,,62
+2026,Jun,6,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,398.429,216359,,62
+2026,Jun,6,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.719,880,,62
+2026,Jun,6,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.01,2,,62
+2026,Jun,6,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.007,1,,62
+2026,Jun,6,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,62
+2026,Jun,6,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,92.819,24411,,62
+2026,Jun,6,channels.5_1_aeps,channels,5.1 AePS,92.819,24411,,62
+2026,Jun,6,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11534.57,62
+2026,Jun,6,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1215.91,62
+2026,Jun,6,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10318.66,62
+2026,Jun,6,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,22460.84,62
+2026,Jun,6,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,17803.44,62
+2026,Jun,6,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4657.4,62
+2026,Jun,6,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.52,62
+2026,Jun,6,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.16,62
+2026,Jun,6,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,62
+2026,Jun,6,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.37,62
+2026,Jun,6,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,99.22,62
+2026,Jun,6,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,52.66,62
+2026,Jun,6,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,7925.74,62
+2026,Jun,6,international.1_card_payments,international,1. Card Payments,16.325,11824,,62
+2026,Jun,6,international.1_1_credit_cards,international,1.1 Credit Cards,10.821,9451,,62
+2026,Jun,6,international.1_1_1_pos_based,international,1.1.1 PoS based,4.613,3470,,62
+2026,Jun,6,international.1_1_2_online,international,1.1.2 Online,6.208,5980,,62
+2026,Jun,6,international.1_2_debit_cards,international,1.2 Debit Cards,5.504,2373,,62
+2026,Jun,6,international.1_2_1_pos_based,international,1.2.1 PoS based,2.67,838,,62
+2026,Jun,6,international.1_2_2_online,international,1.2.2 Online,2.834,1535,,62
+2026,Jun,6,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.467,1572,,62
+2026,Jun,6,international.2_1_pos_based,international,2.1 PoS based,3.052,1337,,62
+2026,Jun,6,international.2_2_online,international,2.2 Online,0.416,235,,62
+2026,Jun,6,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.508,1245,,62
+2026,Jun,6,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.033,58,,62
+2026,Jun,6,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.333,625,,62
+2026,Jun,6,international.3_3_using_ppis,international,3.3 Using PPIs,0.142,563,,62
+2026,Jun,6,international.total_international_payments,international,Total International Payments,20.3,14641,,62
+2026,Jul,7,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.584,36265477,,63
+2026,Jul,7,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.223,20968267,,63
+2026,Jul,7,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.144,1759884,,63
+2026,Jul,7,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.05,8251953,,63
+2026,Jul,7,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.028,10956430,,63
+2026,Jul,7,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.335,14024461,,63
+2026,Jul,7,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.026,1272748,,63
+2026,Jul,7,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,33.31,22307107,,63
+2026,Jul,7,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,33.195,20378017,,63
+2026,Jul,7,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.116,1929090,,63
+2026,Jul,7,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,25306.129,8592159,,63
+2026,Jul,7,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.022,12,,63
+2026,Jul,7,payment_systems.2_2_apbs,payment_systems,2.2 APBS,266.74,54236,,63
+2026,Jul,7,payment_systems.2_3_imps,payment_systems,2.3 IMPS,364.339,711704,,63
+2026,Jul,7,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,119.67,177251,,63
+2026,Jul,7,payment_systems.2_5_neft,payment_systems,2.5 NEFT,897.005,4661076,,63
+2026,Jul,7,payment_systems.2_6_upi,payment_systems,2.6 UPI,23658.353,2987880,,63
+2026,Jul,7,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.136,13,,63
+2026,Jul,7,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,210.053,262336,,63
+2026,Jul,7,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,2.442,778,,63
+2026,Jul,7,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,193.317,261381,,63
+2026,Jul,7,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.294,177,,63
+2026,Jul,7,payment_systems.4_card_payments,payment_systems,4 Card Payments,706.823,246118,,63
+2026,Jul,7,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,605.267,208186,,63
+2026,Jul,7,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,293.734,75740,,63
+2026,Jul,7,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,311.533,132445,,63
+2026,Jul,7,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,101.556,37932,,63
+2026,Jul,7,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,74.121,22176,,63
+2026,Jul,7,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,27.435,15757,,63
+2026,Jul,7,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,925.365,28607,,63
+2026,Jul,7,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,714.786,21889,,63
+2026,Jul,7,payment_systems.5_2_cards,payment_systems,5.2 Cards,210.578,6718,,63
+2026,Jul,7,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,83.965,1247,,63
+2026,Jul,7,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,126.614,5472,,63
+2026,Jul,7,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,44.678,643873,,63
+2026,Jul,7,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),44.678,643873,,63
+2026,Jul,7,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,63
+2026,Jul,7,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),27193.047,9773093,,63
+2026,Jul,7,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),27226.358,32080199,,63
+2026,Jul,7,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),27181.68,31436327,,63
+2026,Jul,7,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),20416.817,4068647,,63
+2026,Jul,7,channels.1_1_intra_bank,channels,1.1 Intra-bank,1119.058,752050,,63
+2026,Jul,7,channels.1_2_inter_bank,channels,1.2 Inter-bank,19297.759,3316597,,63
+2026,Jul,7,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),347.952,13107417,,63
+2026,Jul,7,channels.2_1_intra_bank,channels,2.1 Intra-bank,70.339,5969791,,63
+2026,Jul,7,channels.2_2_inter_bank,channels,2.2 Inter-bank,277.613,7137626,,63
+2026,Jul,7,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,407.624,220592,,63
+2026,Jul,7,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.653,372,,63
+2026,Jul,7,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,405.201,219308,,63
+2026,Jul,7,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.77,912,,63
+2026,Jul,7,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.01,2,,63
+2026,Jul,7,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.006,1,,63
+2026,Jul,7,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.004,0,,63
+2026,Jul,7,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,96.501,26170,,63
+2026,Jul,7,channels.5_1_aeps,channels,5.1 AePS,96.501,26170,,63
+2026,Jul,7,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11561.69,63
+2026,Jul,7,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1228.58,63
+2026,Jul,7,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10333.11,63
+2026,Jul,7,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,22885.19,63
+2026,Jul,7,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,18103.14,63
+2026,Jul,7,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4782.05,63
+2026,Jul,7,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.53,63
+2026,Jul,7,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.17,63
+2026,Jul,7,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,63
+2026,Jul,7,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.28,63
+2026,Jul,7,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,100.28,63
+2026,Jul,7,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,52.69,63
+2026,Jul,7,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,8030.48,63
+2026,Jul,7,international.1_card_payments,international,1. Card Payments,14.763,11024,,63
+2026,Jul,7,international.1_1_credit_cards,international,1.1 Credit Cards,9.752,8619,,63
+2026,Jul,7,international.1_1_1_pos_based,international,1.1.1 PoS based,3.769,2800,,63
+2026,Jul,7,international.1_1_2_online,international,1.1.2 Online,5.983,5819,,63
+2026,Jul,7,international.1_2_debit_cards,international,1.2 Debit Cards,5.011,2405,,63
+2026,Jul,7,international.1_2_1_pos_based,international,1.2.1 PoS based,2.214,745,,63
+2026,Jul,7,international.1_2_2_online,international,1.2.2 Online,2.796,1660,,63
+2026,Jul,7,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.967,1297,,63
+2026,Jul,7,international.2_1_pos_based,international,2.1 PoS based,2.565,1073,,63
+2026,Jul,7,international.2_2_online,international,2.2 Online,0.402,224,,63
+2026,Jul,7,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.437,1106,,63
+2026,Jul,7,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.03,58,,63
+2026,Jul,7,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.278,568,,63
+2026,Jul,7,international.3_3_using_ppis,international,3.3 Using PPIs,0.129,480,,63
+2026,Jul,7,international.total_international_payments,international,Total International Payments,18.167,13427,,63
+2026,Aug,8,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.446,31005770,,64
+2026,Aug,8,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.171,17285561,,64
+2026,Aug,8,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.103,1334862,,64
+2026,Aug,8,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.044,7077210,,64
+2026,Aug,8,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.024,8873489,,64
+2026,Aug,8,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.252,12465073,,64
+2026,Aug,8,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.022,1255136,,64
+2026,Aug,8,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,31.519,20583738,,64
+2026,Aug,8,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,31.411,19020888,,64
+2026,Aug,8,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.108,1562849,,64
+2026,Aug,8,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,26189.457,8363619,,64
+2026,Aug,8,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.023,13,,64
+2026,Aug,8,payment_systems.2_2_apbs,payment_systems,2.2 APBS,288.471,50205,,64
+2026,Aug,8,payment_systems.2_3_imps,payment_systems,2.3 IMPS,359.942,703724,,64
+2026,Aug,8,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,149.561,218769,,64
+2026,Aug,8,payment_systems.2_5_neft,payment_systems,2.5 NEFT,882.502,4408552,,64
+2026,Aug,8,payment_systems.2_6_upi,payment_systems,2.6 UPI,24508.958,2982356,,64
+2026,Aug,8,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.074,8,,64
+2026,Aug,8,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,210.633,260458,,64
+2026,Aug,8,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,2.675,720,,64
+2026,Aug,8,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,193.623,259560,,64
+2026,Aug,8,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.335,178,,64
+2026,Aug,8,payment_systems.4_card_payments,payment_systems,4 Card Payments,736.312,239146,,64
+2026,Aug,8,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,632.447,202449,,64
+2026,Aug,8,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,308.837,79355,,64
+2026,Aug,8,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,323.611,123094,,64
+2026,Aug,8,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,103.865,36697,,64
+2026,Aug,8,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,76.134,22829,,64
+2026,Aug,8,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,27.731,13868,,64
+2026,Aug,8,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,969.462,27467,,64
+2026,Aug,8,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,744.952,22492,,64
+2026,Aug,8,payment_systems.5_2_cards,payment_systems,5.2 Cards,224.51,4975,,64
+2026,Aug,8,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,86.241,1258,,64
+2026,Aug,8,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,138.269,3717,,64
+2026,Aug,8,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,41.381,579857,,64
+2026,Aug,8,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),41.381,579857,,64
+2026,Aug,8,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,64
+2026,Aug,8,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),28147.245,9470546,,64
+2026,Aug,8,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),28178.765,30054284,,64
+2026,Aug,8,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),28137.384,29474427,,64
+2026,Aug,8,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),21038.164,4026612,,64
+2026,Aug,8,channels.1_1_intra_bank,channels,1.1 Intra-bank,1152.833,749640,,64
+2026,Aug,8,channels.1_2_inter_bank,channels,1.2 Inter-bank,19885.331,3276972,,64
+2026,Aug,8,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),326.227,12076198,,64
+2026,Aug,8,channels.2_1_intra_bank,channels,2.1 Intra-bank,67.575,5538148,,64
+2026,Aug,8,channels.2_2_inter_bank,channels,2.2 Inter-bank,258.652,6538050,,64
+2026,Aug,8,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,414.462,225178,,64
+2026,Aug,8,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.684,387,,64
+2026,Aug,8,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,412.045,223907,,64
+2026,Aug,8,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.733,883,,64
+2026,Aug,8,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.01,2,,64
+2026,Aug,8,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.007,1,,64
+2026,Aug,8,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.003,0,,64
+2026,Aug,8,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,99.948,24747,,64
+2026,Aug,8,channels.5_1_aeps,channels,5.1 AePS,99.948,24747,,64
+2026,Aug,8,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11608.32,64
+2026,Aug,8,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1240.04,64
+2026,Aug,8,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10368.29,64
+2026,Aug,8,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,23320.35,64
+2026,Aug,8,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,18389.26,64
+2026,Aug,8,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4931.09,64
+2026,Aug,8,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.53,64
+2026,Aug,8,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.17,64
+2026,Aug,8,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,64
+2026,Aug,8,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.26,64
+2026,Aug,8,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,102.08,64
+2026,Aug,8,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,53.3,64
+2026,Aug,8,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,8130.32,64
+2026,Aug,8,international.1_card_payments,international,1. Card Payments,14.08,10537,,64
+2026,Aug,8,international.1_1_credit_cards,international,1.1 Credit Cards,9.331,8146,,64
+2026,Aug,8,international.1_1_1_pos_based,international,1.1.1 PoS based,3.415,2365,,64
+2026,Aug,8,international.1_1_2_online,international,1.1.2 Online,5.915,5781,,64
+2026,Aug,8,international.1_2_debit_cards,international,1.2 Debit Cards,4.75,2392,,64
+2026,Aug,8,international.1_2_1_pos_based,international,1.2.1 PoS based,2.019,676,,64
+2026,Aug,8,international.1_2_2_online,international,1.2.2 Online,2.73,1716,,64
+2026,Aug,8,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,2.656,1139,,64
+2026,Aug,8,international.2_1_pos_based,international,2.1 PoS based,2.279,906,,64
+2026,Aug,8,international.2_2_online,international,2.2 Online,0.377,233,,64
+2026,Aug,8,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.412,1086,,64
+2026,Aug,8,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.028,53,,64
+2026,Aug,8,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.262,560,,64
+2026,Aug,8,international.3_3_using_ppis,international,3.3 Using PPIs,0.123,473,,64
+2026,Aug,8,international.total_international_payments,international,Total International Payments,17.149,12763,,64
+2026,Sep,9,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.536,35517676,,65
+2026,Sep,9,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.175,19438157,,65
+2026,Sep,9,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.098,1288697,,65
+2026,Sep,9,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.05,7352026,,65
+2026,Sep,9,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.028,10797433,,65
+2026,Sep,9,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.339,14852520,,65
+2026,Sep,9,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.022,1226999,,65
+2026,Sep,9,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,32.596,23571797,,65
+2026,Sep,9,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,32.486,21780826,,65
+2026,Sep,9,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.109,1790971,,65
+2026,Sep,9,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,25618.855,8537128,,65
+2026,Sep,9,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.022,12,,65
+2026,Sep,9,payment_systems.2_2_apbs,payment_systems,2.2 APBS,199.235,32187,,65
+2026,Sep,9,payment_systems.2_3_imps,payment_systems,2.3 IMPS,354.08,705912,,65
+2026,Sep,9,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,135.045,186383,,65
+2026,Sep,9,payment_systems.2_5_neft,payment_systems,2.5 NEFT,862.093,4675237,,65
+2026,Sep,9,payment_systems.2_6_upi,payment_systems,2.6 UPI,24068.38,2937397,,65
+2026,Sep,9,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.119,10,,65
+2026,Sep,9,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,211.073,270727,,65
+2026,Sep,9,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.814,523,,65
+2026,Sep,9,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,195.866,270032,,65
+2026,Sep,9,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),13.393,171,,65
+2026,Sep,9,payment_systems.4_card_payments,payment_systems,4 Card Payments,706.957,238008,,65
+2026,Sep,9,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,610.085,203938,,65
+2026,Sep,9,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,298.159,77751,,65
+2026,Sep,9,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,311.925,126186,,65
+2026,Sep,9,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,96.872,34070,,65
+2026,Sep,9,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,70.748,20704,,65
+2026,Sep,9,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,26.124,13367,,65
+2026,Sep,9,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,964.844,27456,,65
+2026,Sep,9,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,737.282,22795,,65
+2026,Sep,9,payment_systems.5_2_cards,payment_systems,5.2 Cards,227.561,4661,,65
+2026,Sep,9,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,94.281,1304,,65
+2026,Sep,9,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,133.281,3357,,65
+2026,Sep,9,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,42.49,618064,,65
+2026,Sep,9,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),42.49,618064,,65
+2026,Sep,9,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,65
+2026,Sep,9,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),27544.218,9691383,,65
+2026,Sep,9,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),27576.814,33263180,,65
+2026,Sep,9,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),27534.324,32645116,,65
+2026,Sep,9,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),20359.079,3978026,,65
+2026,Sep,9,channels.1_1_intra_bank,channels,1.1 Intra-bank,1092.449,744125,,65
+2026,Sep,9,channels.1_2_inter_bank,channels,1.2 Inter-bank,19266.63,3233901,,65
+2026,Sep,9,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),316.942,13539111,,65
+2026,Sep,9,channels.2_1_intra_bank,channels,2.1 Intra-bank,64.911,6121106,,65
+2026,Sep,9,channels.2_2_inter_bank,channels,2.2 Inter-bank,252.032,7418005,,65
+2026,Sep,9,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,400.659,220378,,65
+2026,Sep,9,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.663,383,,65
+2026,Sep,9,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,398.307,219131,,65
+2026,Sep,9,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.689,864,,65
+2026,Sep,9,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.01,2,,65
+2026,Sep,9,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.006,1,,65
+2026,Sep,9,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.004,1,,65
+2026,Sep,9,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,92.634,22643,,65
+2026,Sep,9,channels.5_1_aeps,channels,5.1 AePS,92.634,22643,,65
+2026,Sep,9,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11650.16,65
+2026,Sep,9,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1253.15,65
+2026,Sep,9,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10397.01,65
+2026,Sep,9,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,23635.71,65
+2026,Sep,9,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,18660.03,65
+2026,Sep,9,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,4975.68,65
+2026,Sep,9,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.52,65
+2026,Sep,9,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.17,65
+2026,Sep,9,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,65
+2026,Sep,9,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.33,65
+2026,Sep,9,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,104.19,65
+2026,Sep,9,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,53.4,65
+2026,Sep,9,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,8855.05,65
+2026,Sep,9,international.1_card_payments,international,1. Card Payments,16.46,11918,,65
+2026,Sep,9,international.1_1_credit_cards,international,1.1 Credit Cards,10.801,9308,,65
+2026,Sep,9,international.1_1_1_pos_based,international,1.1.1 PoS based,4.407,3041,,65
+2026,Sep,9,international.1_1_2_online,international,1.1.2 Online,6.394,6266,,65
+2026,Sep,9,international.1_2_debit_cards,international,1.2 Debit Cards,5.659,2610,,65
+2026,Sep,9,international.1_2_1_pos_based,international,1.2.1 PoS based,2.727,828,,65
+2026,Sep,9,international.1_2_2_online,international,1.2.2 Online,2.933,1782,,65
+2026,Sep,9,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.398,1426,,65
+2026,Sep,9,international.2_1_pos_based,international,2.1 PoS based,2.929,1143,,65
+2026,Sep,9,international.2_2_online,international,2.2 Online,0.469,283,,65
+2026,Sep,9,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.498,1289,,65
+2026,Sep,9,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.033,62,,65
+2026,Sep,9,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.33,724,,65
+2026,Sep,9,international.3_3_using_ppis,international,3.3 Using PPIs,0.135,503,,65
+2026,Sep,9,international.total_international_payments,international,Total International Payments,20.356,14633,,65
+2026,Oct,10,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.493,34712188,,66
+2026,Oct,10,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.178,19192472,,66
+2026,Oct,10,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.105,1298136,,66
+2026,Oct,10,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.046,7591840,,66
+2026,Oct,10,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.027,10302496,,66
+2026,Oct,10,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.297,14415982,,66
+2026,Oct,10,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.018,1103734,,66
+2026,Oct,10,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,35.186,23453839,,66
+2026,Oct,10,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,35.076,21761320,,66
+2026,Oct,10,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.11,1692520,,66
+2026,Oct,10,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,27237.052,9198940,,66
+2026,Oct,10,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.023,12,,66
+2026,Oct,10,payment_systems.2_2_apbs,payment_systems,2.2 APBS,359.063,64627,,66
+2026,Oct,10,payment_systems.2_3_imps,payment_systems,2.3 IMPS,375.121,762622,,66
+2026,Oct,10,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,124.589,206487,,66
+2026,Oct,10,payment_systems.2_5_neft,payment_systems,2.5 NEFT,911.564,5012262,,66
+2026,Oct,10,payment_systems.2_6_upi,payment_systems,2.6 UPI,25466.692,3152929,,66
+2026,Oct,10,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.139,13,,66
+2026,Oct,10,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,214.787,272385,,66
+2026,Oct,10,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.797,540,,66
+2026,Oct,10,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,197.406,271663,,66
+2026,Oct,10,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),15.584,181,,66
+2026,Oct,10,payment_systems.4_card_payments,payment_systems,4 Card Payments,788.361,285480,,66
+2026,Oct,10,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,683.32,244988,,66
+2026,Oct,10,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,325.96,90562,,66
+2026,Oct,10,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,357.36,154426,,66
+2026,Oct,10,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,105.041,40492,,66
+2026,Oct,10,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,75.991,24957,,66
+2026,Oct,10,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,29.05,15535,,66
+2026,Oct,10,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,1179.404,31202,,66
+2026,Oct,10,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,892.943,25276,,66
+2026,Oct,10,payment_systems.5_2_cards,payment_systems,5.2 Cards,286.461,5925,,66
+2026,Oct,10,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,119.235,1530,,66
+2026,Oct,10,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,167.227,4395,,66
+2026,Oct,10,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,45.501,647992,,66
+2026,Oct,10,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),45.501,647992,,66
+2026,Oct,10,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,66
+2026,Oct,10,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),29465.105,10435998,,66
+2026,Oct,10,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),29500.292,33889837,,66
+2026,Oct,10,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),29454.791,33241845,,66
+2026,Oct,10,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),21760.12,4318653,,66
+2026,Oct,10,channels.1_1_intra_bank,channels,1.1 Intra-bank,1186.604,804783,,66
+2026,Oct,10,channels.1_2_inter_bank,channels,1.2 Inter-bank,20573.516,3513870,,66
+2026,Oct,10,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),338.308,13551602,,66
+2026,Oct,10,channels.2_1_intra_bank,channels,2.1 Intra-bank,70.079,6047021,,66
+2026,Oct,10,channels.2_2_inter_bank,channels,2.2 Inter-bank,268.229,7504581,,66
+2026,Oct,10,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,422.878,234223,,66
+2026,Oct,10,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.713,415,,66
+2026,Oct,10,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,420.398,232892,,66
+2026,Oct,10,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.767,915,,66
+2026,Oct,10,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.01,2,,66
+2026,Oct,10,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.006,1,,66
+2026,Oct,10,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.004,0,,66
+2026,Oct,10,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,99.084,24383,,66
+2026,Oct,10,channels.5_1_aeps,channels,5.1 AePS,99.084,24383,,66
+2026,Oct,10,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11677.23,66
+2026,Oct,10,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1267.16,66
+2026,Oct,10,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10410.07,66
+2026,Oct,10,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,25257.24,66
+2026,Oct,10,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,20112.87,66
+2026,Oct,10,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,5144.38,66
+2026,Oct,10,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.52,66
+2026,Oct,10,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.17,66
+2026,Oct,10,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,66
+2026,Oct,10,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.24,66
+2026,Oct,10,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,107.12,66
+2026,Oct,10,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,53.62,66
+2026,Oct,10,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,10086.94,66
+2026,Oct,10,international.1_card_payments,international,1. Card Payments,18.811,12655,,66
+2026,Oct,10,international.1_1_credit_cards,international,1.1 Credit Cards,12.262,9948,,66
+2026,Oct,10,international.1_1_1_pos_based,international,1.1.1 PoS based,5.39,3638,,66
+2026,Oct,10,international.1_1_2_online,international,1.1.2 Online,6.872,6311,,66
+2026,Oct,10,international.1_2_debit_cards,international,1.2 Debit Cards,6.549,2706,,66
+2026,Oct,10,international.1_2_1_pos_based,international,1.2.1 PoS based,3.389,1003,,66
+2026,Oct,10,international.1_2_2_online,international,1.2.2 Online,3.16,1703,,66
+2026,Oct,10,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.854,1534,,66
+2026,Oct,10,international.2_1_pos_based,international,2.1 PoS based,3.33,1259,,66
+2026,Oct,10,international.2_2_online,international,2.2 Online,0.524,275,,66
+2026,Oct,10,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.577,1465,,66
+2026,Oct,10,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.039,68,,66
+2026,Oct,10,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.384,840,,66
+2026,Oct,10,international.3_3_using_ppis,international,3.3 Using PPIs,0.154,557,,66
+2026,Oct,10,international.total_international_payments,international,Total International Payments,23.241,15653,,66
+2026,Nov,11,payment_systems.1_ccil_operated_systems,payment_systems,1 CCIL Operated Systems,0.504,32090556,,66
+2026,Nov,11,payment_systems.1_1_govt_securities_clearing,payment_systems,1.1 Govt. Securities Clearing,0.176,19611872,,66
+2026,Nov,11,payment_systems.1_1_1_outright,payment_systems,1.1.1 Outright,0.103,1308505,,66
+2026,Nov,11,payment_systems.1_1_2_repo,payment_systems,1.1.2 Repo,0.046,7475075,,66
+2026,Nov,11,payment_systems.1_1_3_tri_party_repo,payment_systems,1.1.3 Tri-party Repo,0.028,10828292,,66
+2026,Nov,11,payment_systems.1_2_forex_clearing,payment_systems,1.2 Forex Clearing,0.313,11686747,,66
+2026,Nov,11,payment_systems.1_3_rupee_derivatives,payment_systems,1.3 Rupee Derivatives,0.014,791937,,66
+2026,Nov,11,payment_systems.1_credit_transfers_rtgs,payment_systems,1 Credit Transfers - RTGS,31.837,21163310,,66
+2026,Nov,11,payment_systems.1_1_customer_transactions,payment_systems,1.1 Customer Transactions,31.732,19847685,,66
+2026,Nov,11,payment_systems.1_2_interbank_transactions,payment_systems,1.2 Interbank Transactions,0.105,1315625,,66
+2026,Nov,11,payment_systems.2_credit_transfers_retail,payment_systems,2 Credit Transfers - Retail,26337.123,8786821,,66
+2026,Nov,11,payment_systems.2_1_aeps_fund_transfers,payment_systems,2.1 AePS (Fund Transfers),0.023,13,,66
+2026,Nov,11,payment_systems.2_2_apbs,payment_systems,2.2 APBS,287.208,48513,,66
+2026,Nov,11,payment_systems.2_3_imps,payment_systems,2.3 IMPS,347.812,707006,,66
+2026,Nov,11,payment_systems.2_4_nach_cr,payment_systems,2.4 NACH Cr,130.635,204643,,66
+2026,Nov,11,payment_systems.2_5_neft,payment_systems,2.5 NEFT,856.439,4713730,,66
+2026,Nov,11,payment_systems.2_6_upi,payment_systems,2.6 UPI,24715.006,3112917,,66
+2026,Nov,11,payment_systems.2_6_1_of_which_ussd,payment_systems,2.6.1 of which USSD,0.128,13,,66
+2026,Nov,11,payment_systems.3_debit_transfers_and_direct_debits,payment_systems,3 Debit Transfers and Direct Debits,213.458,267209,,66
+2026,Nov,11,payment_systems.3_1_bhim_aadhaar_pay,payment_systems,3.1 BHIM Aadhaar Pay,1.833,577,,66
+2026,Nov,11,payment_systems.3_2_nach_dr,payment_systems,3.2 NACH Dr,197.249,266456,,66
+2026,Nov,11,payment_systems.3_3_netc_linked_to_bank_account,payment_systems,3.3 NETC (linked to bank account),14.376,176,,66
+2026,Nov,11,payment_systems.4_card_payments,payment_systems,4 Card Payments,748.632,261196,,66
+2026,Nov,11,payment_systems.4_1_credit_cards,payment_systems,4.1 Credit Cards,647.323,220018,,66
+2026,Nov,11,payment_systems.4_1_1_pos_based,payment_systems,4.1.1 PoS based,322.681,93419,,66
+2026,Nov,11,payment_systems.4_1_2_others,payment_systems,4.1.2 Others,324.643,126599,,66
+2026,Nov,11,payment_systems.4_2_debit_cards,payment_systems,4.2 Debit Cards,101.309,41178,,66
+2026,Nov,11,payment_systems.4_2_1_pos_based,payment_systems,4.2.1 PoS based,75.732,27777,,66
+2026,Nov,11,payment_systems.4_2_2_others,payment_systems,4.2.2 Others,25.577,13401,,66
+2026,Nov,11,payment_systems.5_prepaid_payment_instruments,payment_systems,5 Prepaid Payment Instruments,1144.092,30431,,66
+2026,Nov,11,payment_systems.5_1_wallets,payment_systems,5.1 Wallets,886.092,24982,,66
+2026,Nov,11,payment_systems.5_2_cards,payment_systems,5.2 Cards,258,5449,,66
+2026,Nov,11,payment_systems.5_2_1_pos_based,payment_systems,5.2.1 PoS based,103.934,1491,,66
+2026,Nov,11,payment_systems.5_2_2_others,payment_systems,5.2.2 Others,154.066,3958,,66
+2026,Nov,11,payment_systems.6_paper_based_instruments,payment_systems,6 Paper-based Instruments,38.957,552671,,66
+2026,Nov,11,payment_systems.6_1_cts_npci_managed,payment_systems,6.1 CTS (NPCI Managed),38.957,552671,,66
+2026,Nov,11,payment_systems.6_2_others,payment_systems,6.2 Others,0,0,,66
+2026,Nov,11,payment_systems.total_retail_payments_2_3_4_5_6,payment_systems,Total Retail Payments (2+3+4+5+6),28482.262,9898328,,66
+2026,Nov,11,payment_systems.total_payments_1_2_3_4_5_6,payment_systems,Total Payments (1+2+3+4+5+6),28514.099,31061638,,66
+2026,Nov,11,payment_systems.total_digital_payments_1_2_3_4_5,payment_systems,Total Digital Payments (1+2+3+4+5),28475.142,30508967,,66
+2026,Nov,11,channels.1_mobile_payments_mobile_app_based,channels,1 Mobile Payments (mobile app based),21150.844,4185136.67,,66
+2026,Nov,11,channels.1_1_intra_bank,channels,1.1 Intra-bank,1166.882,761838,,66
+2026,Nov,11,channels.1_2_inter_bank,channels,1.2 Inter-bank,19983.962,3423299,,66
+2026,Nov,11,channels.2_internet_payments_netbanking_internet_browser_based,channels,2 Internet Payments (Netbanking / internet browser based),388.71,20804425,,66
+2026,Nov,11,channels.2_1_intra_bank,channels,2.1 Intra-bank,82.114,10114558,,66
+2026,Nov,11,channels.2_2_inter_bank,channels,2.2 Inter-bank,306.596,10689867,,66
+2026,Nov,11,channels.3_cash_withdrawal_at_atms,channels,3. Cash Withdrawal at ATMs,411.589,230715,,66
+2026,Nov,11,channels.3_1_using_credit_cards,channels,3.1 Using Credit Cards,0.686,404,,66
+2026,Nov,11,channels.3_2_using_debit_cards,channels,3.2 Using Debit Cards,409.368,229494,,66
+2026,Nov,11,channels.3_3_using_pre_paid_cards,channels,3.3 Using Pre-paid Cards,1.535,817,,66
+2026,Nov,11,channels.4_cash_withdrawal_at_pos,channels,4. Cash Withdrawal at PoS,0.009,2,,66
+2026,Nov,11,channels.4_1_using_debit_cards,channels,4.1 Using Debit Cards,0.005,1,,66
+2026,Nov,11,channels.4_2_using_pre_paid_cards,channels,4.2 Using Pre-paid Cards,0.004,1,,66
+2026,Nov,11,channels.5_cash_withdrawal_at_micro_atms,channels,5. Cash Withdrawal at Micro ATMs,103.352,26802,,66
+2026,Nov,11,channels.5_1_aeps,channels,5.1 AePS,103.352,26802,,66
+2026,Nov,11,infrastructure.1_number_of_cards,infrastructure,1 Number of Cards,,,11682.68,66
+2026,Nov,11,infrastructure.1_1_credit_cards,infrastructure,1.1 Credit Cards,,,1282.23,66
+2026,Nov,11,infrastructure.1_2_debit_cards,infrastructure,1.2 Debit Cards,,,10400.46,66
+2026,Nov,11,infrastructure.2_number_of_ppis,infrastructure,2 Number of PPIs,,,26434.02,66
+2026,Nov,11,infrastructure.2_1_wallets,infrastructure,2.1 Wallets,,,21331.11,66
+2026,Nov,11,infrastructure.2_2_cards,infrastructure,2.2 Cards,,,5102.91,66
+2026,Nov,11,infrastructure.3_number_of_atms_and_crms,infrastructure,3 Number of ATMs and CRMs,,,2.52,66
+2026,Nov,11,infrastructure.3_1_bank_owned_atms_and_crms,infrastructure,3.1 Bank owned ATMs and CRMs,,,2.16,66
+2026,Nov,11,infrastructure.3_2_white_label_atms,infrastructure,3.2 White Label ATMs,,,0.36,66
+2026,Nov,11,infrastructure.4_number_of_micro_atms,infrastructure,4 Number of Micro ATMs,,,13.22,66
+2026,Nov,11,infrastructure.5_number_of_pos_terminals,infrastructure,5 Number of PoS Terminals,,,109.65,66
+2026,Nov,11,infrastructure.6_bharat_qr,infrastructure,6 Bharat QR,,,53.99,66
+2026,Nov,11,infrastructure.7_upi_qr,infrastructure,7 UPI QR,,,10324.44,66
+2026,Nov,11,international.1_card_payments,international,1. Card Payments,17.589,11505,,66
+2026,Nov,11,international.1_1_credit_cards,international,1.1 Credit Cards,11.243,8978,,66
+2026,Nov,11,international.1_1_1_pos_based,international,1.1.1 PoS based,4.517,3054,,66
+2026,Nov,11,international.1_1_2_online,international,1.1.2 Online,6.726,5924,,66
+2026,Nov,11,international.1_2_debit_cards,international,1.2 Debit Cards,6.346,2526,,66
+2026,Nov,11,international.1_2_1_pos_based,international,1.2.1 PoS based,3.153,886,,66
+2026,Nov,11,international.1_2_2_online,international,1.2.2 Online,3.193,1640,,66
+2026,Nov,11,international.2_prepaid_payment_instruments,international,2. Prepaid Payment Instruments,3.108,1215,,66
+2026,Nov,11,international.2_1_pos_based,international,2.1 PoS based,2.672,993,,66
+2026,Nov,11,international.2_2_online,international,2.2 Online,0.436,222,,66
+2026,Nov,11,international.3_cash_withdrawal_at_atms,international,3. Cash Withdrawal at ATMs,0.531,1368,,66
+2026,Nov,11,international.3_1_using_credit_cards,international,3.1 Using Credit Cards,0.036,65,,66
+2026,Nov,11,international.3_2_using_debit_cards,international,3.2 Using Debit Cards,0.363,769,,66
+2026,Nov,11,international.3_3_using_ppis,international,3.3 Using PPIs,0.131,534,,66
+2026,Nov,11,international.total_international_payments,international,Total International Payments,21.228,14087,,66

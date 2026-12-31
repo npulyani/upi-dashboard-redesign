@@ -1,0 +1,114 @@
+# RBI payments and card data: repo plan
+
+Written 31 Dec 2026. Covers getting both RBI datasets into the database and keeping them current. Charts and insights are a later phase. Replaces the data steps (1–3 and 6) of `rbiSubstitutionPlan.md`.
+
+## Status
+
+- [x] Fetch and check all of 2025 and 2026 (Dec 2026 is not published yet)
+- [x] Save as CSV in `data/rbi/`
+- [x] PR 1: tables and scripts written, dry run clean
+- [ ] PR 1: run the migration, load the database
+- [ ] PR 2: monthly automation
+- [ ] PR 3: query layer
+- [ ] Later: insights and charts
+
+## The two datasets
+
+| | National (PSI) | Bank-wise cards |
+| --- | --- | --- |
+| RBI page | `Scripts/PSIUserView.aspx?Id=N` | `Scripts/ATMView.aspx?atmid=N` |
+| Dec 2024 → Nov 2026 IDs | 43 → 66 | 166 → 189 |
+| One row per | series per month | bank per month |
+| Contents | 83 series: UPI, IMPS, NEFT, RTGS, cards, wallets, cheques, ATM cash, infrastructure, international cards | 26 metrics: ATMs, POS terminals, QR codes, credit and debit cards outstanding, transactions and spend at POS, online, other, and cash |
+| Saved file | `data/rbi/psi_monthly.csv` (1,992 rows) | `data/rbi/bank_card_stats.csv` (1,530 rows) |
+
+Dec 2024 is included so January 2025 has a previous month to compare with.
+
+**How they combine:** they join on year and month. PSI is the source for national totals and for comparing cards with UPI. The bank-wise data is the source for anything by bank. Card totals exist in both, so each load checks one against the other.
+
+## Check results, all 24 months
+
+- The same 83 PSI series appear in every month. The bank-wise headings were arranged differently in Aug 2026, with the same columns in the same order.
+- RBI's UPI volume and value match `upi_p2p_p2m` exactly, to RBI's rounding.
+- Bank rows add up to RBI's total row, within a few units.
+- Bank totals match the national totals within 0.05% for credit POS, debit POS and debit ATM cash, once RBI's revisions are applied.
+
+## Rules the scripts must follow
+
+1. **Units.** PSI volumes are in lakh: divide by 10 for millions. Bank-wise values are ₹ thousand: divide by 10,000 for ₹ crore. Bank-wise volumes and card counts are actual numbers.
+2. **Revisions.** Each PSI page restates the previous month and the year-ago month. Process oldest to newest and let the newest publication win. This changed 72 series-months by more than 0.1%. Bank-wise pages are revised in place, so re-read recent months.
+3. **Month from the page title, never from the ID.** Titles can contain typos (RBI has "Decmber 2024"), so match on the first three letters.
+4. **Ignore other tables on the page.** PSI pages also carry an unrelated footnote table and header rows that look like data. Accept only known labels with the expected number of cells.
+5. **POS and online are separate.** PSI's "Others" for cards is online plus other; only the bank-wise data splits the two.
+
+6. **Counts can be fractional.** RBI published 1,049,680.5 UPI QR codes for HDFC (Nov 2025) and 1,592,307.91 debit cards for RBL (Aug 2026). Store them as reported, so count columns are numeric.
+
+### Bank identity
+
+Store a stable `bank_key` so renames do not break a bank's history.
+
+- North East Small Finance Bank (to Apr 2025) becomes Slice Small Finance Bank (from May 2025). The branch and ATM counts carry over, so treat them as one bank.
+- Paytm Payments Bank ends in Mar 2026.
+- Shinhan Bank starts in Oct 2026.
+
+An unknown bank name should stop the load until it is mapped.
+
+### New cards
+
+RBI publishes cards outstanding, not cards issued. Calculate **net cards added** as this month minus last month, and label it that way. Some moves are too large to be normal activity and need a flag, for example:
+
+| Month | Bank | Debit cards |
+| --- | --- | --- |
+| Jan 2025 | Indian Overseas Bank | 2.05 crore → 1.78 crore |
+| Apr 2026 | AU Small Finance Bank | 89 lakh → 1.12 crore |
+| Nov 2026 | ESAF Small Finance Bank | 53 lakh → 31 lakh |
+
+Flag any change over 10% and 1 lakh cards. There are 26 so far, many of them real growth at small banks such as Slice. Keep the reported value; do not correct it.
+
+## PR 1: tables, scripts, load
+
+| File | Purpose |
+| --- | --- |
+| `supabase/migrations/add_rbi_data.sql` | The three tables below, safe to re-run, public read on each |
+| `scripts/rbi.mjs` | Shared: page fetch, table parser, month lookup, checks, upserts |
+| `scripts/rbiMaps.mjs` | The accepted series, columns and banks |
+| `scripts/fetch_rbi.mjs` | Updates both datasets for one month: `--year 2026 --month Nov [--dry-run]` |
+| `scripts/fetch_rbi_all.mjs` | Loads the full range, Dec 2024 to latest, `[--dry-run]` |
+| `data/rbi/*.csv` | Checked snapshot; the dry run compares against it |
+| `docs/scripts-reference.md` | Document the new scripts |
+
+**Tables**
+
+- **`rbi_psi_monthly`**: `year, month, month_num, series_key, part, label, volume_mn, value_cr, count_lakh, source_id, updated_at`. Unique on `(year, month_num, series_key)`.
+- **`rbi_banks`**: `bank_key` (primary key), `display_name, bank_group, rbi_names[]`.
+- **`rbi_bank_card_stats`**: `bank_key, year, month, month_num`, the 26 metrics, `source_id, updated_at`. Unique on `(bank_key, year, month_num)`.
+
+No new package is needed. Stop without writing on an unknown label or bank, a wrong month, or a wrong cell count. Warn on a mismatch with UPI totals (over 1%) or between the two datasets (over 0.5%).
+
+**Order**
+
+1. Write the migration and scripts.
+2. Dry run; the result must match the CSVs.
+3. Migration run by hand in the Supabase SQL editor.
+4. Load, then confirm 24 months in both data tables and that a public (anonymous) read returns rows.
+
+## PR 2: monthly automation
+
+- New workflow `ingest-rbi.yml` and wrapper `scripts/run_rbi_update.mjs`, separate from the NPCI job so that a late RBI release cannot fail it.
+- Same 1st/11th/21st schedule and issue notifications as `ingest-monthly.yml`.
+- Each run reloads the latest three published months, which picks up revisions as well as new data.
+- **Untested:** whether RBI accepts requests from GitHub's servers. Do one manual dry run first. If it is blocked, run `fetch_rbi.mjs` locally each month.
+
+## PR 3: query layer
+
+- `src/lib/upi/rbi.ts`: types, fetch functions, and month-over-month, year-on-year and net-cards helpers.
+- Query options and hooks following `p2pmQuery`. Return empty data if the tables are missing.
+- Both data tables exceed Supabase's default 1,000-row response limit, so read them in pages or by month.
+
+## Working in the repo
+
+Another session is editing this checkout (currently on `feat/seo-metadata`, touching `hooks.ts` and most routes). Build on a new branch, `feat/rbi-data`, from `main` in its own worktree. PRs 1 and 2 only add new files, apart from the scripts reference. PR 3 touches `hooks.ts`, so do it after the SEO work merges.
+
+## Out of scope for now
+
+Charts, insights, and history before Dec 2024.
