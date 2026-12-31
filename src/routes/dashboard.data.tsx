@@ -11,13 +11,12 @@ import { avgTicket } from "@/lib/upi/insights";
 import { AppLink } from "@/components/upi/AppLink";
 import { AppLogo } from "@/components/upi/AppLogo";
 import { analytics } from "@/lib/analytics";
-import { latestMonthSuffix, pageHead } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/dashboard/data")({
-  loader: ({ context }) => ({ monthSuffix: latestMonthSuffix(context.queryClient) }),
-  head: ({ loaderData }) =>
+  head: () =>
     pageHead({
-      title: `UPI Apps by Market Share, Volume & Value${loaderData?.monthSuffix ?? ""}`,
+      title: "UPI Apps by Market Share, Volume & Value",
       description:
         "Every UPI app ranked by monthly transactions: volume, value, market share, average ticket size and 12-month trend. Sortable, with CSV download.",
       path: "/dashboard/data",
