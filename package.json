@@ -9,6 +9,7 @@
     "build:dev": "vite build --mode development",
     "build:static": "vite build --config vite.config.static.ts && node scripts/prerender.mjs",
     "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
     "analyze": "ANALYZE=1 vite build --config vite.config.static.ts"

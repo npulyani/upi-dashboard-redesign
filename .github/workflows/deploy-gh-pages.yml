@@ -36,6 +36,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Vite doesn't check types. This catches code that doesn't match the locked
+      # library versions, which can differ from those installed locally.
+      - name: Type check
+        run: npm run typecheck
+
       - name: Build static SPA
         run: npm run build:static
         env:
