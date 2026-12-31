@@ -13,6 +13,7 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: write # start the deploy below
 
 concurrency:
   group: ingest-circulars
@@ -44,6 +45,16 @@ jobs:
           # public URL + the same NOTIFY_SECRET set in its variables.
           NOTIFY_SERVER_URL: ${{ secrets.NOTIFY_SERVER_URL }}
           NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
+
+      # Pages are pre-rendered at build time (scripts/prerender.mjs), so new data
+      # needs a rebuild to reach crawlers. Dispatch explicitly: pushes made with
+      # GITHUB_TOKEN don't trigger other workflows, but dispatches do.
+      - name: Rebuild the site
+        # Also after a partly failed run, which can still have added data.
+        if: always() && steps.run.outputs.new_count > 0
+        run: gh workflow run deploy-gh-pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Open notification issue
         if: >

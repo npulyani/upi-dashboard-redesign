@@ -1,6 +1,21 @@
 # SEO foundation: pre-rendering, metadata, sitemap
 
-Status: steps 1 and 2 (PR A) built 2026-12-31 on `feat/seo-metadata`. Steps 3 to 6 not started.
+Status: steps 1 and 2 shipped 2026-12-31 (PR #60). Steps 3 to 6 built the same day on
+`feat/seo-prerender`. Still to check after deploying: that GitHub Pages serves
+`/dashboard` directly.
+
+Changes from the plan while building:
+
+- The start-up wait is 8 seconds, not 4, and ends early if the visitor uses a control.
+- Entrance animations are off on the first page, or they would hide content that is
+  already visible and then replay.
+- Chart areas already had fixed heights.
+- A circular ingested twice under one number (OC 234) gets one page, so no database
+  cleanup is needed first.
+- Circulars without a summary are left out of the sitemap, like apps with little data.
+
+Measured on a throttled phone profile: layout shift fell from 0.28-0.45 to 0-0.05, and
+content appears at about 0.4s instead of 1.2-5.1s.
 
 ## Goal
 
@@ -44,7 +59,7 @@ and related links agree through `CircularFamily.keyFor`. The search corpus did n
 need a rebuild.
 
 OC 97 and OC 99 are genuinely different circulars. OC 234 is one circular ingested
-twice (ids 125 and 780). Remove one row before step 3, or both get a page.
+twice (ids 125 and 780). The pre-render gives it one page.
 
 ### 2. Metadata
 

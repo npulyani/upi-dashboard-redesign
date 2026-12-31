@@ -189,24 +189,25 @@ const EMPTY_FAMILY: CircularFamily = {
  */
 export function useCircularFamily(): CircularFamily {
   const { data } = useQuery(circularFamilyIndexQuery());
-  return useMemo(() => {
-    if (!data) return EMPTY_FAMILY;
-    const byOcNumber = new Map<string, CircularFamilyMember>();
-    const addendaByBase = new Map<string, CircularFamilyMember[]>();
-    for (const r of data) {
-      // Rows arrive owner-first, so the first one seen keeps the number.
-      if (!byOcNumber.has(r.oc_number)) byOcNumber.set(r.oc_number, r);
-      if (r.oc_number === r.oc_base) continue;
-      const list = addendaByBase.get(r.oc_base);
-      if (list) list.push(r);
-      else addendaByBase.set(r.oc_base, [r]);
-    }
-    const keyFor: CircularFamily["keyFor"] = (row) => {
-      const owner = row.oc_number ? byOcNumber.get(row.oc_number) : undefined;
-      return owner && owner.id !== row.id ? `id-${row.id}` : circularRouteKey(row);
-    };
-    return { byOcNumber, addendaByBase, keyFor };
-  }, [data]);
+  return useMemo(() => (data ? buildCircularFamily(data) : EMPTY_FAMILY), [data]);
+}
+
+/** Expects rows in circularFamilyIndexQuery's order: the owner of a number comes first. */
+export function buildCircularFamily(rows: CircularFamilyMember[]): CircularFamily {
+  const byOcNumber = new Map<string, CircularFamilyMember>();
+  const addendaByBase = new Map<string, CircularFamilyMember[]>();
+  for (const r of rows) {
+    if (!byOcNumber.has(r.oc_number)) byOcNumber.set(r.oc_number, r);
+    if (r.oc_number === r.oc_base) continue;
+    const list = addendaByBase.get(r.oc_base);
+    if (list) list.push(r);
+    else addendaByBase.set(r.oc_base, [r]);
+  }
+  const keyFor: CircularFamily["keyFor"] = (row) => {
+    const owner = row.oc_number ? byOcNumber.get(row.oc_number) : undefined;
+    return owner && owner.id !== row.id ? `id-${row.id}` : circularRouteKey(row);
+  };
+  return { byOcNumber, addendaByBase, keyFor };
 }
 
 export function useCircular(ocNumber: string) {

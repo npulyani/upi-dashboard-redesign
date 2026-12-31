@@ -153,3 +153,12 @@
 .animate-number {
   animation: numberReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+/* Pre-rendered pages (scripts/prerender.mjs): content is there from the first
+   paint, so entrance animations would only hide it, then replay when React
+   takes over. main.tsx drops the attribute on the first in-app navigation. */
+html[data-prerendered] :is(.animate-in-up, .animate-number) {
+  animation: none;
+}
+html[data-spa-redirect] #root {
+  visibility: hidden;
+}

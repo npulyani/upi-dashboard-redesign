@@ -30,6 +30,11 @@
     />
   </head>
   <body>
+    <script>
+      // Arriving via 404.html: this is the homepage's HTML, but the visitor asked
+      // for another page. Keep it hidden until main.tsx renders the right one.
+      if (/[?&]p=/.test(location.search)) document.documentElement.dataset.spaRedirect = "";
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
