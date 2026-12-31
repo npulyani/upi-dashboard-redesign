@@ -61,8 +61,7 @@ async function takeOver() {
   const path = window.location.pathname;
   const data = loadPageQueries(queryClient, path);
   // Fetch the page's code alongside its data. "/" redirects to "/dashboard".
-  const { matchedRoutes } = router.getMatchedRoutes(path === "/" ? "/dashboard" : path);
-  for (const route of matchedRoutes) void router.loadRouteChunk(route)?.catch(() => {});
+  void router.preloadRoute({ to: path === "/" ? "/dashboard" : path }).catch(() => {});
 
   const timeout = new Promise((resolve) => setTimeout(resolve, MAX_WAIT_MS));
   await Promise.race([data, timeout, controlUsed()]);
